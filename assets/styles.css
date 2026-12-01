@@ -1,0 +1,2391 @@
+/* Hallmark · built: the project · redesign: polish · genre: atmospheric · theme: own (DESIGN.md, Ghost Ether) · deal: manual · copy: verbatim */
+/* Hallmark · pre-emit critique: polish only, no new composition · weakest: S, the trust and step grids stay card rows by the owner's layout */
+/* Hallmark · dropped the hero eyebrow "Дохід на криптовалюту" · 54 names it; the plan tags became the plan headings, their lines the subheads */
+/* Hallmark · waive 29 · emerald glow on buttons and the Ghost Ether backdrop · the owner chose both by name for this landing */
+/* Hallmark · waive 3 · 3D icons above the step and trust headings · the owner asked for these 3D icons on the steps and trust cards */
+/* ==========================================================================
+   Tokens. Calm "financial" look: graphite ink, cool grey paper, deep green
+   accent, muted brass for small labels. Light theme is primary, dark follows
+   the system setting.
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  --ink:#14202b;
+  --paper:#f1f3f5;
+  --card:#ffffff;
+  --field:#f6f7f9;
+  --muted:#54616b;
+  --line:#d6dbe0;
+  --accent:#1f6350;
+  --logo-bg:#1f6350;
+  --accent-hover:#184f40;
+  --on-accent:#ffffff;
+  --accent-soft:#e0ede8;
+  --accent-text:#1f6350;
+  --brass:#a8864f;
+  --brass-text:#76591f;
+  --warn:#7d5210;
+  --warn-soft:#f6efe0;
+  --panel:#14202b;
+  --panel-ink:#f1f3f5;
+  --panel-muted:#b6c0c8;
+  --panel-line:rgba(255,255,255,.16);
+  --panel-accent:#8fd0b9;
+  --panel-accent-hover:#a5dcc8;
+  --panel-on-accent:#0e1c17;
+  --panel-warn:#e6c07c;
+  --shadow:0 1px 2px rgba(20,32,43,.05),0 18px 44px -26px rgba(20,32,43,.32);
+  --r-s:8px;
+  --r-m:10px;
+  --r-l:16px;
+  --header-h:60px;
+  --gap-block:56px;
+  --display:"Geologica","Segoe UI",system-ui,-apple-system,sans-serif;
+  --body:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#e7ecef;
+    --paper:#0f161c;
+    --card:#172129;
+    --field:#111a21;
+    --muted:#9daab3;
+    --line:#2b3741;
+    --accent:#63b59b;
+    --logo-bg:#5fb197;
+    --accent-hover:#78c4ab;
+    --on-accent:#0d1b16;
+    --accent-soft:#1a2d27;
+    --accent-text:#70c0a6;
+    --brass:#b3925c;
+    --brass-text:#cdab72;
+    --warn:#dcb56c;
+    --warn-soft:#2a2417;
+    --panel:#223039;
+    --panel-ink:#e7ecef;
+    --panel-muted:#a7b3bc;
+    --panel-line:rgba(255,255,255,.12);
+    --panel-accent:#63b59b;
+    --panel-accent-hover:#78c4ab;
+    --panel-on-accent:#0d1b16;
+    --panel-warn:#e0ba74;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 44px -26px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e7ecef;
+  --paper:#0f161c;
+  --card:#172129;
+  --field:#111a21;
+  --muted:#9daab3;
+  --line:#2b3741;
+  --accent:#63b59b;
+  --logo-bg:#5fb197;
+  --accent-hover:#78c4ab;
+  --on-accent:#0d1b16;
+  --accent-soft:#1a2d27;
+  --accent-text:#70c0a6;
+  --brass:#b3925c;
+  --brass-text:#cdab72;
+  --warn:#dcb56c;
+  --warn-soft:#2a2417;
+  --panel:#223039;
+  --panel-ink:#e7ecef;
+  --panel-muted:#a7b3bc;
+  --panel-line:rgba(255,255,255,.12);
+  --panel-accent:#63b59b;
+  --panel-accent-hover:#78c4ab;
+  --panel-on-accent:#0d1b16;
+  --panel-warn:#e0ba74;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 44px -26px rgba(0,0,0,.7);
+}
+@media (min-width:768px){:root{--header-h:68px;--gap-block:72px}}
+@media (min-width:1280px){:root{--gap-block:88px}}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+html.menu-open{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,h6,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+/* Heading scale: h1 page title, h2 section, h3 card/block, h4–h6 for dense pages (cabinet, legal). */
+h1,h2,h3,.h3,h4,h5,h6{font-family:var(--display);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.5rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);font-weight:600;letter-spacing:-.01em}
+h3,.h3{font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);font-weight:600;letter-spacing:0;line-height:1.25}
+h4{font-size:1.0625rem;font-weight:600;line-height:1.3}
+h5{font-size:.9375rem;font-weight:600;line-height:1.4}
+h6{font-size:.8125rem;font-weight:600;line-height:1.4;letter-spacing:.01em}
+p{text-wrap:pretty}
+a{color:var(--accent-text);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+b,strong{font-weight:600}
+svg{display:block}
+img{max-width:100%}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{width:100%;max-width:1264px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:768px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+@media (min-width:1280px){.wrap{max-width:1280px;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--card);color:var(--ink);padding:10px 16px;border-radius:var(--r-s);border:1px solid var(--line)}
+.skip:focus{top:8px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:var(--r-m);font:600 15px/1.2 var(--body);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.5;pointer-events:none}
+.icon-btn{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:var(--r-m);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .15s}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{width:22px;height:22px}
+
+/* ---------- Header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-header.is-stuck{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--header-h)}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 21px/1 var(--display);color:var(--ink);text-decoration:none;flex:none}
+.logo svg{width:28px;height:28px}
+.nav-menu{display:none}
+.nav-menu ul{display:flex;gap:28px}
+.nav-menu a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;white-space:nowrap}
+.nav-menu a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-right .lang,.nav-login{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;font-size:13px;font-weight:600;flex:none}
+.lang a{display:grid;place-items:center;min-width:38px;min-height:32px;padding:0 8px;color:var(--muted);text-decoration:none}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:var(--ink);color:var(--paper)}
+.lang a:focus-visible{outline-offset:-2px}
+@media (min-width:640px){.nav-right{gap:10px}.nav-right .lang{display:inline-flex}.nav-login{display:inline-flex}}
+@media (min-width:1080px){.nav-menu{display:block}.burger{display:none}}
+
+/* Mobile menu (full-screen sheet) */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);border:0;background:var(--paper);color:var(--ink)}
+.menu[open]{display:flex;flex-direction:column}
+.menu::backdrop{background:var(--paper)}
+.menu-top{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);padding-inline:16px;flex:none}
+.menu-nav{flex:1;overflow:auto;padding:8px 16px}
+.menu-nav a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font:600 22px/1.2 var(--display);color:var(--ink);text-decoration:none}
+.menu-bottom{display:grid;gap:12px;padding:16px 16px max(20px,env(safe-area-inset-bottom));flex:none}
+.menu-bottom .lang{justify-self:start;margin-bottom:4px}
+.menu-bottom .lang a{min-width:52px;min-height:40px;font-size:14px}
+@media (min-width:768px){.menu-top,.menu-nav,.menu-bottom{padding-inline:32px}}
+
+/* ---------- Partner bar (only for utm_source = partner) ---------- */
+.partner-bar{display:none;background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+[data-partner]:not([data-pbar-closed]) .partner-bar{display:block}
+.partner-bar-in{display:flex;align-items:flex-start;gap:10px;padding-block:8px}
+.partner-bar p{flex:1;padding-top:2px}
+.partner-bar a{font-weight:600;white-space:nowrap}
+.chip{display:inline-block;margin-right:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-weight:600;font-size:13px;white-space:nowrap}
+.pbar-close{width:28px;height:28px;border:0;color:var(--muted)}
+.pbar-close:hover{color:var(--ink)}
+.pbar-close svg{width:18px;height:18px}
+@media (min-width:768px){.partner-bar-in{align-items:center;padding-block:10px}.partner-bar p{padding-top:0}.chip{padding:3px 10px;margin-right:8px}}
+
+/* ---------- Hero ---------- */
+.hero{padding:20px 0 var(--gap-block)}
+.hero-grid{display:grid;gap:24px;grid-template-areas:"copy" "rates" "facts"}
+.hero-copy{grid-area:copy}
+.rates{grid-area:rates}
+.facts{grid-area:facts}
+.eyebrow{margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-text)}
+.lead{margin-top:14px;color:var(--muted);font-size:1rem;line-height:1.55;max-width:34em}
+.cta-row{display:grid;gap:10px;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:20px;border-top:1px solid var(--line)}
+.facts li{display:grid;gap:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.facts b{font:600 16px/1.2 var(--display);color:var(--ink)}
+@media (min-width:560px){
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .facts li{font-size:14px}
+  .facts b{font-size:20px}
+}
+@media (min-width:768px){
+  .hero{padding-top:48px}
+  .hero-grid{gap:40px}
+  .eyebrow{margin-bottom:16px}
+  .lead{margin-top:20px;font-size:1.1875rem;line-height:1.6}
+  .cta-row{margin-top:32px}
+  .facts{gap:32px;padding-top:24px}
+  .facts b{font-size:22px}
+}
+@media (min-width:1080px){
+  .hero{padding-top:64px}
+  .hero-grid{grid-template-columns:55fr 45fr;grid-template-rows:auto 1fr;grid-template-areas:"copy rates" "facts rates";column-gap:56px;row-gap:40px}
+  .rates{align-self:start}
+  .facts{align-self:start}
+}
+
+/* Rate card */
+.rates{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:16px 16px 16px;box-shadow:var(--shadow)}
+.rates-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding-inline:4px}
+.rates-head span{font-size:13px;color:var(--muted)}
+.bonus{display:none;align-items:center;gap:6px;margin:10px 4px 0;padding:4px 12px 4px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:13px;font-weight:600}
+.bonus svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[data-partner] .bonus{display:inline-flex}
+.rate-list{margin-top:12px}
+/* Dividers stop where a row's rounded highlight starts to curve, so line and highlight share one width. */
+.rates{--row-r:6px}
+.rate-list li{position:relative}
+.rate-list li::before,.rates-note::before{content:"";position:absolute;top:0;left:var(--row-r);right:var(--row-r);height:1px;background:var(--line);pointer-events:none}
+.rate-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;color:inherit;text-decoration:none;border-radius:var(--row-r);transition:background-color .15s}
+a.rate-row:hover{background:var(--accent-soft)}
+.coin{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff}
+.coin svg{width:24px;height:24px}
+.coin-sm{width:28px;height:28px}
+.coin-sm svg{width:17px;height:17px}
+.coin-xs{width:22px;height:22px;flex:none}
+.coin-xs svg{width:14px;height:14px}
+.with-coin{display:inline-flex;align-items:center;gap:8px}
+.coin-usdt{background:#26a17b}.coin-usdc{background:#2775ca}.coin-btc{background:#f7931a}.coin-eth{background:#627eea}.coin-sol{background:linear-gradient(135deg,#9945ff 8%,#5d8fe0 55%,#19c99b 100%)}
+.rate-name{display:grid;line-height:1.3}
+.rate-name small{color:var(--muted);font-size:13px}
+.rate{display:grid;justify-items:end;text-align:right;line-height:1.15}
+.rate b{font:700 22px/1.1 var(--display);color:var(--accent-text);white-space:nowrap}
+.rate b span{font-size:.7em;font-weight:600}
+.rate small{margin-top:4px;font-size:13px;color:var(--muted);white-space:nowrap}
+.rate-soon{font-size:14px;font-weight:600;color:var(--muted)}
+.rates-note{position:relative;margin-top:4px;padding:12px 4px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (min-width:768px){
+  .rates{padding:24px 20px 20px}
+  .rate-row{padding:14px 6px}
+  .rate b{font-size:24px}
+}
+
+/* ---------- Blocks 4–10 ---------- */
+.block{padding:var(--gap-block) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted);max-width:36em}
+@media (min-width:900px){
+  .sec-head{grid-template-columns:1fr 1.2fr;gap:40px;align-items:end;margin-bottom:40px}
+}
+
+/* How it works */
+.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.step{background:var(--card);padding:20px}
+.step-n{font:600 14px/1 var(--display);color:var(--brass-text)}
+.step h3{margin:10px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+.step .step-hint{display:flex;gap:7px;align-items:flex-start;margin-top:12px;font-size:12px;line-height:1.45}
+.step-hint svg{width:15px;height:15px;flex:none;margin-top:1px}
+@media (min-width:640px){.steps{grid-template-columns:1fr 1fr}.step{padding:24px}}
+@media (min-width:1080px){.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* Plans */
+.plans{display:grid;gap:16px}
+.plan{display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l)}
+.plan-main{order:-1;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tag{align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:13px;font-weight:600}
+.rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rows dt{color:var(--muted)}
+.rows dd{font-weight:600;text-align:right}
+.rows dd.tbc{color:var(--muted);font-weight:500}
+.plan-foot{margin-top:auto;padding-top:6px}
+.plan-foot .btn{width:100%}
+.soon-tag{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px dashed var(--line);border-radius:var(--r-m);font-size:14px;font-weight:600;color:var(--muted)}
+@media (min-width:768px){
+  .plans{grid-template-columns:1fr 1fr;gap:20px}
+  .plan{padding:28px;gap:16px}
+  .plan-main{order:0}
+  .plan-foot .btn{width:auto}
+}
+
+/* Calculator */
+.calc{display:grid;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.calc-form{display:grid;gap:18px;align-content:start;padding:20px}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+.field label,.field legend{display:block;padding:0;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.control{width:100%;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--field);color:var(--ink);font:500 17px/1.2 var(--body);transition:border-color .15s}
+.control:hover{border-color:var(--muted)}
+.control:focus-visible{outline:2px solid var(--accent-text);outline-offset:1px;border-radius:var(--r-m)}
+.control::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.control[aria-invalid="true"]{border-color:var(--warn)}
+.control:disabled{opacity:.5}
+select.control{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8791' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px;cursor:pointer}
+.control-wrap{position:relative}
+.control-wrap .control{padding-right:72px}
+.control-wrap > .coin{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.control-wrap.has-coin .control{padding-left:50px;padding-right:44px}
+/* Coin picker (replaces the native select when JS runs) */
+.control-wrap.is-enhanced select{display:none}
+.coin-btn{display:flex;align-items:center;text-align:left;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8791' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}
+.coin-btn[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8791' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E")}
+.coin-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:grid;gap:2px;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow)}
+.coin-list[hidden]{display:none}
+.coin-list:focus{outline:none}
+.coin-list:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.coin-list li{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-radius:calc(var(--r-m) - 4px);font:400 16px/1.3 var(--body);cursor:pointer}
+.coin-list li.is-active{background:var(--accent-soft)}
+.coin-list li[aria-selected="true"]{font-weight:600}
+.coin-list .coin-xs{width:26px;height:26px}
+.coin-list .coin-xs svg{width:16px;height:16px}
+.control-suffix{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:600;color:var(--muted);pointer-events:none}
+.range{margin-top:14px}
+.range[hidden]{display:none}
+.range input{--fill:0%;display:block;width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.range input::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--accent) var(--fill),var(--line) var(--fill))}
+.range input::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
+.range input::-moz-range-progress{height:6px;border-radius:999px;background:var(--accent)}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border:5px solid var(--accent);border-radius:50%;background:var(--card-solid,#fff);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .15s}
+.range input::-moz-range-thumb{width:12px;height:12px;border:5px solid var(--accent);border-radius:50%;background:var(--card-solid,#fff)}
+.range input:hover::-webkit-slider-thumb,.range input:active::-webkit-slider-thumb{transform:scale(1.1)}
+.range input:focus{outline:none}
+.range input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent-text);outline-offset:2px}
+.range input:focus-visible::-moz-range-thumb{outline:2px solid var(--accent-text);outline-offset:2px}
+.range-ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:var(--muted)}
+.err{min-height:20px;margin-top:6px;font-size:13px;line-height:1.5;color:var(--warn)}
+/* Phones: the result panel sits below the keyboard, so the income is repeated right under the field. */
+.calc-quick{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin-top:8px;padding:10px 14px;border-radius:var(--r-m);background:var(--accent-soft);font-size:14px;color:var(--muted)}
+.calc-quick b{margin-left:auto;font:700 18px/1.3 var(--display);color:var(--accent-text);text-align:right}
+.calc-quick.is-low b{color:var(--muted)}
+@media (min-width:900px){.calc-quick{display:none}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative;margin:0;color:inherit}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--field);color:var(--ink);font:600 14px/1.2 var(--body);text-align:center;transition:background-color .15s,border-color .15s,color .15s}
+.seg label:hover span{border-color:var(--muted)}
+.seg input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seg input:focus-visible + span{outline:2px solid var(--accent-text);outline-offset:2px}
+.result{display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:24px 20px;background:var(--panel);color:var(--panel-ink)}
+.res-label,.res-total{font-size:15px;color:var(--panel-muted)}
+.res-big{margin:4px 0 6px;font:700 clamp(2rem,1.3rem + 2.6vw,3rem)/1.1 var(--display);transition:color .15s}
+.res-big[data-size="m"]{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem)}
+.res-big[data-size="s"]{font-size:clamp(1.125rem,1rem + .8vw,1.5rem)}
+.result.is-low .res-big{color:var(--panel-muted)}
+.res-warn{margin-top:10px;font-size:14px;line-height:1.45;color:var(--panel-warn)}
+.res-warn[hidden]{display:none}
+.res-dl{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--panel-line);font-size:15px}
+.res-dl>div{display:flex;justify-content:space-between;gap:16px}
+.res-dl dt{color:var(--panel-muted)}
+.res-dl dd{text-align:right;font-weight:500}
+.res-note{font-size:13px;line-height:1.5;color:var(--panel-muted)}
+.result .btn-primary,.final .btn-primary{background:var(--panel-accent);color:var(--panel-on-accent)}
+.result .btn-primary:hover,.final .btn-primary:hover{background:var(--panel-accent-hover)}
+.result :focus-visible,.final :focus-visible{outline-color:var(--panel-accent)}
+@media (min-width:520px){.seg{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:768px){.calc-form,.result{padding:32px}.result .btn{align-self:flex-start}}
+@media (min-width:900px){.calc{grid-template-columns:1fr 1fr}}
+
+/* Where the return comes from */
+.sources{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.src{display:grid;gap:8px;padding:18px 20px;border-top:1px solid var(--line)}
+.src:first-child{border-top:0}
+.src>b{font-family:var(--display)}
+.src-label{display:block;margin-bottom:4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.src p{font-size:15px;max-width:60em}
+@media (min-width:768px){.src{grid-template-columns:160px 1fr;gap:24px;padding:20px 24px}}
+
+/* Security */
+.trust{display:grid;gap:16px}
+.trust-card{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l)}
+.trust-ic{width:28px;height:28px;fill:none;stroke:var(--accent-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trust-card p{color:var(--muted);font-size:15px}
+.trust-link{margin-top:auto;padding-top:4px;font-size:14px;font-weight:600}
+.powered{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px !important}
+.powered b{color:var(--ink)}
+.notice{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;border-radius:var(--r-m);background:var(--warn-soft);font-size:15px}
+.notice-i{display:grid;place-items:center;flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--warn);border-radius:50%;color:var(--warn);font:700 13px/1 var(--display)}
+@media (min-width:640px){.trust{grid-template-columns:1fr 1fr;gap:20px}.trust-card{padding:24px}.notice{margin-top:20px;padding:16px 20px}}
+@media (min-width:1360px){.trust{grid-template-columns:repeat(4,1fr)}}
+
+/* Partner */
+.partner{display:grid;gap:18px;padding:20px;border-radius:var(--r-l);background:var(--accent-soft)}
+.partner-id{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.partner-logo{padding:9px 16px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);font:700 19px/1.2 var(--display)}
+.partner-tag{font-size:13px;font-weight:600;color:var(--accent-text)}
+.partner-copy p{margin-top:8px;color:var(--muted);max-width:44em}
+.partner .btn{background:var(--card)}
+@media (min-width:900px){.partner{grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding:32px}}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 0;font-weight:600;font-size:16px;line-height:1.4;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:24px;text-align:center;font:400 24px/1 var(--body);color:var(--accent-text)}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover span{color:var(--accent-text)}
+.faq details p{max-width:70ch;padding:0 40px 20px 0;margin-top:-4px;color:var(--muted)}
+@media (min-width:768px){.faq summary{font-size:17px}}
+
+/* Final call */
+.final{padding:48px 0;background:var(--panel);color:var(--panel-ink)}
+.final-in{display:grid;gap:24px}
+.final p{margin-top:10px;color:var(--panel-muted)}
+@media (min-width:768px){
+  .final{padding:64px 0}
+  .final-in{display:flex;justify-content:space-between;align-items:center;gap:32px}
+  .final .btn{flex:none}
+}
+
+/* ---------- Footer ---------- */
+.site-footer{padding:36px 0 48px;font-size:13px;line-height:1.6;color:var(--muted)}
+.foot-top{display:grid;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.foot-links{display:grid;gap:12px;font-size:14px}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--ink)}
+.foot-right{display:flex;align-items:center;gap:10px}
+.icon-btn.tg{width:34px;height:34px;border-radius:var(--r-s);color:var(--muted)}
+.icon-btn.tg:hover{color:var(--ink)}
+.icon-btn.tg svg{width:20px;height:20px}
+.foot-legal{margin-top:24px;max-width:90ch}
+.foot-copy{margin-top:12px}
+@media (min-width:768px){.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px}}
+@media (min-width:1080px){.foot-top{grid-template-columns:auto 1fr auto;align-items:center;gap:40px}}
+
+/* ---------- Cabinet placeholder page ---------- */
+.stub{padding:32px 0 56px;border-bottom:1px solid var(--line)}
+.stub-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stub-art{display:grid;place-items:center;width:80px;height:80px;margin-bottom:20px;border-radius:50%;background:var(--accent-soft)}
+.stub-art svg{width:46px;height:46px;fill:none;stroke:var(--accent-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stub h1{max-width:16em;font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+.stub .lead{max-width:32em}
+.stub .cta-row{width:100%}
+@media (min-width:560px){.stub .cta-row{justify-content:center}}
+.stub-calc{display:grid;gap:10px;width:100%;max-width:420px;margin-top:24px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);text-align:left}
+.stub-calc[hidden]{display:none}
+.stub-calc .tag{justify-self:start}
+.stub-calc .rows>div:last-child{border-bottom:0;padding-bottom:2px}
+.stub-calc-sum dd{color:var(--accent-text)}
+.stub-handle{margin-top:18px;font-size:15px;color:var(--muted);user-select:all}
+.stub-handle b{color:var(--ink)}
+.stub-handle + .stub-note{margin-top:6px}
+.stub-note{margin-top:18px;font-size:14px;color:var(--muted)}
+@media (min-width:768px){.stub{padding:96px 0 120px}.stub-art{width:112px;height:112px;margin-bottom:28px}.stub-art svg{width:64px;height:64px}}
+
+/* ---------- Long-text (legal) page template ---------- */
+.legal{padding:32px 0 var(--gap-block);border-bottom:1px solid var(--line)}
+.legal-head{padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.legal-head h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+.legal-date{margin-top:12px;font-size:14px;color:var(--muted)}
+.legal-grid{display:grid;gap:28px}
+.toc{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);font-size:14px}
+.toc-title{margin-bottom:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.toc ol{display:grid;gap:8px}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--accent-text);text-decoration:underline}
+.prose{max-width:72ch}
+.prose .notice{margin:0 0 28px}
+.prose h2{margin:40px 0 12px;font-size:1.5rem}
+.prose h2:first-of-type{margin-top:0}
+.prose h3{margin:24px 0 8px}
+.prose p{margin-top:12px}
+.prose ul,.prose ol{margin-top:12px;padding-left:22px;display:grid;gap:6px}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li::marker{color:var(--brass-text)}
+@media (min-width:1000px){
+  .legal{padding-top:56px}
+  .legal-grid{grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
+  .toc{position:sticky;top:calc(var(--header-h) + 24px);padding:0;border:0;background:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important}
+}
+
+/* Step icons: small 3D objects that share one light, drawn in the sprite (i-step-01…04). */
+.step-ico{display:block;width:56px;height:56px;margin:0 0 14px -4px;overflow:visible}
+@media (min-width:1080px){.step-ico{width:64px;height:64px;margin-bottom:16px}}
+.trust-ic3d{display:block;width:56px;height:56px;margin:-2px 0 6px -4px;overflow:visible}
+@media (min-width:1080px){.trust-ic3d{width:64px;height:64px}}
+
+/* Comfortable tap areas (44px). Small controls keep their look; an invisible ::before extends where a finger can hit. */
+.btn-sm,.icon-btn,.lang a,.trust-link{position:relative}
+.btn-sm::before,.icon-btn::before{content:"";position:absolute;inset:-3px}
+.icon-btn.tg::before{inset:-6px}
+.lang a::before{content:"";position:absolute;inset:-8px 0}
+.trust-link{display:inline-block;padding:10px 0;margin:-10px 0}
+/* Footer links on phones and tablets: each link is its own 44px row or cell, so neighbours are not mis-tapped. */
+.foot-links{gap:0}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px}
+@media (min-width:768px){.foot-links{gap:0 8px}}
+
+/* Touch phones (iOS, Android): no grey tap flash over the glass pills; a short press-in instead, so a tap is felt. */
+a,button,summary,label,.coin-list li{-webkit-tap-highlight-color:transparent}
+.btn:active,.icon-btn:active,.seg label:active span,.lang a:active{transform:scale(.97);transition-duration:.08s}
+/* iOS Safari can still scroll the page behind the open menu through html alone. */
+html.menu-open body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.btn:active,.icon-btn:active,.seg label:active span,.lang a:active{transform:none}}
+
+/* Mobile menu: the language switch sits right under the section links, away from the two action buttons at the bottom. */
+.menu-lang{padding:24px 0 8px}
+.menu-nav .menu-lang .lang a{display:grid;place-items:center;min-width:52px;min-height:40px;padding:0 8px;border:0;font:500 14px/1 var(--body);letter-spacing:0;color:var(--muted)}
+.menu-nav .menu-lang .lang a[aria-current]{color:var(--lang-on-ink,var(--paper))}
+
+/* Phones: taller, easier-to-hit buttons (52px main, 44px in the header). */
+@media (max-width:767px){
+  .btn:not(.btn-sm){font-size:16px}
+}
+
+/* Phones and tablets: the hero facts span the full width under the rate card, so each item is centred.
+   From 1080px they sit under the headline in the left column and stay left-aligned with it. */
+@media (max-width:1079px){.facts li{justify-items:center;text-align:center}}
+
+/* Hero facts: a small 3D icon above each value (same set as the step icons). */
+.fact-ic{display:block;width:36px;height:36px;margin-bottom:8px;overflow:visible}
+@media (min-width:768px){.fact-ic{width:40px;height:40px;margin-bottom:10px}}
+
+/* Hero facts with the icon on the left and the text on the right, from 600px up.
+   Below that the three columns are too narrow for a side icon, so it stays on top, centred. */
+@media (min-width:600px){
+  .facts li{grid-template-columns:auto auto;grid-template-areas:"ic v" "ic k";column-gap:12px;row-gap:2px;align-items:center;justify-content:start;justify-items:start;text-align:left}
+  .facts .fact-ic{grid-area:ic;margin:0}
+  .facts li b{grid-area:v;align-self:end}
+  .facts li span{grid-area:k;align-self:start}
+}
+@media (min-width:600px) and (max-width:1079px){.facts li{justify-content:center}}
+
+/* ==========================================================================
+   Hallmark polish: the tells a model leaves behind.
+   - no eyebrow over the hero head (removed from the markup);
+   - labels in sentence case, untracked;
+   - step order as a plain "1." inside the heading, not a tracked "01";
+   - the notice carries a drawn icon, not a letter in a ring;
+   - no sideways scroll at any width.
+   ========================================================================== */
+html,body{overflow-x:clip}
+html .src-label,html .toc-title{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--muted)}
+html .step-n{display:inline;margin:0;font:inherit;letter-spacing:0;color:var(--muted)}
+html .plan-sub{margin:-6px 0 0;font-size:17px;line-height:1.45;color:var(--ink)}
+html .plan h3{margin:0}
+html .notice-i{display:block;width:22px;height:22px;margin-top:0;border:0;border-radius:0;font:inherit;color:var(--warn)}
+
+/* ==========================================================================
+   Income sources: three equal cards. A line drawing on top (one accent per card,
+   thin strokes, dashed links), then a dark tag with the coins, the label and the text.
+   The drawings are still and move only while the card is hovered. Reduced motion keeps them still.
+   ========================================================================== */
+.sources-grid{display:grid;gap:16px}
+@media (min-width:900px){.sources-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.src-tile{--art:var(--sc-node,var(--accent));display:flex;flex-direction:column;overflow:hidden;padding:0;min-width:0}
+.src-art{height:190px;display:grid;place-items:center;padding:8px 16px 0}
+.src-art svg{width:100%;max-width:320px;height:100%;overflow:visible;fill:none;stroke:var(--art);stroke-width:1.5}
+.src-body{display:grid;gap:8px;padding:8px 24px 26px}
+.src-coins{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.src-coins b{font-weight:500;font-size:16px}
+.src-discs{display:flex}
+.src-discs .coin{box-shadow:0 0 0 2px var(--card-solid,var(--card))}
+.src-discs .coin + .coin{margin-left:-8px}
+.src-tile .src-label{margin:0}
+.src-text{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
+
+/* drawing details: lines in the card's accent, coins in their own colours */
+.src-art .art-links path{stroke-dasharray:5 6;opacity:.7}
+.src-art svg{color:var(--art)}
+.src-art .art-cc{fill:var(--card-solid,var(--card));stroke:var(--art)}
+.src-art .art-cg{color:var(--art);pointer-events:none}
+.src-art .art-nodes rect{fill:var(--art);stroke:none}
+.src-art .art-dots circle{fill:var(--art);stroke:none;opacity:0;transition:opacity .2s}
+.src-tile:hover .art-dots circle{opacity:1}
+.src-tile:hover .art-links path{animation:art-flow var(--anim-flow,1.2s) linear infinite;opacity:1}
+@keyframes art-flow{to{stroke-dashoffset:-22}}
+/* staking: blocks of the chain the coins support; they confirm one after another */
+.src-art .art-blocks rect{fill:var(--card-solid,var(--card))}
+.src-art .art-blocks rect{animation:art-block var(--anim-cycle,3s) var(--anim-ease,ease) infinite;animation-delay:calc(var(--k) * .375s)}
+@keyframes art-block{0%,60%,100%{fill:var(--card-solid,var(--card))}20%{fill:color-mix(in srgb,var(--art) 16%,transparent)}}
+/* protocols and loans: a verified protocol, a loan smaller than its collateral */
+.src-art .art-box{fill:var(--card-solid,var(--card))}
+.src-art .art-tick{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.src-art .art-collat{fill:url(#art-hatch)}
+.src-art .art-loan{fill:none;stroke-dasharray:4 4}
+.src-art .art-base{stroke-linecap:round}
+.src-art .art-loan{transform-box:fill-box;transform-origin:bottom;animation:art-loan var(--anim-cycle,3s) var(--anim-ease,ease) infinite}
+@keyframes art-loan{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.85)}}
+/* same coin: placed, paid monthly, returned grown, for every coin in turn */
+.src-art .art-line{stroke-dasharray:5 6}
+.src-art .art-ticks{stroke-linecap:round}
+.src-art .art-gain{fill:none;stroke-dasharray:2 4;opacity:.6;transform-box:fill-box;transform-origin:center;animation:art-spin 12s linear infinite}
+.src-tile:not(:hover) .art-drops circle{visibility:hidden}
+.src-art .art-drops circle{fill:var(--art);stroke:none;opacity:0;animation:art-drip var(--anim-cycle,3s) var(--anim-ease,ease) infinite;animation-delay:calc(var(--k) * 1s)}
+@keyframes art-drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}75%{transform:translateY(56px);opacity:1}100%{transform:translateY(60px);opacity:0}}
+.src-art .art-cyc{opacity:0;animation:art-cyc 15s steps(1,end) infinite;animation-delay:calc((var(--k) * 3s) - 15s)}
+.src-art .art-cyc:first-of-type{opacity:1}
+@keyframes art-cyc{0%{opacity:1}20%{opacity:0}100%{opacity:0}}
+@keyframes art-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.src-art *{animation:none!important}}
+
+/* Step and security drawings belong to the "schema" style; other styles keep their icons. */
+.step-art,.trust-art{display:none}
+
+/* ==========================================================================
+   Glass layer. Loaded after styles.css when config.json has "style": "glass".
+   It keeps every layout rule from styles.css and replaces the visual world:
+   smoked-glass plates, one emerald used as light, capsule controls, a single
+   grotesque in two weights. Dark and light follow the system setting.
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  --ink:#0b1915;
+  --paper:#e9efec;
+  --card:rgba(246,251,249,.36);
+  --card-hero:rgba(246,251,249,.3);
+  --card-solid:#f7faf8;
+  --field:rgba(255,255,255,.66);
+  --muted:#46564f;
+  --muted-on-glow:#2c5244;
+  --line:rgba(11,25,21,.11);
+  --line-strong:rgba(11,25,21,.24);
+  --accent:#12694f;
+  --accent-hi:#1a7d5f;
+  --accent-hover:#0e5742;
+  --on-accent:#ffffff;
+  --accent-soft:rgba(18,105,79,.10);
+  --accent-text:#0f6149;
+  --brass:#0f6149;
+  --brass-text:#0f6149;
+  --warn:#7a4f0e;
+  --warn-soft:rgba(160,110,20,.12);
+  --warn-rim:rgba(122,79,14,.22);
+  --panel:#0b241d;
+  --panel-bg:radial-gradient(120% 90% at 100% 0%,rgba(86,211,168,.34),transparent 55%),#0b241d;
+  --final-bg:#0b241d;
+  --panel-ink:#eef5f1;
+  --panel-muted:#b0d6c7;
+  --panel-line:rgba(255,255,255,.14);
+  --panel-accent:#56d3a8;
+  --panel-accent-hover:#72dfb9;
+  --panel-on-accent:#03130d;
+  --panel-warn:#e6c07c;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -36px rgba(11,60,45,.35);
+  --glass-rim:rgba(255,255,255,.78);
+  --glass-rim-hi:#ffffff;
+  --rim:linear-gradient(145deg,#fff,rgba(255,255,255,.62) 30%,rgba(255,255,255,.5) 70%,rgba(255,255,255,.92));
+  --rim-hi:linear-gradient(145deg,#fff,#fff);
+  --sheen:rgba(255,255,255,.4);
+  --btn-smoke:rgba(255,255,255,.5);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9);
+  --glass-blur:blur(18px) saturate(150%);
+  --chip-bg:linear-gradient(120deg,rgba(255,255,255,.86),rgba(255,255,255,.46));
+  --hover-fill:rgba(11,25,21,.06);
+  --lang-on-bg:#0b1915;
+  --lang-on-ink:#ffffff;
+  --header-glass:rgba(233,239,236,.72);
+  --menu-glass:rgba(233,239,236,.92);
+  --glow:20,138,102;
+  --glow-2:24,128,136;
+  --lead-on-glow:#3c4c45;
+  --eyebrow-on-glow:#0a3a2c;
+  --glow-hot:34,170,128;   /* on a pale ground the crest is a stronger green, not white */
+  --glow-peak:.8;
+  --rib-dark:rgba(11,25,21,.26);
+  --rib-light:rgba(255,255,255,.6);
+  --haze:rgba(24,150,112,.26);
+  --plate-glow:rgba(24,150,112,.24);
+  --r-s:12px;
+  --r-m:14px;
+  --r-l:22px;
+  --display:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+  --body:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#f1f6f3;
+    --paper:#060a09;
+    --card:rgba(12,19,17,.52);
+    --card-hero:rgba(10,17,15,.5);
+    --card-solid:#0e1513;
+    --field:rgba(255,255,255,.055);
+    --muted:#a3b0aa;
+    --muted-on-glow:#b4cfc4;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.22);
+    --accent:#35c795;
+    --accent-hi:#58dbac;
+    --accent-hover:#4ad6a6;
+    --on-accent:#03130d;
+    --accent-soft:rgba(53,199,149,.13);
+    --accent-text:#74e0bb;
+    --brass:#74e0bb;
+    --brass-text:#8fe3c6;
+    --warn:#e6c07c;
+    --warn-soft:rgba(230,192,124,.10);
+    --warn-rim:rgba(230,192,124,.26);
+    --panel:#0b1d17;
+    --panel-bg:radial-gradient(120% 90% at 100% 0%,rgba(53,199,149,.30),transparent 58%),linear-gradient(180deg,rgba(53,199,149,.10),rgba(53,199,149,.03));
+    --final-bg:#060a09;
+    --panel-ink:#f1f6f3;
+    --panel-muted:#a6d2c1;
+    --panel-line:rgba(255,255,255,.12);
+    --panel-accent:#35c795;
+    --panel-accent-hover:#58dbac;
+    --panel-on-accent:#03130d;
+    --panel-warn:#e6c07c;
+    --shadow:inset 0 1px 0 rgba(255,255,255,.16),0 40px 80px -50px rgba(0,0,0,.9);
+    --glass-rim:rgba(255,255,255,.12);
+    --glass-rim-hi:rgba(255,255,255,.26);
+    --rim:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 28%,rgba(255,255,255,.05) 72%,rgba(255,255,255,.17));
+    --rim-hi:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.16) 28%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.3));
+    --sheen:rgba(255,255,255,.065);
+    --btn-smoke:rgba(6,10,9,.5);
+    --glass-hi:inset 0 1px 0 rgba(255,255,255,.14);
+    --chip-bg:linear-gradient(120deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+    --hover-fill:rgba(255,255,255,.07);
+    --lang-on-bg:rgba(255,255,255,.16);
+    --lang-on-ink:#ffffff;
+    --header-glass:rgba(6,10,9,.62);
+    --menu-glass:rgba(6,10,9,.9);
+    --glow:53,199,149;
+    --glow-2:58,184,186;
+    --lead-on-glow:#c8d4ce;
+    --eyebrow-on-glow:#cdeee1;
+    --glow-hot:130,218,186;
+    --glow-peak:.66;
+    --rib-dark:rgba(0,0,0,.62);
+    --rib-light:rgba(255,255,255,.05);
+    --haze:rgba(53,199,149,.12);
+    --plate-glow:rgba(53,199,149,0);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#f1f6f3;
+  --paper:#060a09;
+  --card:rgba(12,19,17,.52);
+  --card-hero:rgba(10,17,15,.5);
+  --card-solid:#0e1513;
+  --field:rgba(255,255,255,.055);
+  --muted:#a3b0aa;
+  --muted-on-glow:#b4cfc4;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.22);
+  --accent:#35c795;
+  --accent-hi:#58dbac;
+  --accent-hover:#4ad6a6;
+  --on-accent:#03130d;
+  --accent-soft:rgba(53,199,149,.13);
+  --accent-text:#74e0bb;
+  --brass:#74e0bb;
+  --brass-text:#8fe3c6;
+  --warn:#e6c07c;
+  --warn-soft:rgba(230,192,124,.10);
+  --warn-rim:rgba(230,192,124,.26);
+  --panel:#0b1d17;
+  --panel-bg:radial-gradient(120% 90% at 100% 0%,rgba(53,199,149,.30),transparent 58%),linear-gradient(180deg,rgba(53,199,149,.10),rgba(53,199,149,.03));
+  --final-bg:#060a09;
+  --panel-ink:#f1f6f3;
+  --panel-muted:#a6d2c1;
+  --panel-line:rgba(255,255,255,.12);
+  --panel-accent:#35c795;
+  --panel-accent-hover:#58dbac;
+  --panel-on-accent:#03130d;
+  --panel-warn:#e6c07c;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.16),0 40px 80px -50px rgba(0,0,0,.9);
+  --glass-rim:rgba(255,255,255,.12);
+  --glass-rim-hi:rgba(255,255,255,.26);
+  --rim:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 28%,rgba(255,255,255,.05) 72%,rgba(255,255,255,.17));
+  --rim-hi:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.16) 28%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.3));
+  --sheen:rgba(255,255,255,.065);
+  --btn-smoke:rgba(6,10,9,.5);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.14);
+  --chip-bg:linear-gradient(120deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+  --hover-fill:rgba(255,255,255,.07);
+  --lang-on-bg:rgba(255,255,255,.16);
+  --lang-on-ink:#ffffff;
+  --header-glass:rgba(6,10,9,.62);
+  --menu-glass:rgba(6,10,9,.9);
+  --glow:53,199,149;
+  --glow-2:58,184,186;
+  --lead-on-glow:#c8d4ce;
+  --eyebrow-on-glow:#cdeee1;
+  --glow-hot:130,218,186;
+  --glow-peak:.66;
+  --rib-dark:rgba(0,0,0,.62);
+  --rib-light:rgba(255,255,255,.05);
+  --haze:rgba(53,199,149,.12);
+  --plate-glow:rgba(53,199,149,0);
+}
+
+/* ---------- Base ---------- */
+html{background:var(--paper);scrollbar-color:rgba(var(--glow),.5) transparent}
+::selection{background:rgba(var(--glow),.34);color:var(--ink)}
+input,select{caret-color:var(--accent)}
+/* Heading scale: weight steps down 500 → 400 as size grows past h2; h3–h6 stay 500 for small-size legibility. */
+h1{font-size:clamp(2.125rem,1.1rem + 4.4vw,4rem);line-height:1.05;font-weight:500;letter-spacing:-.03em}
+h2{font-size:clamp(1.625rem,1.05rem + 2.3vw,2.75rem);line-height:1.1;font-weight:400;letter-spacing:-.03em}
+h3,.h3,h4,h5,h6{font-weight:500;letter-spacing:-.01em}
+h6{letter-spacing:.01em}
+b,strong{font-weight:500}
+.num{font-variant-numeric:lining-nums proportional-nums}
+.res-big,.calc-quick b{font-variant-numeric:lining-nums tabular-nums}   /* only the figures that change while typing */
+.logo{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- Plates: every card is the same smoked glass ---------- */
+.rates,.steps,.plan,.calc,.src-tile,.trust-card,.partner,.stub-calc,.toc{
+  --plate-fill:var(--card);
+  --plate-light:linear-gradient(160deg,var(--sheen),transparent 42%);
+  position:relative;
+  background:var(--plate-light),linear-gradient(var(--plate-fill),var(--plate-fill));
+  border:0;
+  border-radius:var(--r-l);
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+/* The rim: a 1px gradient ring drawn on its own layer, so it never shows through the translucent body. */
+.rates::after,.steps::after,.plan::after,.calc::after,.src-tile::after,.trust-card::after,.partner::after,.stub-calc::after,.toc::after{
+  content:"";position:absolute;inset:0;z-index:2;padding:1px;border-radius:inherit;pointer-events:none;background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+.plan:hover,.trust-card:hover{--rim:var(--rim-hi)}
+.rates{--plate-fill:var(--card-hero)}   /* the hero plate lets more of the dome through */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .rates,.steps,.plan,.calc,.src-tile,.trust-card,.partner,.stub-calc,.toc{--plate-fill:var(--card-solid)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .rates,.steps,.plan,.calc,.src-tile,.trust-card,.partner,.stub-calc,.toc{--plate-fill:var(--card-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* ---------- Buttons and capsules ---------- */
+.btn{padding:12px 24px;border-radius:999px;font-weight:500;transition:background-color .2s,border-color .2s,box-shadow .2s,color .2s}
+.btn-sm{padding:8px 16px}
+.btn-primary{background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--on-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 16px 30px -18px rgba(var(--glow),.85)}
+.btn-primary:hover{background:linear-gradient(180deg,var(--accent-hi),var(--accent-hover))}
+.btn-ghost,.icon-btn{background:var(--chip-bg),var(--btn-smoke);border-color:var(--glass-rim);color:var(--ink);box-shadow:var(--glass-hi);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-ghost:hover,.icon-btn:hover{border-color:var(--glass-rim-hi)}
+.icon-btn{border-radius:999px}
+.result .btn-primary,.final .btn-primary{background:linear-gradient(180deg,var(--panel-accent-hover),var(--panel-accent));color:var(--panel-on-accent)}
+.result .btn-primary:hover,.final .btn-primary:hover{background:linear-gradient(180deg,var(--panel-accent-hover),var(--panel-accent-hover))}
+.tag,.chip,.bonus{background:var(--chip-bg);border:1px solid var(--glass-rim);box-shadow:var(--glass-hi);color:var(--ink);font-weight:500}
+.tag{padding:4px 12px;border-color:var(--line-strong)}
+.bonus{border-color:rgba(var(--glow),.45);color:var(--accent-text)}
+.soon-tag{border-radius:999px;border-color:var(--line-strong);font-weight:500}
+
+/* ---------- Header ---------- */
+.site-header{background:transparent;transition:background-color .25s,border-color .25s}
+.site-header.is-stuck{background:var(--header-glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.nav-menu ul{gap:0;padding:4px;border:1px solid var(--glass-rim);border-radius:999px;background:var(--chip-bg),var(--btn-smoke);box-shadow:var(--glass-hi);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav-menu a{display:block;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:400;transition:background-color .2s,color .2s}
+.nav-menu a:hover{background:var(--hover-fill)}
+.lang{gap:2px;padding:3px;border-color:var(--glass-rim);border-radius:999px;background:var(--chip-bg),var(--btn-smoke);box-shadow:var(--glass-hi);overflow:visible}
+.lang a{min-width:36px;min-height:28px;border-radius:999px;font-weight:500}
+.lang a[aria-current]{background:var(--lang-on-bg);color:var(--lang-on-ink)}
+.menu{background:var(--menu-glass);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+.menu::backdrop{background:rgba(0,0,0,.35)}
+.menu-nav a{font-weight:300;font-size:28px;letter-spacing:-.02em}
+.menu-nav .menu-lang .lang a{min-width:64px;min-height:44px;font-size:15px;font-weight:500}
+
+/* ---------- Partner bar ---------- */
+.partner-bar{position:relative;z-index:2;background:linear-gradient(90deg,rgba(var(--glow),.18),rgba(var(--glow),.05));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.partner-bar a{font-weight:500}
+.pbar-close{background:none;box-shadow:none}
+
+/* ---------- Hero: the rate card floats over a light dome behind fluted glass ---------- */
+/* The hero slides up under the transparent header so the dome can crown the card. */
+.hero{position:relative;isolation:isolate;overflow:clip;margin-top:calc(-1 * var(--header-h));padding-top:calc(var(--header-h) + 20px)}
+@media (min-width:768px){.hero{padding-top:calc(var(--header-h) + 48px)}}
+@media (min-width:1080px){.hero{padding-top:calc(var(--header-h) + 64px)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(80% 52% at 50% 26%,rgba(var(--glow),.16),transparent 72%);transition:opacity .9s}
+.hero.has-flute::before{opacity:0}   /* the canvas paints its own bloom */
+.flute{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s cubic-bezier(.16,1,.3,1)}
+.flute.is-on{opacity:1}
+/* Fades to the ground at the bottom and darkens toward both sides (vignette). */
+.hero .flute{-webkit-mask-image:linear-gradient(to bottom,#000 38%,transparent 92%),linear-gradient(to right,transparent 14%,#000 36%,#000 64%,transparent 86%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 38%,transparent 92%),linear-gradient(to right,transparent 14%,#000 36%,#000 64%,transparent 86%);mask-composite:intersect}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--eyebrow-on-glow)}
+/* A soft scrim of ground colour behind the copy keeps text readable when the beam passes behind it. */
+.hero-copy{position:relative}
+.hero-copy::before{content:"";position:absolute;inset:-48px -64px -40px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--paper) 82%,transparent),color-mix(in srgb,var(--paper) 55%,transparent) 62%,transparent)}
+.hero .lead{color:var(--lead-on-glow)}
+.facts b{font-weight:400;letter-spacing:-.01em}
+
+/* Rate card */
+.rates-head span{color:var(--muted)}
+a.rate-row{transition:background .2s,box-shadow .2s}
+a.rate-row:hover,a.rate-row:focus-visible{background:linear-gradient(90deg,rgba(var(--glow),.18),rgba(var(--glow),.03));box-shadow:inset 0 0 0 1px rgba(var(--glow),.35)}
+.rates{--row-r:14px}
+.coin{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 16px -10px rgba(0,0,0,.6)}
+.rate b{font-weight:300;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
+.rate b span{font-size:.5em;font-weight:400;letter-spacing:0;color:var(--muted)}
+.rate-soon{font-weight:400}
+@media (min-width:768px){.rate b{font-size:30px}}
+
+/* ---------- Blocks: a faint haze gives the glass something to blur ---------- */
+.block{position:relative}
+.block::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(54% 56% at 72% 66%,var(--haze),transparent 72%)}
+.block:nth-of-type(even)::before{background:radial-gradient(54% 56% at 28% 66%,var(--haze),transparent 72%)}
+.block > .wrap{position:relative;z-index:1}
+
+/* Light theme: a pale ground gives glass nothing to show, so light sits behind the key plates. */
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(34% 46% at 50% 62%,var(--plate-glow),transparent 72%)}
+@media (min-width:1080px){.hero::after{background:radial-gradient(26% 50% at 76% 46%,var(--plate-glow),transparent 72%)}}
+#plans::before{background:radial-gradient(30% 52% at 24% 62%,var(--haze),transparent 72%),radial-gradient(30% 52% at 76% 62%,var(--haze),transparent 72%)}
+
+/* How it works: one plate, hairline dividers */
+.steps{gap:0}
+.step{background:none;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step-n{font-size:13px;font-weight:400;letter-spacing:.1em}
+@media (min-width:640px){
+  .step:nth-child(2){border-top:0}
+  .step:nth-child(even){border-left:1px solid var(--line)}
+}
+@media (min-width:1080px){
+  .step{border-top:0}
+  .step + .step{border-left:1px solid var(--line)}
+}
+
+/* Plans */
+.plan-main{--muted:var(--muted-on-glow);--plate-light:linear-gradient(160deg,var(--sheen),transparent 42%),radial-gradient(70% 26% at 50% 104%,rgba(var(--glow),.16),transparent 70%);--rim:linear-gradient(145deg,rgba(var(--glow),.95),rgba(var(--glow),.42) 40%,rgba(var(--glow),.6));box-shadow:var(--shadow),0 50px 90px -60px rgba(var(--glow),.6)}
+.plan-main:hover{--rim:linear-gradient(145deg,rgba(var(--glow),1),rgba(var(--glow),.7))}
+.rows>div{border-bottom:1px dotted var(--line-strong)}
+.rows dd{font-weight:500}
+.rows dd.tbc{font-weight:400}
+
+/* Calculator */
+.control{border-color:var(--glass-rim);border-radius:14px;background-color:var(--field);font-weight:400}
+.control:hover{border-color:var(--glass-rim-hi)}
+.control-suffix{font-weight:500}
+.coin-list{background:var(--card-solid);border-color:var(--glass-rim);border-radius:18px;box-shadow:var(--glass-hi),0 30px 60px -30px rgba(0,0,0,.55)}
+.coin-list li{border-radius:12px}
+.coin-list li[aria-selected="true"]{font-weight:500}
+.calc-quick{padding:12px 0 0;border-top:1px dotted var(--line-strong);border-radius:0;background:none}   /* a line in the form, not a plate inside a plate */
+.calc-quick b{font-weight:500}
+.seg span{border-color:var(--glass-rim);border-radius:999px;background:var(--field);font-weight:500}
+.seg label:hover span{border-color:var(--glass-rim-hi)}
+.seg input:checked + span{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.result{background:var(--panel-bg);border-top:1px solid var(--panel-line)}
+.res-big{font-weight:300;letter-spacing:-.03em}
+@media (min-width:900px){.result{border-top:0;border-left:1px solid var(--panel-line)}}
+
+/* Sources, security, partner */
+.src>b{font-weight:500}
+.src-label,.toc-title{font-weight:500;letter-spacing:.1em}
+.trust-link{font-weight:500}
+.notice{border:1px solid var(--warn-rim);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.notice-i{font-weight:500}
+.partner{--plate-light:linear-gradient(120deg,rgba(var(--glow),.16),rgba(var(--glow),.03))}
+.partner-logo{border-color:var(--glass-rim);border-radius:14px;background:var(--chip-bg);box-shadow:var(--glass-hi);font-weight:500}
+.partner-tag{font-weight:500}
+.partner .btn{background:var(--chip-bg),var(--btn-smoke)}
+
+/* FAQ */
+.faq summary{font-weight:400;font-size:17px}
+.faq summary::after{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--glass-rim);border-radius:50%;background:var(--chip-bg);box-shadow:var(--glass-hi);font-size:18px;color:var(--ink)}
+.faq details p{padding-right:46px}
+@media (min-width:768px){.faq summary{font-size:19px}}
+
+/* ---------- Final call: a quiet dark band, no light ---------- */
+.final{position:relative;background:var(--final-bg);border-top:1px solid var(--line)}
+
+/* ---------- Footer, placeholder, long-text pages ---------- */
+.icon-btn.tg{border-radius:999px}
+.stub{position:relative}
+.stub-art{border:1px solid var(--glass-rim);background:var(--chip-bg);box-shadow:var(--glass-hi),0 30px 60px -30px rgba(var(--glow),.7)}
+.prose h2{font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem);letter-spacing:-.02em}
+@media (min-width:1000px){.toc::after{display:none}.toc{border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ---------- Footer: centred ---------- */
+.site-footer{text-align:center}
+.foot-top{justify-items:center}
+.foot-links{justify-items:center;justify-content:center}
+.foot-right{justify-content:center}
+.foot-legal{margin-inline:auto}
+@media (min-width:1080px){.foot-top{grid-template-columns:1fr;gap:20px}}
+
+
+
+/* ---------- Control heights: two sizes for the whole page ----------
+   L 52px — everything in the content: buttons, form fields, coin picker, term segments, the language switch in the phone menu.
+   M 44px — page chrome: header and footer buttons, icon buttons, the nav and language capsules. */
+:root{--ctl-l:52px;--ctl-m:44px}
+.btn{min-height:var(--ctl-l)}
+.btn-sm{min-height:var(--ctl-m);padding-block:0}
+.icon-btn,.icon-btn.tg{width:var(--ctl-m);height:var(--ctl-m)}
+.seg span{min-height:var(--ctl-l)}
+.lang,.nav-menu ul{box-sizing:border-box;height:var(--ctl-m);align-items:stretch}
+.lang a{min-height:0}
+.nav-menu ul li{display:flex}
+.nav-menu a{display:flex;align-items:center;padding-block:0}
+.menu-lang .lang{height:var(--ctl-l)}
+
+/* Light text on a dark pill looks bolder than dark text on the green one at the same weight,
+   so in the dark theme glass buttons drop one step (400) to read as the same thickness. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-ghost{font-weight:400}}
+:root[data-theme="dark"] .btn-ghost{font-weight:400}
+
+/* No hairlines across the page: sections and the hero facts are separated by space alone. */
+.facts{border-top:0}
+.block,.final{border-top:0}
+.foot-top{border-bottom:0}
+
+/* Rate rows: the green hover plate keeps its width; the coin and the rate sit 16-18px inside it, never on its edge. */
+.rate-row{padding:14px 16px}
+@media (min-width:768px){.rate-row{padding:16px 18px}}
+
+/* ---------- Text spacing, one scale for similar blocks ----------
+   Card icon → first line 16px; card title → its text 10px; section/band title → its text 12px;
+   every section, the final band included, uses the same vertical padding (--gap-block: 56 / 72 / 88). */
+.step-ico{margin-bottom:10px}
+@media (min-width:1080px){.step-ico{margin-bottom:10px}}
+.step h3{margin:10px 0 10px}
+.final{padding:var(--gap-block) 0}
+.final p{margin-top:12px}
+
+/* Tablet and large phones (600-1079): everything stacks in one column, so the hero copy, section heads and the final band are centred.
+   Card text stays left-aligned for reading. */
+@media (min-width:600px) and (max-width:1079px){
+  .hero-copy{text-align:center}
+  .hero .lead{margin-inline:auto}
+  .hero .cta-row{justify-content:center}
+  .sec-head{text-align:center;justify-items:center}
+  .sec-head p{margin-inline:auto}
+  .final-in{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .final .btn{min-width:280px}
+}
+
+/* Footer hierarchy: the links (14px) lead; the legal note and the copyright are small print (12px) on every screen. */
+.foot-legal,.foot-copy{font-size:12px;line-height:1.55}
+
+/* Desktop footer (>=1080): one row — logo on the left, links in the middle, language + Telegram on the right.
+   Phones and tablets keep the centred stack. */
+@media (min-width:1080px){
+  .site-footer{text-align:left}
+  .foot-top{grid-template-columns:auto 1fr auto;justify-items:stretch;align-items:center;gap:40px}
+  .foot-links{justify-content:center;gap:0 4px}
+  .foot-links a{white-space:nowrap;padding:0 8px}
+  .foot-right{justify-content:flex-end}
+  .foot-legal{margin-inline:0}
+}
+@media (min-width:1440px){.foot-links{flex-wrap:nowrap}}
+
+/* Desktop footer, final: logo | links | language + Telegram on ONE line at every desktop width.
+   Links never wrap; their size scales with the screen (12px at 1080 → 14px from ~1480) so they always fit.
+   The legal note below spans the full page width. */
+@media (min-width:1080px){
+  .foot-top{gap:24px}
+  .foot-links{flex-wrap:nowrap;gap:0 2px}
+  .foot-links a{font-size:clamp(12px,.95vw,14px);padding:0 clamp(6px,.6vw,10px)}
+  .foot-legal{max-width:none;width:100%}
+}
+/* 1080-1199: the longest (RU) links need the room, so the footer logo shows its mark only and spacing tightens. */
+@media (min-width:1080px) and (max-width:1199px){
+  .foot-top{gap:16px}
+  .foot-links a{padding:0 4px}
+  .site-footer .logo span{display:none}
+}
+
+/* ==========================================================================
+   "schema" style. Loaded after glass.css (no liquid layer, no WebGL fluid).
+   A flat technical sheet: near-black ground (off-white in light), a line grid
+   with a few lit emerald traces behind the hero, flat plates with one hairline
+   rim, rectangular controls, flat line icons in small framed squares.
+   No glass, no blur on plates, no glow. Emerald marks data and the lit traces.
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  --ink:#0d1110;
+  --paper:#f5f6f5;
+  --card:#ffffff;
+  --card-hero:#ffffff;
+  --card-solid:#ffffff;
+  --field:#ffffff;
+  --muted:#535c58;
+  --muted-on-glow:#535c58;
+  --line:rgba(13,17,16,.1);
+  --line-strong:rgba(13,17,16,.2);
+  --glass-rim:rgba(13,17,16,.14);
+  --glass-rim-hi:rgba(13,17,16,.32);
+  --chip-bg:#ffffff;
+  --btn-smoke:#ffffff;
+  --glass-hi:none;
+  --shadow:none;
+  --rim:none;
+  --rim-hi:none;
+  --sheen:transparent;
+  --hover-fill:rgba(13,17,16,.05);
+  --header-glass:rgba(245,246,245,.86);
+  --menu-glass:#f5f6f5;
+  --lang-on-bg:#0d1110;
+  --lang-on-ink:#ffffff;
+  --btn-main:#0d1110;
+  --btn-main-ink:#ffffff;
+  --btn-main-hover:#2a302e;
+  --sc-grid:rgba(13,17,16,.07);
+  --sc-cross:rgba(13,17,16,.22);
+  --sc-trace:rgba(18,105,79,.3);
+  --sc-node:#12694f;
+  --sc-pulse:18,105,79;
+  --sc-frame:#ffffff;
+  --sc-ic:#12694f;
+  --art-2:#1f7f86;
+  --r-s:8px;
+  --r-m:8px;
+  --r-l:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#eef1f0;
+    --paper:#0a0b0b;
+    --card:#111413;
+    --card-hero:#111413;
+    --card-solid:#111413;
+    --field:#0d0f0f;
+    --muted:#9aa3a0;
+    --muted-on-glow:#9aa3a0;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --glass-rim:rgba(255,255,255,.12);
+    --glass-rim-hi:rgba(255,255,255,.28);
+    --chip-bg:#141817;
+    --btn-smoke:#141817;
+    --hover-fill:rgba(255,255,255,.05);
+    --header-glass:rgba(10,11,11,.86);
+    --menu-glass:#0a0b0b;
+    --lang-on-bg:#eef1f0;
+    --lang-on-ink:#0a0b0b;
+    --btn-main:#f2f4f3;
+    --btn-main-ink:#0a0b0b;
+    --btn-main-hover:#d4d9d7;
+    --sc-grid:rgba(255,255,255,.075);
+    --sc-cross:rgba(255,255,255,.22);
+    --sc-trace:rgba(53,199,149,.32);
+    --sc-node:#35c795;
+    --sc-pulse:116,224,187;
+    --sc-frame:#141817;
+    --sc-ic:#74e0bb;
+    --art-2:#3ab8ba;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#eef1f0;
+  --paper:#0a0b0b;
+  --card:#111413;
+  --card-hero:#111413;
+  --card-solid:#111413;
+  --field:#0d0f0f;
+  --muted:#9aa3a0;
+  --muted-on-glow:#9aa3a0;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --glass-rim:rgba(255,255,255,.12);
+  --glass-rim-hi:rgba(255,255,255,.28);
+  --chip-bg:#141817;
+  --btn-smoke:#141817;
+  --hover-fill:rgba(255,255,255,.05);
+  --header-glass:rgba(10,11,11,.86);
+  --menu-glass:#0a0b0b;
+  --lang-on-bg:#eef1f0;
+  --lang-on-ink:#0a0b0b;
+  --btn-main:#f2f4f3;
+  --btn-main-ink:#0a0b0b;
+  --btn-main-hover:#d4d9d7;
+  --sc-grid:rgba(255,255,255,.075);
+  --sc-cross:rgba(255,255,255,.22);
+  --sc-trace:rgba(53,199,149,.32);
+  --sc-node:#35c795;
+  --sc-pulse:116,224,187;
+  --sc-frame:#141817;
+  --sc-ic:#74e0bb;
+  --art-2:#3ab8ba;
+}
+
+/* ---------- Ground: flat, no haze, no dome ---------- */
+.hero::before,.hero::after,.block::before,#plans::before,.hero-copy::before{display:none}
+.hero .flute{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+
+/* Blueprint frame: two hairlines down the container edges, and a hairline across the top of each section. */
+main{position:relative}
+@media (min-width:1080px){
+  main::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(var(--line),var(--line)) calc(50% - min(640px,50%) + 12px) 0/1px 100% no-repeat,
+               linear-gradient(var(--line),var(--line)) calc(50% + min(640px,50%) - 12px) 0/1px 100% no-repeat}
+  .block{border-top:1px solid var(--line)}
+}
+
+/* ---------- Plates: flat, one hairline rim, no blur, no sheen ---------- */
+.rates,.steps,.plan,.calc,.src-tile,.trust-card,.partner,.stub-calc,.toc{
+  background:var(--card);
+  box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid var(--line);
+  border-radius:var(--r-l);
+}
+.rates::after,.steps::after,.plan::after,.calc::after,.src-tile::after,.trust-card::after,.partner::after,.stub-calc::after,.toc::after{display:none}
+.plan:hover,.trust-card:hover,.src-tile:hover{border-color:var(--line-strong)}
+.plan-main{border-color:var(--sc-node);box-shadow:none}
+.plan-main:hover{border-color:var(--sc-node)}
+.partner{background:var(--card)}
+.notice{-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:var(--r-m)}
+.result,.final{background:var(--card)}
+.result{border:1px solid var(--line)}
+.site-header.is-stuck{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.menu{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- Controls: rectangles, flat, no glow ---------- */
+.btn{border-radius:var(--r-m);font-weight:500;box-shadow:none;transition:background-color .2s,border-color .2s,color .2s}
+.btn:hover{transform:none}
+.btn-primary,.result .btn-primary,.final .btn-primary{background:var(--btn-main);color:var(--btn-main-ink);box-shadow:none}
+.btn-primary:hover,.btn-primary:focus-visible,.result .btn-primary:hover,.final .btn-primary:hover{background:var(--btn-main-hover);box-shadow:none}
+.btn-ghost,.icon-btn,.partner .btn{background:var(--chip-bg);border:1px solid var(--glass-rim);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn-ghost:hover,.btn-ghost:focus-visible,.icon-btn:hover,.icon-btn:focus-visible{border-color:var(--glass-rim-hi);background:var(--chip-bg);box-shadow:none}
+.icon-btn{border-radius:var(--r-m)}
+.icon-btn.tg:hover,.icon-btn.tg:focus-visible{color:#2aabee;border-color:rgba(42,171,238,.6);background:var(--chip-bg);box-shadow:none}
+.nav-menu ul{gap:4px;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav-menu a{border:1px solid var(--glass-rim);border-radius:6px;background:var(--chip-bg);font-size:13px;min-height:32px;padding-inline:11px}
+.nav-menu a:hover,.nav-menu a:focus-visible{border-color:var(--glass-rim-hi);background:var(--chip-bg);box-shadow:none}
+.lang{border:1px solid var(--glass-rim);border-radius:6px;background:var(--chip-bg);box-shadow:none;padding:2px}
+.lang a{border-radius:4px}
+.lang a:hover,.lang a:focus-visible{box-shadow:none;background:var(--hover-fill)}
+.lang a[aria-current]:hover{background:var(--lang-on-bg)}
+.seg span{border-radius:var(--r-m);background:var(--field);border-color:var(--glass-rim);box-shadow:none}
+.seg label:hover span,.seg input:focus-visible + span{border-color:var(--glass-rim-hi);box-shadow:none}
+.seg input:checked + span{border-color:var(--sc-node);box-shadow:none}
+.control{border-radius:var(--r-m);background-color:var(--field);border-color:var(--glass-rim);box-shadow:none}
+.tag,.chip,.bonus,.partner-logo,.coin-btn,.stub-art{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:6px}
+.faq summary::after{border-radius:6px;box-shadow:none}
+a.rate-row{border-radius:8px}
+a.rate-row:hover,a.rate-row:focus-visible{background:var(--hover-fill);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.coin{box-shadow:none}
+
+/* ---------- Icons: flat line glyphs in a small framed square ---------- */
+.step-ico,.trust-ic3d,.fact-ic{
+  box-sizing:border-box;width:44px;height:44px;margin:0;padding:10px;
+  border:1px solid var(--line-strong);border-radius:8px;background:var(--sc-frame);color:var(--sc-ic);overflow:visible
+}
+.fact-ic{width:40px;height:40px;padding:9px}
+@media (min-width:1080px){
+  .step-ico,.trust-ic3d{width:48px;height:48px;padding:11px}
+}
+.step-ico{margin-bottom:16px}
+.trust-ic3d{margin-bottom:12px}
+
+/* ---------- Type: lighter display, plain labels ---------- */
+h1{font-weight:400;letter-spacing:-.035em}
+h2{font-weight:400;letter-spacing:-.03em}
+
+/* ---------- Compact rate card: the whole card fits a laptop screen beside the headline ---------- */
+.rates{padding:18px 16px 16px}
+.rate-row{padding:10px 14px}
+.rate-row .coin{width:34px;height:34px}
+.rate-row .coin svg{width:20px;height:20px}
+.rate b{font-size:24px}
+.rate small,.rate-name small{font-size:12px}
+.rates-head{margin-bottom:6px}
+.rates-note{padding-top:10px;font-size:12px;line-height:1.45}
+@media (min-width:1080px){
+  .hero{padding-top:88px}
+  .hero-grid{align-items:start}
+}
+
+/* Hero facts: the figure stays on one line on narrow desktops. */
+.facts b{white-space:nowrap}
+
+/* ==========================================================================
+   Unslop polish: every spacing step on the 4px grid, one type scale
+   (12, 14, 16, 18, 24, 32 and the display sizes), no negative tracking on
+   small text, and log in as a quiet text link beside the one header button.
+   ========================================================================== */
+.nav-menu a{padding-inline:12px;font-size:14px}
+.logo{gap:8px}
+.rates{padding:20px 16px 16px}
+.rate-row{padding:12px 16px}
+.rate-row .coin{width:32px;height:32px}
+.rates-head{margin-bottom:8px}
+.rates-note{padding-top:12px}
+.lead{margin-top:16px}
+.cta-row,.foot-right{gap:12px}
+.trust-link{padding:12px 0;margin:-12px 0}
+.plan{gap:16px}
+.plan-sub{margin-top:-4px;font-size:16px}
+.plan-foot{padding-top:8px}
+.trust-card{gap:12px}
+.step h3{margin:12px 0 8px}
+.step-hint{gap:8px}
+.notice{padding-inline:20px}
+.partner{gap:20px}
+.partner-logo{padding-block:8px;font-size:18px}
+.soon-tag{padding-inline:16px}
+.calc-form{gap:20px}
+.range{margin-top:16px}
+.range-ends{margin-top:8px}
+.err{margin-top:4px}
+.control.num,input.control{padding-left:16px}
+.coin-btn{padding-left:48px;font-size:16px}
+.result{gap:24px}
+.res-big{margin-bottom:8px}
+.res-dl{padding-top:16px}
+.faq summary{padding-block:20px}
+.src-body{padding:8px 24px 28px}
+.src-chip{padding:4px 8px;margin-bottom:4px;gap:8px;font-size:12px}
+.fact-ic{width:40px;height:40px;padding:8px}
+.step-ico,.trust-ic3d{width:44px;height:44px;padding:12px}
+@media (min-width:1080px){.step-ico,.trust-ic3d{width:48px;height:48px;padding:12px}}
+/* one scale for small text */
+.src-label,.res-note,.partner-tag,.rates-head .num,.rates-head time{font-size:12px}
+.step p,.trust-card p,.faq details p,.notice,.plan dd,.res-total{font-size:16px}
+.plan dt,.res-label{font-size:14px}
+/* no negative tracking below display sizes */
+h3,.h3,.num,.facts b,dd,b{letter-spacing:0}
+/* log in: a quiet text link, not a second button */
+.nav-login{background:none;border-color:transparent;padding-inline:12px;color:var(--muted)}
+.nav-login:hover,.nav-login:focus-visible{background:none;border-color:transparent;color:var(--ink)}
+/* the type scale, enforced where earlier rules were more specific */
+html .src-label{font-size:12px}
+.lang a,.range-ends{font-size:12px}
+.btn{font-size:16px}
+.btn-sm{font-size:14px}
+html .plan-sub,.coin-btn,select.control{font-size:16px}
+.rows dt,.res-dl dt{font-size:14px}
+.rows dd,.res-dl dd{font-size:16px}
+.lead,.faq summary{font-size:18px}
+h3,.h3,.logo span{font-size:18px}
+@media (min-width:1080px){h3,.h3,.logo span{font-size:20px}.foot-links a{font-size:14px}}
+@media (min-width:1080px) and (max-width:1279px){.foot-links a{font-size:13px}}
+.facts b{font-size:24px}
+/* remaining off-grid steps */
+.nav-right{gap:8px}
+.rows > div{padding-block:12px}
+.coin-list li{padding-inline:12px}
+html .coin-btn{padding-left:48px}
+html .step-hint{gap:8px}
+
+/* ==========================================================================
+   Structure: no row of floating cards. Each block is one ruled table whose
+   cells sit flush and share 1px rules; the table itself keeps the plate radius.
+   ========================================================================== */
+:root{--cell:var(--card);--cell-hi:color-mix(in srgb,var(--ink) 3%,var(--card))}
+/* ---------- Ruled tables instead of floating cards ----------
+   The container paints the 1px rules (gap over its line colour); cells paint the ground. */
+.steps,.trust,.sources-grid,.plans,.calc{
+  display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);padding:0;box-shadow:none;overflow:hidden
+}
+.step,.trust-card,.src-tile,.plan,.calc-form,.result{
+  background:var(--cell);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none
+}
+.step + .step{border-left:0}
+.step,.trust-card,.src-tile,.plan{transition:background-color .2s}
+.step:hover,.trust-card:hover,.src-tile:hover,.plan:hover{background:var(--cell-hi)}
+.plan-main{background:color-mix(in srgb,var(--sc-node) 7%,var(--paper))}
+.plan-main:hover{background:color-mix(in srgb,var(--sc-node) 10%,var(--paper))}
+.calc-form,.result{padding:28px}
+.result{border:0}
+
+/* Steps: four cells, the index in the top right corner. */
+@media (min-width:768px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{position:relative;padding:28px 24px 32px}
+.step .step-n{position:absolute;top:28px;right:24px;font:500 12px/1 ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,monospace;color:var(--muted)}
+.step .step-ico{margin-bottom:28px}
+
+/* Security: a large diagram cell beside a 2x2 grid of cells. */
+.trust{grid-template-columns:1fr}
+@media (min-width:768px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){
+  .trust{grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr))}
+  .trust::before{
+    content:"";grid-column:1;grid-row:1 / span 2;background:var(--cell) center/min(78%,340px) auto no-repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='1.5'%3E%3Cg stroke='%23ffffff' stroke-opacity='.22'%3E%3Ccircle cx='150' cy='150' r='140' stroke-dasharray='3 6'/%3E%3Ccircle cx='150' cy='150' r='104'/%3E%3Ccircle cx='150' cy='150' r='68'/%3E%3Cpath d='M150 0v300M0 150h300'/%3E%3C/g%3E%3Cg stroke='%2335c795'%3E%3Ccircle cx='150' cy='150' r='32'/%3E%3Cpath d='m136 151 10 10 19-21' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg fill='%2335c795'%3E%3Crect x='147' y='43' width='6' height='6'/%3E%3Crect x='251' y='147' width='6' height='6'/%3E%3Crect x='83' y='83' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E")
+  }
+}
+.trust-card{padding:28px 24px 32px}
+
+/* Income sources: three cells. */
+.sources-grid{grid-template-columns:1fr}
+@media (min-width:900px){.sources-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Plans: two cells side by side. */
+@media (min-width:768px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{padding:28px}
+
+/* Light theme: the diagram drawn in ink and the darker emerald. */
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .trust::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='1.5'%3E%3Cg stroke='%230d1110' stroke-opacity='.22'%3E%3Ccircle cx='150' cy='150' r='140' stroke-dasharray='3 6'/%3E%3Ccircle cx='150' cy='150' r='104'/%3E%3Ccircle cx='150' cy='150' r='68'/%3E%3Cpath d='M150 0v300M0 150h300'/%3E%3C/g%3E%3Cg stroke='%2312694f'%3E%3Ccircle cx='150' cy='150' r='32'/%3E%3Cpath d='m136 151 10 10 19-21' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg fill='%2312694f'%3E%3Crect x='147' y='43' width='6' height='6'/%3E%3Crect x='251' y='147' width='6' height='6'/%3E%3Crect x='83' y='83' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E")}
+}
+:root[data-theme="light"] .trust::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='1.5'%3E%3Cg stroke='%230d1110' stroke-opacity='.22'%3E%3Ccircle cx='150' cy='150' r='140' stroke-dasharray='3 6'/%3E%3Ccircle cx='150' cy='150' r='104'/%3E%3Ccircle cx='150' cy='150' r='68'/%3E%3Cpath d='M150 0v300M0 150h300'/%3E%3C/g%3E%3Cg stroke='%2312694f'%3E%3Ccircle cx='150' cy='150' r='32'/%3E%3Cpath d='m136 151 10 10 19-21' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg fill='%2312694f'%3E%3Crect x='147' y='43' width='6' height='6'/%3E%3Crect x='251' y='147' width='6' height='6'/%3E%3Crect x='83' y='83' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ==========================================================================
+   Blocks after Unkey: two-tone section heads, steps as tabs with a live
+   drawing, security cells headed by small drawings instead of icons.
+   ========================================================================== */
+/* Two-tone heads: the heading, then its line in a large muted voice. */
+.sec-head{display:block;margin-bottom:40px;max-width:900px}
+.sec-head h2{margin:0}
+.sec-head p{margin:12px 0 0;max-width:40ch;font-size:clamp(20px,1.2rem + .7vw,28px);line-height:1.3;letter-spacing:-.01em;color:var(--muted)}
+@media (min-width:600px) and (max-width:1079px){.sec-head{margin-inline:auto}.sec-head p{margin-inline:auto}}
+
+/* Drawings: shared strokes. Lines in the accent, frames and text stand-ins in the rule colour. */
+.step-art svg,.trust-art svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--sc-node);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sa-frame,.sa-field{stroke:var(--line-strong)}
+.sa-dim,.sa-dim path{stroke:var(--line-strong);stroke-width:5}
+.sa-link{stroke-dasharray:5 6}
+.sa-node,.sa-ok2 rect,.sa-cold rect,.sa-hot,.sa-move,.sa-dot{fill:var(--sc-node);stroke:none}
+.sa-src rect{fill:var(--line-strong);stroke:none}
+.sa-warn{fill:var(--warn);stroke:none}
+.sa-stop{stroke:var(--warn);stroke-dasharray:4 5}
+.sa-x{stroke:var(--warn);stroke-width:2}
+.sa-rule{stroke:var(--line)}
+.sa-row{fill:color-mix(in srgb,var(--sc-node) 14%,transparent);stroke:none}
+.sa-mrz{stroke:var(--line-strong);stroke-width:4;stroke-dasharray:3 4}
+.sa-gate,.sa-gate2{fill:var(--card)}
+.sa-tick{stroke-width:2.5}
+.sa-day{fill:var(--sc-node);stroke:none}
+.sa-pay{fill:color-mix(in srgb,var(--sc-node) 22%,transparent);transform-box:fill-box;transform-origin:bottom}
+.sa-cold rect{opacity:.75}
+
+/* Motion: every drawing loops while it is the active step or the hovered cell, and is still otherwise. */
+.sa-type{stroke-width:5;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:sa-type var(--anim-seq) var(--anim-ease) infinite;animation-delay:var(--d)}
+@keyframes sa-type{0%{stroke-dashoffset:var(--l)}35%,100%{stroke-dashoffset:0}}
+.sa-btn{animation:sa-btn var(--anim-seq) var(--anim-ease) infinite}
+@keyframes sa-btn{0%,55%{fill:transparent}65%,100%{fill:color-mix(in srgb,var(--sc-node) 25%,transparent)}}
+.sa-ok{opacity:0;animation:sa-ok var(--anim-seq) var(--anim-ease) infinite}
+@keyframes sa-ok{0%,65%{opacity:0}75%,100%{opacity:1}}
+.sa-scan{stroke-width:2;animation:sa-scanx var(--anim-cycle) var(--anim-ease) infinite}
+@keyframes sa-scanx{0%,100%{transform:translateX(0)}50%{transform:translateX(360px)}}
+.sa-tick{opacity:.25;animation:sa-tick var(--anim-cycle) var(--anim-ease) infinite}
+@keyframes sa-tick{0%,50%{opacity:.25}58%,80%{opacity:1}100%{opacity:.25}}
+.sa-dot1{animation:sa-dot1 var(--anim-cycle) linear infinite}
+.sa-dot2{animation:sa-dot2 var(--anim-cycle) linear infinite;animation-delay:1.5s;opacity:0}
+@keyframes sa-dot1{0%{transform:translate(0,0);opacity:1}20%{transform:translate(40px,0)}40%{transform:translate(40px,50px)}55%{transform:translate(80px,50px)}90%{transform:translate(204px,50px);opacity:1}100%{transform:translate(204px,50px);opacity:0}}
+@keyframes sa-dot2{0%{transform:translate(0,0);opacity:1}20%{transform:translate(40px,0)}40%{transform:translate(40px,-50px)}55%{transform:translate(80px,-50px)}90%{transform:translate(204px,-50px);opacity:1}100%{transform:translate(204px,-50px);opacity:0}}
+.sa-day{animation:sa-day var(--anim-seq) linear infinite;animation-delay:calc(var(--i) * .16s)}
+@keyframes sa-day{0%{opacity:.15}4%,80%{opacity:1}100%{opacity:.15}}
+.sa-pay{animation:sa-pay var(--anim-seq) var(--anim-ease) infinite}
+@keyframes sa-pay{0%,70%{transform:scaleY(.08)}82%,100%{transform:scaleY(1)}}
+.sa-scanh{stroke-width:2;animation:sa-scany var(--anim-cycle) var(--anim-ease) infinite}
+@keyframes sa-scany{0%,100%{transform:translateY(0)}50%{transform:translateY(108px)}}
+.sa-d1{animation:sa-d1 var(--anim-cycle) linear infinite}
+.sa-d3{animation:sa-d3 var(--anim-cycle) linear infinite;animation-delay:1.5s}
+@keyframes sa-d1{0%{transform:translate(0,0);opacity:1}35%{transform:translate(56px,0)}60%{transform:translate(126px,41px)}95%{transform:translate(246px,33px);opacity:1}100%{opacity:0}}
+@keyframes sa-d3{0%{transform:translate(0,0);opacity:1}35%{transform:translate(56px,0)}60%{transform:translate(126px,-41px)}70%{transform:translate(146px,-41px);opacity:1}80%,100%{transform:translate(146px,-41px);opacity:0}}
+.sa-row{animation:sa-row var(--anim-seq) steps(5,end) infinite}
+@keyframes sa-row{from{transform:translateY(0)}to{transform:translateY(120px)}}
+.sa-move{opacity:0;animation:sa-move var(--anim-cycle) var(--anim-ease) infinite}
+@keyframes sa-move{0%,15%{opacity:1;transform:translate(0,0)}70%{opacity:1;transform:translate(-81px,-52px)}80%,100%{opacity:0;transform:translate(-81px,-52px)}}
+.trust-card:not(:hover) .trust-art *,.step:not(.is-active) .step-art *{animation-play-state:paused}
+.trust-card:not(:hover) .sa-d1,.trust-card:not(:hover) .sa-d3{opacity:0}
+@media (prefers-reduced-motion:reduce){.step-art *,.trust-art *{animation:none!important}}
+
+/* Security: each cell is headed by its drawing; no separate diagram cell. */
+.trust-ic3d{display:none}
+.trust-art{display:block;height:140px;margin:-4px 0 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media (min-width:1080px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust::before{content:none}.trust-art{height:168px}}
+
+/* Steps as tabs (from 768px): a row of tabs with a progress rule, then one panel: text and its drawing. */
+.step-tabs{display:none}
+@media (min-width:768px){
+  .step-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-bottom:0;border-radius:var(--r-l) var(--r-l) 0 0;overflow:hidden}
+  .step-tab{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px;background:var(--card);border:0;border-left:1px solid var(--line);color:var(--muted);font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:color .2s,background-color .2s}
+  .step-tab:first-child{border-left:0}
+  .step-tab:hover{color:var(--ink)}
+  .step-tab[aria-selected="true"]{color:var(--ink);background:var(--cell-hi)}
+  .step-tab-n{font:500 12px/1 ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,monospace;color:var(--muted)}
+  .step-tab[aria-selected="true"] .step-tab-n{color:var(--sc-node)}
+  .step-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sc-node);transform:scaleX(0);transform-origin:left}
+  .step-tab[aria-selected="true"]::after{transform:scaleX(1)}
+  .steps-auto .step-tab[aria-selected="true"]::after{animation:step-progress var(--anim-seq) linear forwards}
+  .steps-auto.is-paused .step-tab[aria-selected="true"]::after{animation-play-state:paused}
+  @keyframes step-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  html .steps.is-tabs{display:block;background:var(--card);border-radius:0 0 var(--r-l) var(--r-l)}
+  .steps.is-tabs .step{display:none}
+  .steps.is-tabs .step.is-active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding:40px}
+  .steps.is-tabs .step-ico,.steps.is-tabs .step-n{display:none}
+  .steps.is-tabs .step h3{font-size:28px;margin:0 0 12px}
+  .steps.is-tabs .step p{font-size:18px;max-width:36ch}
+  .steps.is-tabs .step-art{display:block;grid-column:2;grid-row:1 / span 3;height:260px;border:1px solid var(--line);border-radius:var(--r-m);background:
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px}
+  .steps.is-tabs .step > :not(.step-art){grid-column:1}
+}
+@media (min-width:768px){
+  .steps.is-tabs .step.is-active{grid-template-rows:1fr auto auto auto 1fr;row-gap:0;min-height:340px}
+  .steps.is-tabs .step-art{grid-row:1 / -1}
+  .steps.is-tabs .step h3{grid-row:2}
+  .steps.is-tabs .step p:not(.step-hint){grid-row:3}
+  .steps.is-tabs .step .step-hint{grid-row:4;margin-top:16px;font-size:14px}
+}
+
+/* ==========================================================================
+   One motion language for every drawing (income sources, steps, security):
+   - one accent for lines, nodes and moving dots; frames and text stand-ins in the rule colour;
+   - 1.5px lines, dashes 5/6 for links that carry something, 2/4 for rings;
+   - square nodes: 6px where lines meet, 10px at end points; moving dots 4px;
+   - three tempos: a dash flows in 1.2s, one action loops in 3s, a sequence in 6s; one easing curve;
+   - a drawing plays while its card is hovered or its step is open, and rests on its first frame otherwise;
+   - every drawing sits on the same faint 24px grid.
+   ========================================================================== */
+:root{--anim-flow:1.2s;--anim-cycle:3s;--anim-seq:6s;--anim-ease:cubic-bezier(.4,0,.2,1)}
+.trust-card:hover .sa-link,.step.is-active .sa-link{animation:art-flow var(--anim-flow) linear infinite}
+.trust-card:not(:hover) .sa-link{animation:none}
+.src-art,.trust-art{background:
+  linear-gradient(var(--line) 1px,transparent 1px) center/24px 24px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) center/24px 24px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:none}
+.src-art{border-bottom:1px solid var(--line);padding:16px;margin-bottom:16px}
+.trust-art{border-bottom:1px solid var(--line)}
+.steps.is-tabs .step-art{background-position:center}
+
+/* ==========================================================================
+   Line drawings in one hand (after the isometric reference): thin neutral lines,
+   solid and dashed, hollow round nodes, no colour fills. Only what moves is emerald.
+   ========================================================================== */
+:root{--art-line:color-mix(in srgb,var(--ink) 52%,transparent);--art-dim:color-mix(in srgb,var(--ink) 24%,transparent)}
+.src-tile{--art:var(--art-line)}
+.src-art svg,.trust-art svg,.step-art svg{stroke:var(--art-line);stroke-width:1.25}
+.src-art .iso,.trust-art .iso,.step-art .iso{stroke:var(--art-line)}
+.iso-fill{fill:var(--card)}
+.iso-dash,.iso-dash path,.iso-dash ellipse{stroke-dasharray:3 3}
+.iso-node{fill:var(--card);stroke:var(--art-line)}
+.src-art .art-cc{fill:var(--card);stroke:var(--art-line)}
+.src-art .art-cg{color:var(--art-line)}
+.src-art .art-links path,.sa-link{stroke:var(--art-line);stroke-dasharray:3 4;opacity:1}
+.sa-frame,.sa-field{stroke:var(--art-line)}
+.sa-dim,.sa-dim path,.sa-mrz{stroke:var(--art-dim)}
+.sa-node{fill:var(--card);stroke:var(--art-line);rx:5px}
+.sa-src rect,.sa-ok2 rect{fill:var(--card);stroke:var(--art-line);rx:5px}
+.sa-gate,.sa-gate2{stroke:var(--art-line)}
+.sa-row{fill:color-mix(in srgb,var(--sc-node) 10%,transparent)}
+/* what moves carries the accent */
+.art-dots circle,.sa-dot,.sa-type,.sa-scan,.sa-scanh,.sa-tick{fill:var(--sc-node);stroke:var(--sc-node)}
+.sa-type,.sa-scan,.sa-scanh,.sa-tick{fill:none}
+.sa-ok{stroke:var(--sc-node)}
+.art-block .iso-top{animation:art-top var(--anim-cycle) var(--anim-ease) infinite;animation-delay:calc(var(--k) * .375s)}
+@keyframes art-top{0%,60%,100%{fill:var(--card)}20%{fill:color-mix(in srgb,var(--sc-node) 30%,var(--card))}}
+.art-loancoin{animation:art-fade var(--anim-cycle) var(--anim-ease) infinite;animation-delay:calc(var(--j) * .2s)}
+@keyframes art-fade{0%,100%{opacity:1}50%{opacity:.35}}
+.art-rot{transform-origin:160px 95px;animation:art-spin 12s linear infinite}
+.art-rot2{transform-origin:160px 95px;animation:art-spin 18s linear infinite reverse}
+.src-tile:not(:hover) .art-rot,.src-tile:not(:hover) .art-rot2,.src-tile:not(:hover) .art-block .iso-top,.src-tile:not(:hover) .art-loancoin{animation-play-state:paused}
+.sa-acc{opacity:0;animation:sa-acc var(--anim-seq) var(--anim-ease) infinite;animation-delay:calc(var(--j) * .45s)}
+@keyframes sa-acc{0%{opacity:0}6%,80%{opacity:1}100%{opacity:0}}
+.sa-payout{opacity:0;animation:sa-payout var(--anim-seq) var(--anim-ease) infinite}
+@keyframes sa-payout{0%,70%{opacity:0}80%,100%{opacity:1}}
+.trust-art .sa-move{animation:sa-move2 var(--anim-cycle) var(--anim-ease) infinite}
+@keyframes sa-move2{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}85%{opacity:1;transform:translate(-76px,0)}100%{opacity:0;transform:translate(-76px,0)}}
+.trust-card:not(:hover) .sa-move{animation-play-state:paused;opacity:0}
+
+/* Plain ground: no line grid or lit traces behind the first screen, no grid under the drawings. */
+.hero .flute{display:none}
+.src-art,.trust-art,.steps.is-tabs .step-art{background:none}
+.steps.is-tabs .step-art{border:0;height:280px}
+
+/* Step drawings in the isometric hand of the income cards. */
+.sa-scanc{stroke:var(--sc-node);stroke-width:2;animation:sa-scanc var(--anim-cycle) var(--anim-ease) infinite}
+@keyframes sa-scanc{0%,100%{transform:translate(0,0)}50%{transform:translate(155.9px,90px)}}
+.sa-okc{fill:var(--card);stroke:var(--sc-node)}
+.step-art .sa-btn{stroke:var(--art-line)}
+
+/* Steps: four columns, a glyph picture on top, then the title and the text (no tabs). */
+.step-art{display:block;position:relative;height:200px;margin:-12px -8px 20px}
+.step-art.has-glyphs svg{display:none}
+.step-glyphs{position:absolute;inset:0;width:100%;height:100%;display:block}
+.step-ico{display:none}
+.step .step-n{top:20px}
+@media (max-width:767px){.step-art{height:180px}}
+
+/* Income sources: text only, no drawing above it. */
+.src-art{display:none}
+.src-body{padding:28px 24px 32px}
+
+/* Security cells: the same glyph pictures as the steps. */
+.trust-art{position:relative;padding:0}
+.trust-art.has-glyphs svg{display:none}
+
+/* First screen fills the window below the header and centres its content vertically. */
+@media (min-width:1080px){
+  .hero{display:flex;align-items:center;min-height:calc(100svh - var(--header-h,64px));padding-top:48px;padding-bottom:56px;box-sizing:border-box}
+  .hero > .wrap{width:100%}
+  .hero-grid{align-items:center}
+}
+/* The header sits over the top of the first screen: fill the whole window and centre in the part below the header. */
+@media (min-width:1080px){
+  .hero{min-height:100svh;padding-top:calc(var(--header-h,68px) + 40px);padding-bottom:40px}
+}
+
+/* Plain background: no guide lines down the page and no rules across the sections. */
+main::before{content:none}
+.block{border-top:0}
+.hero .flute,.hero::before,.hero::after{display:none}
+
+/* Calculator result: the one emerald field below the first screen, so the answer reads as the active part. */
+html .result{
+  --panel-ink:#04140d;--panel-muted:#0d3a28;--panel-line:rgba(4,20,13,.2);--panel-warn:#5a3a00;
+  --ink:#04140d;--muted:#0d3a28;--line:rgba(4,20,13,.2);
+  background:var(--res-bg,#3fd396);color:#04140d;border:0
+}
+html .result .res-big{color:#04140d}
+html .result .res-label,html .result .res-total,html .result .res-note,html .result dt{color:#0d3a28}
+html .result dd{color:#04140d}
+html .result .res-dl{border-color:rgba(4,20,13,.2)}
+html .result .btn-primary,html .result .btn-primary:hover,html .result .btn-primary:focus-visible{background:#04140d;color:#ffffff;box-shadow:none}
+html .result .btn-primary:hover{background:#163126}
+html .result :focus-visible{outline-color:#04140d}
+
+/* The calculator result takes the logo's green: var(--brand,#4fcb9d) with dark ink in the dark theme, #1f6350 with white ink in the light one. */
+:root{--res-bg:var(--logo-bg);--res-ink:#ffffff;--res-muted:rgba(255,255,255,.78);--res-line:rgba(255,255,255,.22);--res-btn:#ffffff;--res-btn-ink:#0d1110;--res-btn-hover:#e6ece9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--res-ink:#04140d;--res-muted:#123d2e;--res-line:rgba(4,20,13,.2);--res-btn:#04140d;--res-btn-ink:#ffffff;--res-btn-hover:#163126}}
+:root[data-theme="dark"]{--res-ink:#04140d;--res-muted:#123d2e;--res-line:rgba(4,20,13,.2);--res-btn:#04140d;--res-btn-ink:#ffffff;--res-btn-hover:#163126}
+html .result{background:var(--res-bg);color:var(--res-ink);--panel-ink:var(--res-ink);--panel-muted:var(--res-muted);--panel-line:var(--res-line);--ink:var(--res-ink);--muted:var(--res-muted);--line:var(--res-line)}
+html .result .res-big,html .result dd{color:var(--res-ink)}
+html .result .res-label,html .result .res-total,html .result .res-note,html .result dt{color:var(--res-muted)}
+html .result .res-dl{border-color:var(--res-line)}
+html .result .btn-primary,html .result .btn-primary:focus-visible{background:var(--res-btn);color:var(--res-btn-ink)}
+html .result .btn-primary:hover{background:var(--res-btn-hover)}
+html .result :focus-visible{outline-color:var(--res-ink)}
+
+/* One logo green in both themes (var(--brand,#4fcb9d)), and the calculator result in the same green with dark ink everywhere. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--logo-bg:var(--brand,#4fcb9d);--res-bg:var(--brand,#4fcb9d);--res-ink:#04140d;--res-muted:#123d2e;--res-line:rgba(4,20,13,.2);--res-btn:#04140d;--res-btn-ink:#ffffff;--res-btn-hover:#163126}
+/* Smaller pictures, smaller frames around them. */
+.step-art{height:160px}
+.trust-art{height:130px}
+@media (min-width:1080px){.trust-art{height:140px}}
+
+/* One green everywhere: the logo's var(--brand,#4fcb9d), in both themes (coin discs keep their own colours). */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --accent:var(--brand,#4fcb9d);--accent-hi:#66d6ab;--accent-hover:#3fb88b;--on-accent:#04140d;--accent-soft:rgba(var(--brand-rgb,79,203,157),.14);
+  --accent-text:var(--brand,#4fcb9d);--brass:var(--brand,#4fcb9d);--brass-text:var(--brand,#4fcb9d);
+  --sc-node:var(--brand,#4fcb9d);--sc-ic:var(--brand,#4fcb9d);--sc-trace:rgba(var(--brand-rgb,79,203,157),.4);--sc-pulse:var(--brand-rgb,79,203,157);
+  --glow:var(--brand-rgb,79,203,157);--glow-2:var(--brand-rgb,79,203,157);--haze:rgba(var(--brand-rgb,79,203,157),.12);--plate-glow:rgba(var(--brand-rgb,79,203,157),.2);
+  --panel-accent:var(--brand,#4fcb9d);--panel-accent-hover:#66d6ab;--panel-on-accent:#04140d;--art-2:var(--brand,#4fcb9d);--sig:var(--brand,#4fcb9d)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:var(--brand,#4fcb9d);--accent-text:var(--brand,#4fcb9d);--sc-node:var(--brand,#4fcb9d);--sc-ic:var(--brand,#4fcb9d);--glow:var(--brand-rgb,79,203,157);--panel-accent:var(--brand,#4fcb9d)}}
+
+/* The closing block line: neutral grey, not a second green. */
+.final p{color:var(--muted)}
+
+/* Closing call: a narrower emerald card (the calculator-result green) instead of a full-width band. */
+html .final{background:transparent;padding:0 0 var(--gap-block,88px)}
+html .final .wrap.final-in{
+  width:auto;max-width:min(1040px,calc(100% - 32px));margin-inline:auto;
+  padding:32px 28px;border-radius:var(--r-l,12px);background:var(--res-bg,var(--brand,#4fcb9d));color:#04140d
+}
+html .final h2{color:#04140d}
+html .final p{color:#123d2e;margin-top:8px}
+html .final .btn-primary,html .final .btn-primary:focus-visible{background:#04140d;color:#ffffff;box-shadow:none}
+html .final .btn-primary:hover{background:#163126}
+html .final :focus-visible{outline-color:#04140d}
+@media (min-width:768px){html .final .wrap.final-in{padding:36px 48px}}
+@media (min-width:1080px){html .final .btn{min-width:0}}
+
+/* Text on the green fields reads heavier: everything at 500, the brand's heaviest loaded weight. */
+html .result,html .result *,html .final .final-in,html .final .final-in *{font-weight:500}
+
+/* The logo in the same green as the panels in every theme (the base theme rules were more specific). */
+:root,:root:not([data-theme="light"]),:root[data-theme="light"],:root[data-theme="dark"]{--logo-bg:var(--brand,#4fcb9d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--logo-bg:var(--brand,#4fcb9d)}}
+
+/* Hover: every button lights up in the brand green. */
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand,#4fcb9d);color:#04140d}
+.btn-ghost:hover,.btn-ghost:focus-visible,.icon-btn:hover,.icon-btn:focus-visible,.partner .btn:hover{border-color:var(--brand,#4fcb9d);color:var(--brand,#4fcb9d);background:rgba(var(--brand-rgb,79,203,157),.1)}
+.nav-menu a:hover,.nav-menu a:focus-visible{border-color:var(--brand,#4fcb9d);color:var(--brand,#4fcb9d);background:rgba(var(--brand-rgb,79,203,157),.08)}
+.lang a:hover,.lang a:focus-visible{color:var(--brand,#4fcb9d);background:rgba(var(--brand-rgb,79,203,157),.1)}
+.lang a[aria-current]:hover{background:var(--lang-on-bg);color:var(--lang-on-ink)}
+.nav-login:hover,.nav-login:focus-visible{color:var(--brand,#4fcb9d)}
+.seg label:hover span{border-color:var(--brand,#4fcb9d)}
+.btn{transition:background-color .2s,border-color .2s,color .2s}
+/* on the green panels the dark buttons answer with a lighter green ring instead */
+html .result .btn-primary:hover,html .final .btn-primary:hover{background:#04140d;color:var(--brand,#4fcb9d);box-shadow:0 0 0 2px #04140d}
+
+/* Partner block: copy and action only, no logo tile or "official partner" caption. */
+.partner-id{display:none}
+@media (min-width:900px){html .partner{grid-template-columns:1fr auto}}
+
+/* For now: plain line icons in their framed squares instead of the animated pictures. */
+.step-art,.trust-art{display:none}
+.step-ico,.trust-ic3d{display:block}
+.step-ico{margin:0 0 20px}
+.trust-ic3d{margin:0 0 16px}
+
+/* 3D icons (recoloured to the brand green) without the flat-icon frames. */
+.step-ico,.trust-ic3d,.fact-ic{box-sizing:content-box;padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.step-ico{width:56px;height:56px;margin:-4px 0 16px -4px}
+.trust-ic3d{width:56px;height:56px;margin:-4px 0 12px -4px}
+.fact-ic{width:36px;height:36px}
+@media (min-width:1080px){.step-ico,.trust-ic3d{width:64px;height:64px}.fact-ic{width:40px;height:40px}}
+
+/* First-screen backdrop: the letter coin, shown softly behind the copy (the old line grid stays off). */
+html .hero .flute{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+  -webkit-mask-image:none;mask-image:none}
+html .hero .flute.is-on{opacity:.8}
+.hero{position:relative}
+.hero > .wrap{position:relative;z-index:1}
+@media (max-width:1079px){html .hero .flute.is-on{opacity:.45}}
+/* Phones: no backdrop coins (they would sit on the facts), and the facts fit the width. */
+@media (max-width:767px){
+  html .hero .flute{display:none}
+  .facts b{font-size:18px;white-space:normal}
+  .facts li{min-width:0}
+}
+
+/* ASCII flow backdrop over the whole first screen, phones included; fades out towards the next section. */
+html .hero .flute{display:block;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+html .hero .flute.is-on{opacity:1}
+@media (max-width:767px){html .hero .flute{display:block}html .hero .flute.is-on{opacity:.7}}
+
+/* ==========================================================================
+   Plans: two separate cards of different weight instead of one ruled table.
+   The fixed-term plan leads (wider, first, a green-tinted card); the first row of each
+   plan is its headline figure; the rest is a quiet list; "soon" sits in the corner.
+   ========================================================================== */
+html .plans{display:grid;gap:20px;background:none;border:0;border-radius:0;overflow:visible}
+@media (min-width:900px){html .plans{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}}
+html .plan{position:relative;display:flex;flex-direction:column;gap:0;padding:28px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+@media (min-width:768px){html .plan{padding:36px 36px 32px}}
+html .plan-main{order:-1;border-color:color-mix(in srgb,var(--brand,#4fcb9d) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--brand,#4fcb9d) 12%,var(--card)) 0%,var(--card) 60%)}
+html .plan:hover{background-color:var(--card)}
+html .plan h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
+html .plan-sub{margin:6px 0 0;color:var(--muted);font-size:16px}
+/* the first row becomes the headline figure */
+html .plan .rows{margin:28px 0 0;border:0}
+html .plan .rows > div:first-child{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;padding:0 0 24px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+html .plan .rows > div:first-child dd{margin:0;font-size:clamp(36px,3.2vw,52px);line-height:1;font-weight:400;letter-spacing:-.03em;color:var(--ink)}
+html .plan-main .rows > div:first-child dd{color:var(--brand,#4fcb9d)}
+html .plan .rows > div:first-child dd.tbc{color:var(--muted)}
+html .plan .rows > div:first-child dt{font-size:14px;color:var(--muted)}
+/* the rest: a quiet list */
+html .plan .rows > div + div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+html .plan .rows > div + div:last-child{border-bottom:0}
+html .plan .rows dt{font-size:15px;color:var(--muted)}
+html .plan .rows dd{margin:0;font-size:15px;font-weight:500}
+/* action at the foot, full width; "soon" as a corner label */
+html .plan-foot{margin-top:auto;padding-top:24px}
+html .plan-foot .btn{width:100%}
+html .plan .soon-tag{position:absolute;top:28px;right:24px;min-height:0;padding:6px 12px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
+@media (min-width:768px){html .plan .soon-tag{top:36px;right:36px}}
+
+/* ==========================================================================
+   "holo" style, loaded after schema.css.
+   - The first screen keeps the ASCII flow backdrop; on the right a dot hologram
+     (holo.js) takes the place of the rate sheet.
+   - The rate sheet becomes a horizontal strip right under the copy: a head row,
+     five coin cells split by hairlines, the note at its foot.
+   ========================================================================== */
+
+/* ---------- first screen grid ---------- */
+html .hero-grid{grid-template-areas:"copy" "holo" "rates" "facts"}
+.holo{grid-area:holo;position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1/1;opacity:0;transition:opacity 1.2s ease}
+.holo.is-on{opacity:1}
+.holo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* fine scanlines over the object, fading out at the edges */
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,color-mix(in srgb,var(--paper) 55%,transparent) 2px 3px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+@media (min-width:768px){.holo{width:min(100%,420px)}}
+@media (min-width:1080px){
+  html .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"copy holo" "rates rates" "facts facts";column-gap:48px;row-gap:40px;align-items:center}
+  .holo{width:100%;max-width:520px;margin-block:-24px}
+  html .hero .facts{margin-top:0}
+}
+
+/* ---------- the rate sheet as a horizontal strip ---------- */
+html .hero .rates{align-self:stretch;padding:0;overflow:hidden}
+html .hero .rates-head{margin:0;padding:16px 20px;border-bottom:1px solid var(--line)}
+html .hero .bonus{margin:12px 20px 0}
+html .hero .rate-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;overflow:hidden}
+html .hero .rate-list li{display:flex;box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line)}
+html .hero .rate-list li::before,html .hero .rates-note::before{display:none}
+html .hero .rate-row{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"coin name" "rate rate";align-content:start;gap:16px 12px;padding:16px;border-radius:0}
+html .hero a.rate-row:hover,html .hero a.rate-row:focus-visible{box-shadow:none;background:var(--hover-fill)}
+html .hero a.rate-row:focus-visible{outline:2px solid var(--brand,#4fcb9d);outline-offset:-2px}
+html .hero .rate-row .coin{grid-area:coin}
+html .hero .rate-name{grid-area:name}
+html .hero .rate{grid-area:rate;justify-items:start;text-align:left}
+html .hero .rate b{font-size:26px;font-weight:400;letter-spacing:-.02em}
+html .hero .rate-soon{grid-area:rate;align-self:end;font-size:16px;font-weight:400}
+html .hero .rates-note{margin:0;padding:14px 20px;border-top:1px solid var(--line)}
+@media (min-width:768px){
+  html .hero .rate-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html .hero .rate-row{padding:20px}
+  html .hero .rates-head{padding:18px 20px}
+}
+@media (min-width:1080px){
+  html .hero .rate-row{padding:24px}
+  html .hero .rate b{font-size:32px}
+  html .hero .rates-head,html .hero .rates-note{padding-inline:24px}
+}
+
+/* a lower strip: tighter head, cells and note */
+html .hero .rate-row{gap:10px 12px}
+html .hero .rate small{margin-top:2px}
+@media (min-width:768px){
+  html .hero .rates-head{padding:14px 20px}
+  html .hero .rate-row{padding:16px 20px}
+  html .hero .rates-note{padding-block:12px}
+}
+@media (min-width:1080px){
+  html .hero .rate-row{padding:18px 24px}
+  html .hero .rate b{font-size:28px}
+  html .hero .rate-row .coin{width:30px;height:30px}
+  html .hero .rate-row .coin svg{width:18px;height:18px}
+  html .hero .rates-head,html .hero .rates-note{padding-inline:24px}
+}
+
+/* the whole first screen, rates strip included, fits the window: the hologram and the top space shrink on short screens */
+@media (min-width:1080px){
+  html .hero{padding-top:clamp(48px,calc(100svh - 620px),108px)}
+  html .hero-grid{row-gap:32px}
+  .holo{max-width:clamp(320px,calc(100svh - 340px),520px)}
+}
+
+/* wide screens: the rate sits on the right of its cell, in one line with the coin */
+@media (min-width:1280px){
+  html .hero .rate-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"coin name rate";align-items:center;gap:0 10px;padding:20px 18px}
+  html .hero .rate{justify-items:end;text-align:right}
+  html .hero .rate b{font-size:24px}
+  html .hero .rate b span{font-size:13px}
+  html .hero .rate-soon{justify-self:end;align-self:center;font-size:15px}
+  html .hero .rates-head,html .hero .rates-note{padding-inline:18px}
+}
+
+/* the glyph sculpture draws its own texture: no scanlines over it */
+.holo.is-glyph::after{display:none}
+
+/* first screen = the window: the rates strip ends 24px above the bottom edge, the copy and the object
+   share the space between the header and the strip (--strip is the strip's height at each width) */
+@media (min-width:1080px){
+  html .hero{padding-top:84px;--strip:146px}
+  html .hero-grid{grid-template-rows:clamp(360px,calc(100svh - 141px - var(--strip)),640px) auto auto;row-gap:32px}
+  html .hero-grid > .hero-copy{align-self:center}
+  .holo{width:auto;height:100%;max-width:100%;max-height:520px;margin-block:0;align-self:center;justify-self:center}
+}
+@media (min-width:1080px) and (max-width:1279px){html .hero{--strip:199px}}
+
+/* lower head and note rows of the strip */
+html .hero .rates-head{padding-block:10px}
+html .hero .rates-head h2{font-size:18px}
+html .hero .rates-note{padding-block:9px}
+
+/* larger coin icons in the strip */
+html .hero .rate-row .coin{width:40px;height:40px}
+html .hero .rate-row .coin svg{width:24px;height:24px}
+@media (min-width:1280px){html .hero .rate-row{padding-inline:14px;column-gap:10px}html .hero .rates-head,html .hero .rates-note{padding-inline:14px}}
+
+/* more air on the first screen: a smaller headline, lead and rate figures */
+@media (min-width:1080px){
+  html .hero h1{font-size:clamp(44px,3.6vw,54px);line-height:1.08}
+  html .hero .lead{margin-top:16px;font-size:17px;line-height:1.6;max-width:40em}
+  html .hero .cta-row{margin-top:28px}
+}
+@media (min-width:1280px){
+  html .hero .rate b{font-size:22px}
+  html .hero .rate-name b{font-size:16px}
+}
+
+/* rate cells light up in the brand green on hover and focus, like the buttons */
+html .hero a.rate-row{transition:background-color .2s,box-shadow .2s}
+html .hero a.rate-row:hover,html .hero a.rate-row:focus-visible{background:rgba(var(--brand-rgb,79,203,157),.1);box-shadow:inset 0 0 0 1px var(--brand,#4fcb9d)}
+html .hero a.rate-row:hover .rate b,html .hero a.rate-row:focus-visible .rate b,
+html .hero a.rate-row:hover .rate-name b,html .hero a.rate-row:focus-visible .rate-name b{color:var(--brand,#4fcb9d)}
+
+/* larger coin marks in the strip */
+html .hero .rate-row .coin{width:44px;height:44px}
+html .hero .rate-row .coin svg{width:30px;height:30px}
+
+/* a light gradient behind the first screen: a soft green glow behind the object fading into the ground */
+html .hero{background:
+  radial-gradient(55% 65% at 76% 38%,rgba(var(--brand-rgb,79,203,157),.14),transparent 72%),
+  radial-gradient(40% 50% at 10% 0%,rgba(var(--brand-rgb,79,203,157),.05),transparent 70%),
+  var(--paper)}
+
+/* only the row of coins is a card; the title and the note sit outside it, without a frame */
+html .hero .rates{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html .hero .rates::before,html .hero .rates::after{display:none}
+html .hero .rates-head{padding:0 0 10px;border:0}
+html .hero .rates-note{padding:10px 0 0;border:0}
+html .hero .rate-list{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+@media (min-width:1280px){html .hero .rates-head,html .hero .rates-note{padding-inline:0}}
+
+/* the three facts under the strip: each one centred in its column */
+@media (min-width:1080px){html .hero .facts li{justify-content:center}}
+
+/* the hover outline follows the rounded corners of the coin row */
+@media (min-width:768px){
+  html .hero .rate-list li:first-child .rate-row{border-radius:15px 0 0 15px}
+  html .hero .rate-list li:last-child .rate-row{border-radius:0 15px 15px 0}
+}
+@media (max-width:767px){
+  html .hero .rate-list li:nth-child(1) .rate-row{border-radius:15px 0 0 0}
+  html .hero .rate-list li:nth-child(2) .rate-row{border-radius:0 15px 0 0}
+  html .hero .rate-list li:nth-child(4) .rate-row{border-radius:0 0 15px 0}
+  html .hero .rate-list li:nth-child(5) .rate-row{border-radius:0 0 0 15px}
+}
+
+/* the backdrop of letters behind the first screen */
+html .hero{position:relative}
+.hero > .holo-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 0%,#000 30%,transparent 92%)}
+.hero > .holo-bg.is-on{opacity:1}
+html .hero > .wrap{position:relative;z-index:1}
+
+/* rounder shapes everywhere: larger radii for cards, controls, chips and the coin row */
+html:root{--r-l:24px;--r-m:14px;--r-s:12px}
+html .nav-menu a,html .lang{border-radius:12px}
+html .lang a{border-radius:9px}
+html .tag,html .chip,html .bonus,html .partner-logo,html .coin-btn,html .stub-art,html .faq summary::after{border-radius:10px}
+html a.rate-row{border-radius:12px}
+html .plan{border-radius:28px}
+html .coin-list{border-radius:16px}
+html .coin-list li{border-radius:10px}
+html .hero .rate-list{border-radius:24px}
+@media (min-width:768px){
+  html .hero .rate-list li:first-child .rate-row{border-radius:23px 0 0 23px}
+  html .hero .rate-list li:last-child .rate-row{border-radius:0 23px 23px 0}
+  html .hero .rate-list li:not(:first-child):not(:last-child) .rate-row{border-radius:0}
+}
+@media (max-width:767px){
+  html .hero .rate-list li .rate-row{border-radius:0}
+  html .hero .rate-list li:nth-child(1) .rate-row{border-radius:23px 0 0 0}
+  html .hero .rate-list li:nth-child(2) .rate-row{border-radius:0 23px 0 0}
+  html .hero .rate-list li:nth-child(4) .rate-row{border-radius:0 0 23px 0}
+  html .hero .rate-list li:nth-child(5) .rate-row{border-radius:0 0 0 23px}
+}
+
+/* phones: the last coin (alone in its row) spans both columns, in one line with its status */
+@media (max-width:767px){
+  html .hero .rate-list li:last-child{grid-column:1 / -1}
+  html .hero .rate-list li:last-child .rate-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"coin name rate";align-items:center}
+  html .hero .rate-list li:last-child .rate-soon{justify-self:end;align-self:center}
+  html .hero .rate-list li:nth-child(4) .rate-row{border-radius:0}
+  html .hero .rate-list li:nth-child(5) .rate-row{border-radius:0 0 23px 23px}
+}
+
+/* the three facts as a card like the coin row: cells split by hairlines, icon on the left, text left-aligned */
+html .hero .facts{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden;list-style:none}
+html .hero .facts li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ic v" "ic k";column-gap:14px;row-gap:2px;align-items:center;justify-content:start;justify-items:start;text-align:left;padding:18px 20px;box-shadow:0 -1px 0 var(--line)}
+html .hero .facts .fact-ic{grid-area:ic;width:40px;height:40px;margin:0}
+html .hero .facts b{grid-area:v;font-size:20px;font-weight:400;white-space:nowrap;align-self:end}
+html .hero .facts span{grid-area:k;font-size:14px;color:var(--muted);align-self:start}
+@media (min-width:768px){
+  html .hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html .hero .facts li{box-shadow:-1px 0 0 var(--line);padding:20px 24px}
+}
+@media (min-width:1080px){html .hero .facts li{justify-content:start}}
+
+/* the facts as a thin strip without icons: value and label in one line per cell */
+html .hero .facts .fact-ic{display:none}
+html .hero .facts li{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 20px}
+html .hero .facts b{font-size:18px}
+@media (min-width:768px){html .hero .facts li{padding:14px 24px}}
+
+/* small icons back, each cell's content centred in its cell */
+html .hero .facts .fact-ic{display:block;width:22px;height:22px;flex:none;margin:0}
+html .hero .facts li{justify-content:center;align-items:center;gap:4px 10px}
+html .hero .facts b,html .hero .facts span{align-self:center}
+
+/* ---------- Security: separate cards with gaps; one green glow follows the cursor across them ---------- */
+html .trust{gap:16px;background:none;border:0;border-radius:0;overflow:visible;padding:0;box-shadow:none}
+html .trust-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card);transition:border-color .3s}
+/* the glow inside the card, centred on the cursor */
+html .trust-card::before{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.16),rgba(var(--brand-rgb,79,203,157),.05) 40%,transparent 70%);
+  opacity:0;transition:opacity .35s ease}
+/* the rim lit near the cursor, so the light runs over the edges of the neighbouring cards too */
+html .trust-card::after{content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;padding:1px;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.9),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0;transition:opacity .35s ease}
+html .trust.is-lit .trust-card::after{opacity:1}
+html .trust-card.is-hot::before{opacity:1}
+
+/* icons: a slow float, staggered; on hover they lift and tilt a little */
+@keyframes holo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+html .trust-ic3d{animation:holo-float 4.5s ease-in-out infinite;transition:filter .3s}
+html .trust-card:nth-child(2) .trust-ic3d{animation-delay:-1.1s}
+html .trust-card:nth-child(3) .trust-ic3d{animation-delay:-2.2s}
+html .trust-card:nth-child(4) .trust-ic3d{animation-delay:-3.3s}
+html .trust-card:hover .trust-ic3d{animation-duration:1.6s;filter:drop-shadow(0 10px 18px rgba(var(--brand-rgb,79,203,157),.35))}
+@media (prefers-reduced-motion:reduce){html .trust-ic3d{animation:none}html .trust-card::before,html .trust-card::after{transition:none}}
+
+/* ---------- Income sources: the same separate cards and cursor glow; the coin badges keep their colours ---------- */
+html .sources-grid{gap:16px;background:none;border:0;border-radius:0;overflow:visible;padding:0;box-shadow:none}
+html .src-tile{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+html .src-tile::before{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.16),rgba(var(--brand-rgb,79,203,157),.05) 40%,transparent 70%);
+  opacity:0;transition:opacity .35s ease}
+html .src-tile::after{content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;padding:1px;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.9),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0;transition:opacity .35s ease}
+html .sources-grid.is-lit .src-tile::after{opacity:1}
+html .src-tile.is-hot::before{opacity:1}
+/* the coin badges lift a little on hover */
+html .src-tile .src-coins{transition:transform .35s ease}
+html .src-tile.is-hot .src-coins{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){html .src-tile::before,html .src-tile::after,html .src-tile .src-coins{transition:none}html .src-tile.is-hot .src-coins{transform:none}}
+
+/* ---------- Plans: more compact cards, narrower and lower ---------- */
+@media (min-width:900px){html .plans{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px}}
+html .plan{padding:24px 22px}
+@media (min-width:768px){html .plan{padding:26px 28px 24px}}
+html .plan h3{font-size:20px}
+html .plan-sub{margin-top:4px;font-size:15px}
+html .plan .rows{margin-top:18px}
+html .plan .rows > div:first-child{padding-bottom:16px;margin-bottom:4px;gap:4px}
+html .plan .rows > div:first-child dd{font-size:clamp(30px,2.6vw,40px)}
+html .plan .rows > div + div{padding:8px 0;font-size:15px}
+html .plan-foot{padding-top:18px}
+html .plan .soon-tag{top:24px;right:24px;padding:4px 10px;font-size:12px}
+
+/* ---------- Plans, rebuilt compact: full width again; title left and the rate on the right in one band,
+   the terms as a two-column grid of small cells, the action at the foot ---------- */
+@media (min-width:900px){html .plans{max-width:none}}
+html .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-content:start}
+html .plan > h3{grid-column:1;grid-row:1;align-self:end}
+html .plan > .plan-sub{grid-column:1;grid-row:2;align-self:start}
+html .plan .rows{display:contents}
+html .plan .rows > div:first-child{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column-reverse;align-items:flex-end;justify-content:center;text-align:right;gap:2px;padding:0;margin:0;border:0}
+html .plan .rows > div:first-child dd{font-size:clamp(30px,2.6vw,40px)}
+html .plan .rows > div:first-child dt{font-size:13px;color:var(--muted)}
+html .plan .rows > div + div{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px;padding:12px 0;border:0;border-top:1px solid var(--line)}
+html .plan .rows > div:nth-child(2),html .plan .rows > div:nth-child(3){margin-top:20px}
+html .plan .rows > div + div dt{font-size:13px;color:var(--muted)}
+html .plan .rows > div + div dd{margin:0;font-size:16px;font-weight:500;text-align:left}
+html .plan-foot{grid-column:1 / -1;margin-top:0;padding-top:12px}
+/* "soon" sits where the button would be, so both cards end on the same line */
+html .plan .soon-tag{position:static;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px dashed var(--line-strong);border-radius:14px;font-size:14px;color:var(--muted);padding:0}
+/* phones: the rate drops under the title, left-aligned */
+@media (max-width:599px){
+  html .plan > h3,html .plan > .plan-sub{grid-column:1 / -1}
+  html .plan .rows > div:first-child{grid-column:1 / -1;grid-row:3;align-items:flex-start;text-align:left;margin-top:14px}
+}
+
+/* ---------- One radius system for the whole site: controls are pills, cards and panels are 24px ---------- */
+html .btn,html .icon-btn,html .nav-menu a,html .lang,html .lang a,html .seg span,html .control,html select.control,html .coin-btn,
+html .plan .soon-tag,html .tag,html .chip,html .bonus,html .partner-logo,html .faq summary::after,html .menu-btn,html .burger{border-radius:999px}
+html .coin-list{border-radius:24px}
+html .coin-list li{border-radius:999px}
+html .notice{border-radius:24px}
+html .plan{border-radius:24px}
+
+/* ---------- Rates: each coin its own card with a gap, like the income source cards; the green cursor glow runs across them ---------- */
+html .hero .rate-list{gap:10px;border:0;border-radius:0;background:none;overflow:visible}
+html .hero .rate-list li{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:none}
+html .hero .rate-list li .rate-row,
+html .hero .rate-list li:first-child .rate-row,html .hero .rate-list li:last-child .rate-row,
+html .hero .rate-list li:not(:first-child):not(:last-child) .rate-row{border-radius:23px}
+html .hero .rate-list li::before{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.16),rgba(var(--brand-rgb,79,203,157),.05) 40%,transparent 70%);
+  opacity:0;transition:opacity .35s ease}
+html .hero .rate-list li::after{content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;padding:1px;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.9),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0;transition:opacity .35s ease}
+html .hero .rate-list.is-lit li::after{opacity:1}
+html .hero .rate-list li.is-hot::before{opacity:1}
+/* the glow is the hover now: no extra frame inside the cell */
+html .hero a.rate-row:hover{box-shadow:none;background:transparent}
+@media (prefers-reduced-motion:reduce){html .hero .rate-list li::before,html .hero .rate-list li::after{transition:none}}
+@media (min-width:1280px){html .hero .rate-row{padding-inline:12px}}
+
+/* ---------- Steps: the same separate cards, cursor glow and floating icons as the security block ---------- */
+html .steps{gap:16px;background:none;border:0;border-radius:0;overflow:visible;padding:0;box-shadow:none}
+html .steps::before,html .steps::after{display:none}
+html .step{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:none}
+html .step + .step{border-left:1px solid var(--line)}
+html .step::before{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.16),rgba(var(--brand-rgb,79,203,157),.05) 40%,transparent 70%);
+  opacity:0;transition:opacity .35s ease}
+html .step::after{content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;padding:1px;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--brand-rgb,79,203,157),.9),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0;transition:opacity .35s ease}
+html .steps.is-lit .step::after{opacity:1}
+html .step.is-hot::before{opacity:1}
+html .step-ico{animation:holo-float 4.5s ease-in-out infinite;transition:filter .3s}
+html .step:nth-child(2) .step-ico{animation-delay:-1.1s}
+html .step:nth-child(3) .step-ico{animation-delay:-2.2s}
+html .step:nth-child(4) .step-ico{animation-delay:-3.3s}
+html .step:hover .step-ico{animation-duration:1.6s;filter:drop-shadow(0 10px 18px rgba(var(--brand-rgb,79,203,157),.35))}
+@media (prefers-reduced-motion:reduce){html .step-ico{animation:none}html .step::before,html .step::after{transition:none}}
+
+/* ---------- Calculator: a green light runs clockwise round the frame, slowly, to draw the eye ---------- */
+@property --calc-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+html .calc{position:relative;isolation:isolate}
+html .calc::after{content:"";display:block;position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--calc-a),transparent 0deg,transparent 250deg,rgba(var(--brand-rgb,79,203,157),.35) 290deg,var(--brand,#4fcb9d) 340deg,#c8f5df 356deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:calc-run 6s linear infinite}
+@keyframes calc-run{to{--calc-a:360deg}}
+@media (prefers-reduced-motion:reduce){html .calc::after{animation:none;background:linear-gradient(var(--brand,#4fcb9d),var(--brand,#4fcb9d));opacity:.5}}
+html .calc::after{padding:2px;filter:drop-shadow(0 0 6px rgba(var(--brand-rgb,79,203,157),.8))}
+html .calc::after{background:conic-gradient(from var(--calc-a),transparent 0deg,transparent 240deg,rgba(var(--brand-rgb,79,203,157),.35) 285deg,var(--brand,#4fcb9d) 330deg,#f2fff9 357deg,transparent 360deg)}
+/* a softer runner: a long fading tail, a soft head, a gentler glow, a little slower */
+html .calc::after{padding:1.5px;filter:drop-shadow(0 0 4px rgba(var(--brand-rgb,79,203,157),.45));animation-duration:8s;
+  background:conic-gradient(from var(--calc-a),transparent 0deg,transparent 160deg,rgba(var(--brand-rgb,79,203,157),.12) 230deg,rgba(var(--brand-rgb,79,203,157),.35) 290deg,rgba(120,225,185,.75) 335deg,rgba(170,240,210,.8) 345deg,transparent 360deg)}
+
+/* ---------- Footer: smaller links (still not below the legal line), tighter between them, more air around ---------- */
+@media (min-width:1080px){
+  html .foot-top{gap:72px}
+  html .foot-links{justify-content:center;gap:0 2px}
+  html .foot-links a{font-size:13px;padding:0 9px}
+}
+
+/* language switch: each language is a circle, so the active white mark is round, not an oval (header, footer, mobile menu) */
+html .lang{display:inline-flex;align-items:center;gap:2px;padding:3px}
+html .lang a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:0;min-height:0;padding:0;border-radius:50%;flex:none}
+/* the mobile menu keeps a larger touch target, also round */
+html .menu-nav .menu-lang .lang a,html .menu-bottom .lang a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:0;min-height:0;padding:0;border-radius:50%}
+
+/* ---------- Rate coins: a flip now and then, one after another left to right, with a shine; a spin on hover ---------- */
+@keyframes coin-flip{0%,78%{transform:perspective(240px) rotateY(0)}92%{transform:perspective(240px) rotateY(360deg)}100%{transform:perspective(240px) rotateY(360deg)}}
+@keyframes coin-shine{0%,80%{transform:translateX(-120%) skewX(-20deg)}92%,100%{transform:translateX(160%) skewX(-20deg)}}
+@keyframes coin-spin{from{transform:perspective(240px) rotateY(0)}to{transform:perspective(240px) rotateY(360deg)}}
+html .hero .rate-row .coin{position:relative;overflow:hidden;animation:coin-flip 8s cubic-bezier(.45,0,.25,1) infinite;will-change:transform}
+html .hero .rate-row .coin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);width:45%;animation:coin-shine 8s ease-in-out infinite;pointer-events:none}
+html .hero .rate-list li:nth-child(2) .coin,html .hero .rate-list li:nth-child(2) .coin::after{animation-delay:.35s}
+html .hero .rate-list li:nth-child(3) .coin,html .hero .rate-list li:nth-child(3) .coin::after{animation-delay:.7s}
+html .hero .rate-list li:nth-child(4) .coin,html .hero .rate-list li:nth-child(4) .coin::after{animation-delay:1.05s}
+html .hero .rate-list li:nth-child(5) .coin,html .hero .rate-list li:nth-child(5) .coin::after{animation-delay:1.4s}
+html .hero .rate-list li:hover .coin{animation:coin-spin .9s cubic-bezier(.45,0,.25,1)}
+@media (prefers-reduced-motion:reduce){html .hero .rate-row .coin,html .hero .rate-row .coin::after,html .hero .rate-list li:hover .coin{animation:none}html .hero .rate-row .coin::after{display:none}}
+
+/* buttons blur what is behind them, so the backdrop dots never show through, at rest or on hover */
+html .btn,html .icon-btn,html .lang{-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1)}
+html .btn-ghost{background:color-mix(in srgb,var(--paper) 70%,transparent)}
+html .btn-ghost:hover,html .btn-ghost:focus-visible{background:color-mix(in srgb,var(--brand,#4fcb9d) 12%,color-mix(in srgb,var(--paper) 80%,transparent))}
+/* narrower desktops: less air around the footer links so the language switch and Telegram stay on screen */
+@media (min-width:1080px) and (max-width:1279px){
+  html .foot-top{gap:28px}
+  html .foot-links{flex-wrap:wrap;row-gap:0}
+  html .foot-links a{font-size:12.5px;padding:0 6px}
+}
+/* the footer links may wrap instead of pushing the language switch and Telegram off screen (Russian is the longest) */
+@media (min-width:1080px){
+  html .foot-top{grid-template-columns:auto minmax(0,1fr) auto}
+  html .foot-links{flex-wrap:wrap;min-width:0;row-gap:0}
+}
+@media (min-width:1280px) and (max-width:1439px){html .foot-top{gap:40px}}
+@media (min-width:1440px){html .foot-top{gap:64px}html .foot-links{flex-wrap:nowrap}}
+
+/* the step hint (e.g. "Passport or ID card, about 10 minutes") in the brand green with its icon */
+html .step .step-hint{color:var(--brand,#4fcb9d)}
+html .step .step-hint svg{color:var(--brand,#4fcb9d);stroke:currentColor}
+html:root[data-theme="light"] .step .step-hint,html:root[data-theme="light"] .step .step-hint svg{color:#167a56}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .step .step-hint,html:root:not([data-theme="dark"]) .step .step-hint svg{color:#167a56}}
+
+/* facts strip: each value starts with a capital letter (all languages), icons a little larger */
+html .hero .facts b::first-letter{text-transform:uppercase}
+html .hero .facts .fact-ic{width:28px;height:28px}
+
+/* steps: more room between the icon and the title */
+html .step .step-ico{margin-bottom:48px}
+html .step .step-ico + h3,html .step h3{margin-top:0}
+
+/* step numbers twice as large */
+html .step .step-n{font-size:24px;line-height:1;top:22px;right:24px}
+
+/* facts strip: the grey part is the same size as the value and sits on the same line */
+html .hero .facts li{align-items:baseline;flex-wrap:wrap;gap:0 8px}
+html .hero .facts .fact-ic{align-self:center}
+html .hero .facts b,html .hero .facts span{font-size:18px;line-height:1.3;align-self:baseline;font-weight:400}
+html .hero .facts span{color:var(--muted)}
+@media (max-width:1079px){
+  html .hero .facts{grid-template-columns:1fr}
+  html .hero .facts li{box-shadow:0 -1px 0 var(--line)}
+}
+@media (max-width:1279px){html .hero .facts b,html .hero .facts span{font-size:16px}}
+@media (max-width:399px){html .hero .facts li{padding-inline:14px;gap:0 6px}html .hero .facts b,html .hero .facts span{font-size:15px}}
+
+/* every see-through control is frosted like "Calculate income": it blurs what is behind it and has a dense base,
+   at rest and on hover, so the backdrop dots never show through */
+html .nav-menu a,html .lang,html .icon-btn,html .seg span,html .tag,html .chip,html .coin-btn,html .menu-btn,html .burger,html .site-header .btn-ghost{
+  -webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1)}
+html .nav-menu a,html .lang,html .icon-btn,html .tag,html .chip{background:color-mix(in srgb,var(--paper) 72%,transparent)}
+html .nav-menu a:hover,html .nav-menu a:focus-visible,html .icon-btn:hover,html .icon-btn:focus-visible{background:color-mix(in srgb,var(--brand,#4fcb9d) 12%,color-mix(in srgb,var(--paper) 82%,transparent))}
+
+/* coins flip without a shine */
+html .hero .rate-row .coin::after{content:none;display:none;animation:none}
+
+/* "Soon" matches the "Open a deposit" button exactly: same height, width and type */
+html .plan .soon-tag{box-sizing:border-box;height:52px;min-height:52px;width:100%;font-size:15px;font-weight:500}
+html .plan .soon-tag{font-size:16px}
+@media (max-width:899px){html .plans{grid-template-columns:1fr}}
+/* the action always sits at the foot of the card, so both plans end on one line */
+@media (min-width:600px){html .plan{grid-template-rows:auto auto auto auto 1fr}html .plan-foot{align-self:end}}
+
+/* the coin disc inside the calculator field sits above the frosted field */
+html .control-wrap > .coin{z-index:3}
+
+/* ==========================================================================
+   Palette (01.12.2026): after the owner's reference of interlocking rings —
+   cyan, blue, violet and magenta on deep navy. Violet is the brand colour;
+   the four-hue gradient is kept for the two big panels and the logo.
+   ========================================================================== */
+html:root,html:root[data-theme="light"],html:root[data-theme="dark"]{
+  --brand:#8b5cf6;--brand-rgb:139,92,246;--brand-hi:#a78bfa;--brand-deep:#6d28d9;
+  --brand-cyan:#22d3ee;--brand-blue:#3b82f6;--brand-magenta:#ec4899;
+  --brand-grad:linear-gradient(120deg,#0891b2 0%,#3b5bdb 32%,#7c3aed 62%,#c026d3 86%,#db2777 100%);
+  --logo-bg:#8b5cf6;--res-bg:var(--brand-grad);
+  --res-ink:#ffffff;--res-muted:rgba(255,255,255,.8);--res-line:rgba(255,255,255,.24);
+  --res-btn:#ffffff;--res-btn-ink:#1e1b4b;--res-btn-hover:#0f1026;
+  --accent:#8b5cf6;--accent-hi:#a78bfa;--accent-hover:#7c3aed;--on-accent:#ffffff;--accent-soft:rgba(139,92,246,.14);--accent-text:#a78bfa;
+  --sc-node:#8b5cf6;--sc-ic:#8b5cf6;--glow:139,92,246;--glow-2:34,211,238
+}
+/* deep navy ground in the dark theme */
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--paper:#0a0e1c;--card:#111729;--card-hero:#111729;--card-solid:#111729;--field:#0d1224;--ink:#eef0fa;--muted:#9aa1bd;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);--chip-bg:#111729;--header-glass:rgba(10,14,28,.86);--menu-glass:#0a0e1c}}
+html:root[data-theme="dark"]{--paper:#0a0e1c;--card:#111729;--card-hero:#111729;--card-solid:#111729;--field:#0d1224;--ink:#eef0fa;--muted:#9aa1bd;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);--chip-bg:#111729;--header-glass:rgba(10,14,28,.86);--menu-glass:#0a0e1c}
+/* a cool pale ground in the light theme, violet text accents dark enough to read */
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]){--paper:#f4f5fb;--ink:#12142a;--muted:#555a75;--accent-text:#6d28d9;--header-glass:rgba(244,245,251,.86);--menu-glass:#f4f5fb}}
+html:root[data-theme="light"]{--paper:#f4f5fb;--ink:#12142a;--muted:#555a75;--accent-text:#6d28d9;--header-glass:rgba(244,245,251,.86);--menu-glass:#f4f5fb}
+body{background:var(--paper)}
+
+/* the first screen glow in the new hues */
+html .hero{background:
+  radial-gradient(50% 60% at 78% 38%,rgba(139,92,246,.16),transparent 72%),
+  radial-gradient(35% 45% at 92% 70%,rgba(236,72,153,.10),transparent 70%),
+  radial-gradient(40% 50% at 8% 0%,rgba(34,211,238,.07),transparent 70%),
+  var(--paper)}
+
+/* the calculator result and the final call: the gradient panel with white ink */
+html .result{background:var(--brand-grad);color:#fff;--ink:#fff;--muted:rgba(255,255,255,.8);--line:rgba(255,255,255,.24);--panel-ink:#fff;--panel-muted:rgba(255,255,255,.8);--panel-line:rgba(255,255,255,.24)}
+html .result .res-big,html .result dd,html .result dt,html .result p,html .result span{color:inherit}
+html .result .res-note,html .result dt{color:rgba(255,255,255,.82)}
+html .final-in{background:var(--brand-grad);color:#fff}
+html .final h2,html .final p{color:#fff}
+html .result .btn-primary,html .final .btn-primary,html .result .btn-primary:focus-visible,html .final .btn-primary:focus-visible{background:#fff;color:#1e1b4b;box-shadow:none}
+html .result .btn-primary:hover,html .final .btn-primary:hover{background:#0f1026;color:#fff;box-shadow:none}
+html .result :focus-visible,html .final :focus-visible{outline-color:#fff}
+
+/* primary button hover and the light theme step hint in the new brand */
+html .btn-primary:hover,html .btn-primary:focus-visible{background:var(--brand);color:#fff}
+html:root[data-theme="light"] .step .step-hint,html:root[data-theme="light"] .step .step-hint svg{color:#6d28d9}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .step .step-hint,html:root:not([data-theme="dark"]) .step .step-hint svg{color:#6d28d9}}
+/* rate and plan figures that were green read in violet; in the light theme a deeper violet */
+html:root[data-theme="light"] .plan-main .rows > div:first-child dd,html:root[data-theme="light"] .hero a.rate-row:hover .rate b{color:#6d28d9}
+
+/* pure black ground in the dark theme, no gradients behind the first screen */
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--paper:#000000;--card:#0f1016;--card-hero:#0f1016;--card-solid:#0f1016;--field:#0b0c12;--chip-bg:#0f1016;--header-glass:rgba(0,0,0,.86);--menu-glass:#000000}}
+html:root[data-theme="dark"]{--paper:#000000;--card:#0f1016;--card-hero:#0f1016;--card-solid:#0f1016;--field:#0b0c12;--chip-bg:#0f1016;--header-glass:rgba(0,0,0,.86);--menu-glass:#000000}
+html .hero{background:var(--paper)}
+
+/* ==========================================================================
+   Neon (01.12.2026): the same four hues pushed bright and saturated.
+   Dark ink on the bright gradient panels, a soft neon glow on hovers and the logo.
+   ========================================================================== */
+html:root,html:root[data-theme="light"],html:root[data-theme="dark"]{
+  --brand:#b14bff;--brand-rgb:177,75,255;--brand-hi:#c77dff;--brand-deep:#8a2be2;
+  --brand-cyan:#00e5ff;--brand-blue:#3d7bff;--brand-magenta:#ff2bd6;
+  --brand-grad:linear-gradient(120deg,#00e5ff 0%,#3d7bff 30%,#b14bff 62%,#ff2bd6 100%);
+  --logo-bg:#b14bff;--res-bg:var(--brand-grad);
+  --res-ink:#0a0018;--res-muted:rgba(10,0,24,.78);--res-line:rgba(10,0,24,.22);
+  --res-btn:#0a0018;--res-btn-ink:#ffffff;--res-btn-hover:#1e0b3a;
+  --accent:#b14bff;--accent-hi:#c77dff;--accent-hover:#9d3bf0;--accent-soft:rgba(177,75,255,.16);--accent-text:#c77dff;
+  --sc-node:#b14bff;--sc-ic:#b14bff;--glow:177,75,255;--glow-2:0,229,255
+}
+html:root[data-theme="light"]{--accent-text:#7b1fd6}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]){--accent-text:#7b1fd6}}
+
+html .result{color:#0a0018;--ink:#0a0018;--muted:rgba(10,0,24,.78);--line:rgba(10,0,24,.22);--panel-ink:#0a0018;--panel-muted:rgba(10,0,24,.78);--panel-line:rgba(10,0,24,.22)}
+html .result .res-note,html .result dt{color:rgba(10,0,24,.78)}
+html .final-in{color:#0a0018}
+html .final h2,html .final p{color:#0a0018}
+html .result .btn-primary,html .final .btn-primary,html .result .btn-primary:focus-visible,html .final .btn-primary:focus-visible{background:#0a0018;color:#fff}
+html .result .btn-primary:hover,html .final .btn-primary:hover{background:#fff;color:#0a0018;box-shadow:0 0 22px rgba(255,255,255,.6)}
+html .result :focus-visible,html .final :focus-visible{outline-color:#0a0018}
+
+/* neon glow on hovers and the logo */
+html .btn-primary:hover,html .btn-primary:focus-visible{background:var(--brand);color:#fff;box-shadow:0 0 0 1px rgba(177,75,255,.6),0 0 24px rgba(177,75,255,.55)}
+html .btn-ghost:hover,html .btn-ghost:focus-visible{box-shadow:0 0 18px rgba(177,75,255,.35)}
+html .logo svg{filter:drop-shadow(0 0 6px rgba(177,75,255,.55))}
+html:root[data-theme="light"] .plan-main .rows > div:first-child dd,html:root[data-theme="light"] .hero a.rate-row:hover .rate b{color:#7b1fd6}
+html:root[data-theme="light"] .step .step-hint,html:root[data-theme="light"] .step .step-hint svg{color:#7b1fd6}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .step .step-hint,html:root:not([data-theme="dark"]) .step .step-hint svg{color:#7b1fd6}}
+
+/* ==========================================================================
+   Cobalt (01.12.2026): after the owner's reference of the blue triangle-frame cube.
+   One brand blue, a deep-to-bright blue gradient for the two big panels and the logo,
+   white ink on the panels, a soft blue glow on hovers and the logo.
+   ========================================================================== */
+/* the extra :not() selectors outrank the green ":root:not([data-theme=light])" blocks of glass.css and schema.css, which otherwise win when the visitor never picked a theme */
+html:root,html:root[data-theme="light"],html:root[data-theme="dark"],html:root:not([data-theme="light"]),html:root:not([data-theme="dark"]){
+  --brand:#2f4bff;--brand-rgb:47,75,255;--brand-hi:#5b7bff;--brand-deep:#1a2bd6;
+  --brand-cyan:#5b8cff;--brand-blue:#2f4bff;--brand-magenta:#1a2bd6;
+  --brand-grad:linear-gradient(120deg,#0b1ab0 0%,#1f36e8 40%,#2f4bff 65%,#4f78ff 100%);
+  --logo-bg:#2f4bff;--res-bg:var(--brand-grad);
+  --res-ink:#ffffff;--res-muted:rgba(255,255,255,.8);--res-line:rgba(255,255,255,.24);
+  --res-btn:#ffffff;--res-btn-ink:#0b1ab0;--res-btn-hover:#000000;
+  --accent:#2f4bff;--accent-hi:#5b7bff;--accent-hover:#1f36e8;--accent-soft:rgba(47,75,255,.16);--accent-text:#6f8cff;
+  --sc-node:#2f4bff;--sc-ic:#2f4bff;--glow:47,75,255;--glow-2:91,140,255
+}
+html:root[data-theme="light"]{--accent-text:#1f36e8}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]){--accent-text:#1f36e8}}
+
+html .result{color:#fff;--ink:#fff;--muted:rgba(255,255,255,.8);--line:rgba(255,255,255,.24);--panel-ink:#fff;--panel-muted:rgba(255,255,255,.8);--panel-line:rgba(255,255,255,.24)}
+html .result .res-note,html .result dt{color:rgba(255,255,255,.82)}
+html .final-in{color:#fff}
+html .final h2,html .final p{color:#fff}
+html .result .btn-primary,html .final .btn-primary,html .result .btn-primary:focus-visible,html .final .btn-primary:focus-visible{background:#fff;color:#0b1ab0}
+html .result .btn-primary:hover,html .final .btn-primary:hover{background:#000;color:#fff;box-shadow:0 0 22px rgba(91,140,255,.6)}
+html .result :focus-visible,html .final :focus-visible{outline-color:#fff}
+
+html .btn-primary:hover,html .btn-primary:focus-visible{background:var(--brand);color:#fff;box-shadow:0 0 0 1px rgba(47,75,255,.6),0 0 24px rgba(47,75,255,.55)}
+html .btn-ghost:hover,html .btn-ghost:focus-visible{box-shadow:0 0 18px rgba(47,75,255,.35)}
+html .logo svg{filter:drop-shadow(0 0 6px rgba(47,75,255,.55))}
+/* figures that read in the brand colour: a lighter blue on black, a deeper blue on the light ground */
+html .plan-main .rows > div:first-child dd,html .hero a.rate-row:hover .rate b,html .hero a.rate-row:hover .rate-name b{color:#6f8cff}
+html:root[data-theme="light"] .plan-main .rows > div:first-child dd,html:root[data-theme="light"] .hero a.rate-row:hover .rate b,html:root[data-theme="light"] .hero a.rate-row:hover .rate-name b{color:#1f36e8}
+html .step .step-hint,html .step .step-hint svg{color:#6f8cff}
+html:root[data-theme="light"] .step .step-hint,html:root[data-theme="light"] .step .step-hint svg{color:#1f36e8}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .step .step-hint,html:root:not([data-theme="dark"]) .step .step-hint svg{color:#1f36e8}}
+
+/* the hero cube can be turned by dragging; vertical swipes still scroll the page on phones */
+html .holo{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html .holo.is-drag{cursor:grabbing}
+
+/* brighter blue on buttons: the hover fill and the glow are a lighter, more saturated cobalt (#2f5cff keeps
+   5:1 contrast with white text); the white buttons on the blue panels take the same bright blue as text */
+html .btn-primary:hover,html .btn-primary:focus-visible{background:#2f5cff;color:#fff;box-shadow:0 0 0 1px rgba(80,125,255,.75),0 0 28px rgba(60,110,255,.7)}
+html .btn-ghost:hover,html .btn-ghost:focus-visible{box-shadow:0 0 0 1px rgba(80,125,255,.55),0 0 22px rgba(60,110,255,.5)}
+html .result .btn-primary,html .final .btn-primary,html .result .btn-primary:focus-visible,html .final .btn-primary:focus-visible{background:#fff;color:#1f4bff}
+html .result .btn-primary:hover,html .final .btn-primary:hover{background:#000;color:#fff;box-shadow:0 0 26px rgba(120,160,255,.75)}
+
+/* the hero object is now a rendered picture: the colour image shown through an alpha mask, so the white
+   ground of the render drops away on both themes; a soft cobalt glow under it on black */
+html .holo::after{display:none}
+html .holo-obj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform;transform-style:flat;
+  filter:drop-shadow(0 24px 48px rgba(47,92,255,.32))}
+html .holo-img{display:block;width:90%;height:auto;pointer-events:none;-webkit-user-drag:none;
+  -webkit-mask-image:url(holo-cube-mask.png);mask-image:url(holo-cube-mask.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+html:root[data-theme="light"] .holo-obj{filter:drop-shadow(0 22px 40px rgba(20,40,160,.18))}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .holo-obj{filter:drop-shadow(0 22px 40px rgba(20,40,160,.18))}}
+
+/* the 3D model replaces the picture once its first frame is drawn; a faint cobalt glow sits behind it on black */
+html .holo.is-3d .holo-obj{display:none}
+html .holo .holo-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+html .holo.is-3d::before{content:"";position:absolute;inset:12%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(47,92,255,.22),rgba(47,92,255,0) 72%)}
+html:root[data-theme="light"] .holo.is-3d::before{background:radial-gradient(closest-side,rgba(47,92,255,.1),rgba(47,92,255,0) 72%)}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .holo.is-3d::before{background:radial-gradient(closest-side,rgba(47,92,255,.1),rgba(47,92,255,0) 72%)}}
+
+/* the rest of the older green variables, set blue for every theme state (same reach as the cobalt block) */
+html:root,html:root[data-theme="light"],html:root[data-theme="dark"],html:root:not([data-theme="light"]),html:root:not([data-theme="dark"]){
+  --on-accent:#ffffff;--brass:#2f4bff;--brass-text:#2f4bff;
+  --panel-accent:#2f4bff;--panel-accent-hover:#5b7bff;--panel-on-accent:#ffffff;
+  --panel-bg:radial-gradient(120% 90% at 100% 0%,rgba(47,75,255,.30),transparent 58%),linear-gradient(180deg,rgba(47,75,255,.10),rgba(47,75,255,.03));
+  --haze:rgba(47,75,255,.12);--plate-glow:rgba(47,75,255,.2);--sc-trace:rgba(47,75,255,.4);--sc-pulse:47,75,255;--art-2:#2f4bff;
+  --res-ink:#ffffff;--res-muted:rgba(255,255,255,.82);--res-line:rgba(255,255,255,.24);--res-btn:#ffffff;--res-btn-ink:#1f4bff;--res-btn-hover:#000000
+}
+/* the blue result panel: every line of text white */
+html body .result .res-label,html body .result .res-total,html body .result .res-total span,html body .result .res-note,html body .result dt{color:rgba(255,255,255,.82)}
+html body .result .res-big,html body .result dd{color:#fff}
+/* the calculator's running light round the border: blue fading to a bright blue tip */
+html .calc::after{background:conic-gradient(from var(--calc-a),transparent 0deg,transparent 160deg,rgba(47,75,255,.12) 230deg,rgba(47,75,255,.4) 290deg,rgba(91,123,255,.8) 335deg,rgba(150,175,255,.9) 345deg,transparent 360deg)}
+
+/* the first screen's headline: Onest Bold, with a band of light sweeping across it every few seconds
+   (a shimmer, after Spell UI's "Shimmer Text"): the text is painted by a gradient clipped to the glyphs,
+   a muted base with a bright core that slides from left to right, then rests */
+html .hero h1{font-weight:700;letter-spacing:-.035em;
+  --sh-base:#c9cde3;--sh-edge:#8da6ff;--sh-core:#ffffff;
+  background:linear-gradient(110deg,var(--sh-base) 0%,var(--sh-base) 42%,var(--sh-edge) 47%,var(--sh-core) 50%,var(--sh-edge) 53%,var(--sh-base) 58%,var(--sh-base) 100%);
+  background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding-bottom:.08em;margin-bottom:-.08em;   /* room for the descenders inside the painted box */
+  animation:holo-shimmer 5s cubic-bezier(.45,.05,.35,1) infinite}
+html:root[data-theme="light"] .hero h1{--sh-base:#12142a;--sh-edge:#6f8cff;--sh-core:#2f5cff}
+@media (prefers-color-scheme:light){html:root:not([data-theme="dark"]) .hero h1{--sh-base:#12142a;--sh-edge:#6f8cff;--sh-core:#2f5cff}}
+@keyframes holo-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+html .hero h1::selection{-webkit-text-fill-color:#fff;background:#2f5cff}
+@media (prefers-reduced-motion:reduce){html .hero h1{animation:none;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}}
