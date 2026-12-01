@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grove — дохід на криптовалюту</title>
+<meta name="description" content="Розмістіть USDT, USDC, BTC або ETH і отримуйте нарахування щомісяця. Без біржового терміналу та складних налаштувань: усе видно в особистому кабінеті.">
+<meta name="theme-color" content="#e9efec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060a09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grove">
+<meta property="og:title" content="Grove — дохід на криптовалюту">
+<meta property="og:description" content="Розмістіть USDT, USDC, BTC або ETH і отримуйте нарахування щомісяця. Без біржового терміналу та складних налаштувань: усе видно в особистому кабінеті.">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="../assets/og-ua.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.ico?v=g2" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg?v=g2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=g2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css?v=533b734d">
+<script>(function(){var d=document.documentElement,u={},k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],s=null,h=false;
+try{s=window.sessionStorage}catch(e){}
+try{var p=new URLSearchParams(location.search);k.forEach(function(x){var v=p.get(x);if(v){u[x]=v;h=true}})}catch(e){}
+var dh='',lg='';if(dh&&location.hash==='#'+dh){u={utm_source:dh};h=true}if(lg)d.lang=lg;window.__noQuery=false;
+try{if(h){if(s)s.setItem('utm',JSON.stringify(u))}else if(s){u=JSON.parse(s.getItem('utm')||'null')||{}}}catch(e){}
+window.__utm=u;
+try{var ua=navigator.userAgentData;if(ua&&ua.brands&&ua.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('lq-svg')}catch(e){}
+if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-partner','');try{if(s&&s.getItem('pbar')==='closed')d.setAttribute('data-pbar-closed','')}catch(e){}}
+})();</script>
+</head>
+
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  
+  <linearGradient id="art-sol" x1="0" y1="0" x2="1" y2="1"><stop offset=".08" stop-color="#9945ff"/><stop offset=".55" stop-color="#5d8fe0"/><stop offset="1" stop-color="#19c99b"/></linearGradient>
+  <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8cff"/><stop offset=".45" stop-color="#2f4bff"/><stop offset="1" stop-color="#0b1ab0"/></linearGradient>
+  <symbol id="i-logo" viewBox="34 40 382 357"><g fill="url(#brand-grad)" stroke="url(#brand-grad)" stroke-width="10" stroke-linejoin="round"><path d="M45 190L262 52L405 132L335 178L262 135L113 215Z"/><path d="M45 262L113 218L262 302L335 262L262 222L335 178L405 215L405 300L262 385Z"/></g></symbol>
+  <symbol id="i-usdt" viewBox="0 0 24 24"><path d="M7 7.5h10M12 7.5V18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="12" cy="11.6" rx="6.6" ry="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-usdc" viewBox="0 0 24 24"><path d="M12 7.2v9.6M14.4 10.2c-.3-.9-1.2-1.5-2.4-1.5-1.4 0-2.4.7-2.4 1.8 0 2.5 4.9 1.1 4.9 3.6 0 1.1-1.1 1.8-2.5 1.8-1.3 0-2.2-.6-2.5-1.5M9.3 4.9a7.6 7.6 0 0 0 0 14.2M14.7 4.9a7.6 7.6 0 0 1 0 14.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-btc" viewBox="0 0 24 24"><path d="M9 7h4.1a2.4 2.4 0 0 1 0 4.8H9h4.7a2.6 2.6 0 0 1 0 5.2H9zM9 7v10M10.6 4.8V7M13.2 4.8V7M10.6 17v2.2M13.2 17v2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eth" viewBox="0 0 24 24"><path d="M12 3.8 17.2 12 12 15.1 6.8 12z" fill="currentColor"/><path d="M7.2 13.7 12 20.2l4.8-6.5L12 16.6z" fill="currentColor" opacity=".8"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path d="M8.2 6.6h10l-2.4 2.4h-10zM5.8 10.8h10l2.4 2.4h-10zM8.2 15h10l-2.4 2.4h-10z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16 16.5 7.5M9.5 7.5h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.2 4.6 3.9 11c-.7.3-.7 1.2 0 1.4l4 1.3 1.6 4.9c.2.6.9.7 1.3.3l2.3-2.2 4.1 3c.5.4 1.2.1 1.3-.5l2.8-13.6c.1-.7-.5-1.2-1.1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 13.6 8.6-5.4-6.2 6.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 15.8c.6-1.4 1.6-2.1 2.8-2.1s2.2.7 2.8 2.1M14.5 10.5h3.5M14.5 13.5h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-id" viewBox="0 0 28 28"><rect x="4" y="6.5" width="20" height="15" rx="3"/><circle cx="10.8" cy="13" r="2.4"/><path d="M7.4 18.6c.8-1.9 2-2.8 3.4-2.8s2.6.9 3.4 2.8M17.2 12.2h3.6M17.2 15.8h2.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 28 28"><circle cx="14" cy="14" r="9.5"/><path d="m9.6 14.4 3 3 5.8-6.2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 28 28"><path d="M13.5 21H7a3 3 0 0 1-3-3V9.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3V12"/><path d="M4 11h18"/><circle cx="19.5" cy="18.5" r="3.6"/><path d="m22.2 21.2 2.6 2.6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 28 28"><path d="M4 23h20M6.5 23V12.5M11.5 23V12.5M16.5 23V12.5M21.5 23V12.5M3.5 10.5 14 4.5l10.5 6z"/></symbol>
+  <symbol id="i-cabinet" viewBox="0 0 64 64"><rect x="9" y="13" width="46" height="34" rx="5"/><path d="M9 22h46M15 17.5h.1M20 17.5h.1M25 17.5h.1M17 30h14M17 36h9"/><circle cx="43" cy="43" r="10" fill="var(--card)"/><path d="M43 38v5.4l3.4 2.2"/></symbol>
+
+  <!-- 3D step icons: one light from the upper left, emerald bodies, mint tops, deep-green sides, a soft ground shadow. -->
+  <defs>
+    <linearGradient id="s3d-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3cfff"/><stop offset=".45" stop-color="#2f4bff"/><stop offset="1" stop-color="#0b1a8f"/></linearGradient>
+    <linearGradient id="s3d-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f98ff"/><stop offset=".55" stop-color="#1f36e8"/><stop offset="1" stop-color="#0b1a8f"/></linearGradient>
+    <linearGradient id="s3d-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2bd6"/><stop offset="1" stop-color="#08105e"/></linearGradient>
+    <linearGradient id="s3d-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f4ff"/><stop offset="1" stop-color="#c3cfff"/></linearGradient>
+    <linearGradient id="s3d-glyph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecff"/></linearGradient>
+    <linearGradient id="s3d-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="s3d-shadow"><stop offset="0" stop-color="#050a33" stop-opacity=".5"/><stop offset="1" stop-color="#050a33" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="i-step-01" viewBox="0 0 64 64">
+    <rect x="9" y="19" width="46" height="32" rx="7" fill="url(#s3d-side)" stroke="none"/>
+    <rect x="9" y="15" width="46" height="32" rx="7" fill="url(#s3d-body)" stroke="none"/>
+    <path d="M9 37.5 26.5 27.8a10 10 0 0 1 11 0L55 37.5V40a7 7 0 0 1-7 7H16a7 7 0 0 1-7-7z" fill="#1a2bd6" opacity=".55" stroke="none"/>
+    <path d="M9.6 19.6Q11 15 16 15h32q5 0 6.4 4.6L35.6 32.4a6.5 6.5 0 0 1-7.2 0z" fill="url(#s3d-top)" stroke="none"/>
+    <circle cx="51" cy="15" r="7.5" fill="url(#s3d-glyph)" stroke="none"/>
+    <path d="M47.6 15.2l2.4 2.4 4.4-4.6" stroke="#1f36e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-step-02" viewBox="0 0 64 64">
+    <path d="M32 11 50 17v16c0 12-8 20-18 24-10-4-18-12-18-24V17z" fill="url(#s3d-side)" stroke="none"/>
+    <path d="M32 7 50 13v16c0 12-8 20-18 24-10-4-18-12-18-24V13z" fill="url(#s3d-body)" stroke="none"/>
+    <path d="M23.5 30.5l6 6L41 24.5" stroke="#08105e" stroke-opacity=".45" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(0 1.8)"/>
+    <path d="M23.5 30.5l6 6L41 24.5" stroke="url(#s3d-glyph)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-step-03" viewBox="0 0 64 64">
+    <path d="M12 44v6a20 7.5 0 0 0 40 0v-6z" fill="url(#s3d-side)" stroke="none"/>
+    <path d="M12 44a20 7.5 0 0 0 40 0" fill="none" stroke="#7f98ff" stroke-opacity=".5" stroke-width="1"/>
+    <path d="M12 38v6a20 7.5 0 0 0 40 0v-6z" fill="url(#s3d-side)" stroke="none"/>
+    <ellipse cx="32" cy="38" rx="20" ry="7.5" fill="url(#s3d-body)" stroke="none"/>
+    <ellipse cx="32" cy="38" rx="14" ry="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/>
+    <ellipse cx="32" cy="38.4" rx="11" ry="3.8" fill="url(#s3d-top)" opacity=".7" stroke="none"/>
+    <path d="M27.5 5h9a1.5 1.5 0 0 1 1.5 1.5V17h5.2a1.2 1.2 0 0 1 .9 2L33 31a1.4 1.4 0 0 1-2 0L19.9 19a1.2 1.2 0 0 1 .9-2H26V6.5A1.5 1.5 0 0 1 27.5 5z" fill="#08105e" opacity=".35" stroke="none" transform="translate(1.5 2)"/>
+    <path d="M27.5 5h9a1.5 1.5 0 0 1 1.5 1.5V17h5.2a1.2 1.2 0 0 1 .9 2L33 31a1.4 1.4 0 0 1-2 0L19.9 19a1.2 1.2 0 0 1 .9-2H26V6.5A1.5 1.5 0 0 1 27.5 5z" fill="url(#s3d-top)" stroke="#1f36e8" stroke-width=".9" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-step-04" viewBox="0 0 64 64">
+    <path d="M10 37h10v16H10z" fill="url(#s3d-front)" stroke="none"/><path d="M20 37l5-3v16l-5 3z" fill="url(#s3d-side)" stroke="none"/><path d="M10 37l5-3h10l-5 3z" fill="url(#s3d-top)" stroke="none"/>
+    <path d="M24 27h10v26H24z" fill="url(#s3d-front)" stroke="none"/><path d="M34 27l5-3v26l-5 3z" fill="url(#s3d-side)" stroke="none"/><path d="M24 27l5-3h10l-5 3z" fill="url(#s3d-top)" stroke="none"/>
+    <path d="M38 16h10v37H38z" fill="url(#s3d-front)" stroke="none"/><path d="M48 16l5-3v37l-5 3z" fill="url(#s3d-side)" stroke="none"/><path d="M38 16l5-3h10l-5 3z" fill="url(#s3d-top)" stroke="none"/>
+    <path d="M11 38v14M25 28v24M39 17v35" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" fill="none"/>
+    <path d="M17 9.5c.5 3.2 1.8 4.5 5 5-3.2.5-4.5 1.8-5 5-.5-3.2-1.8-4.5-5-5 3.2-.5 4.5-1.8 5-5z" fill="#2f4bff" stroke="none"/>
+    <path d="M29 14.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" fill="#2f4bff" opacity=".75" stroke="none"/>
+  </symbol>
+  <!-- 3D security icons, same light and palette as the step icons. -->
+  <symbol id="i-3d-id" viewBox="0 0 64 64">
+    <rect x="7" y="19" width="50" height="32" rx="6" fill="url(#s3d-side)" stroke="none"/>
+    <rect x="7" y="15" width="50" height="32" rx="6" fill="url(#s3d-body)" stroke="none"/>
+    <rect x="12" y="21.5" width="16" height="19" rx="3.5" fill="url(#s3d-top)" stroke="none"/>
+    <circle cx="20" cy="28.3" r="3.6" fill="#1f36e8" stroke="none"/>
+    <path d="M13.8 38.5a6.2 5.4 0 0 1 12.4 0z" fill="#1f36e8" stroke="none"/>
+    <rect x="32" y="23" width="19" height="3.4" rx="1.7" fill="url(#s3d-glyph)" stroke="none"/>
+    <rect x="32" y="29.6" width="14" height="3.4" rx="1.7" fill="#fff" opacity=".6" stroke="none"/>
+    <rect x="32" y="36.2" width="16" height="3.4" rx="1.7" fill="#fff" opacity=".6" stroke="none"/>
+  </symbol>
+  <symbol id="i-3d-check" viewBox="0 0 64 64">
+    <circle cx="32" cy="35" r="21" fill="url(#s3d-side)" stroke="none"/>
+    <circle cx="32" cy="31" r="21" fill="url(#s3d-body)" stroke="none"/>
+    <path d="M23.5 31.5l6 6L41 25.5" stroke="#08105e" stroke-opacity=".45" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(0 1.8)"/>
+    <path d="M23.5 31.5l6 6L41 25.5" stroke="url(#s3d-glyph)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="i-3d-wallet" viewBox="0 0 64 64">
+    <g transform="translate(4 2)">
+    <rect x="14" y="10" width="28" height="18" rx="3" fill="url(#s3d-top)" stroke="none" transform="rotate(-8 28 19)"/>
+    <rect x="6" y="22" width="44" height="29" rx="7" fill="url(#s3d-side)" stroke="none"/>
+    <rect x="6" y="18" width="44" height="29" rx="7" fill="url(#s3d-body)" stroke="none"/>
+    <rect x="34" y="27" width="16" height="11" rx="5.5" fill="#0b1a8f" stroke="none"/>
+    <circle cx="40" cy="32.5" r="2.4" fill="url(#s3d-glyph)" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="i-3d-building" viewBox="0 0 64 64">
+    <path d="M7 21.5 32 9l25 12.5z" fill="url(#s3d-side)" stroke="none" transform="translate(0 2)"/>
+    <path d="M7 21.5 32 9l25 12.5z" fill="url(#s3d-top)" stroke="none"/>
+    <circle cx="32" cy="16.5" r="2.4" fill="#1f36e8" stroke="none"/>
+    <rect x="8" y="21.5" width="48" height="5" rx="1.5" fill="url(#s3d-body)" stroke="none"/>
+    <rect x="12" y="27" width="8" height="18" rx="1.5" fill="url(#s3d-front)" stroke="none"/>
+    <rect x="22.7" y="27" width="8" height="18" rx="1.5" fill="url(#s3d-front)" stroke="none"/>
+    <rect x="33.3" y="27" width="8" height="18" rx="1.5" fill="url(#s3d-front)" stroke="none"/>
+    <rect x="44" y="27" width="8" height="18" rx="1.5" fill="url(#s3d-front)" stroke="none"/>
+    <path d="M13.3 28v16M24 28v16M34.6 28v16M45.3 28v16" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" fill="none"/>
+    <path d="M18.8 28v16M29.5 28v16M40.1 28v16M50.8 28v16" stroke="#060c40" stroke-opacity=".45" stroke-width="1.4" fill="none"/>
+    <rect x="9" y="45" width="46" height="4" rx="1" fill="url(#s3d-top)" stroke="none"/>
+    <rect x="6" y="49" width="52" height="5" rx="1.6" fill="url(#s3d-side)" stroke="none"/>
+  </symbol>
+  <!-- 3D fact icons (hero), same light and palette as the step icons. -->
+  <symbol id="i-3d-calendar" viewBox="0 0 64 64">
+    <rect x="9" y="17" width="46" height="38" rx="7" fill="url(#s3d-side)" stroke="none"/>
+    <rect x="9" y="13" width="46" height="38" rx="7" fill="url(#s3d-body)" stroke="none"/>
+    <path d="M9 20a7 7 0 0 1 7-7h32a7 7 0 0 1 7 7v4H9z" fill="url(#s3d-top)" stroke="none"/>
+    <rect x="19" y="7" width="5" height="12" rx="2.5" fill="url(#s3d-glyph)" stroke="none"/>
+    <rect x="40" y="7" width="5" height="12" rx="2.5" fill="url(#s3d-glyph)" stroke="none"/>
+    <g fill="#fff" stroke="none"><rect x="16" y="29" width="7" height="6" rx="1.6" opacity=".9"/><rect x="28.5" y="29" width="7" height="6" rx="1.6" opacity=".55"/><rect x="41" y="29" width="7" height="6" rx="1.6" opacity=".55"/><rect x="16" y="39" width="7" height="6" rx="1.6" opacity=".55"/><rect x="28.5" y="39" width="7" height="6" rx="1.6" opacity=".55"/></g>
+    <rect x="41" y="39" width="7" height="6" rx="1.6" fill="#0b1a8f" stroke="none"/>
+  </symbol>
+  <symbol id="i-3d-payout" viewBox="0 0 64 64">
+    <circle cx="32" cy="36" r="22" fill="url(#s3d-side)" stroke="none"/>
+    <circle cx="32" cy="31" r="22" fill="url(#s3d-body)" stroke="none"/>
+    <g transform="translate(0 1.6)" fill="none" stroke="#08105e" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"><path d="M40 22 24 40"/></g>
+    <path d="M40 22 24 40" fill="none" stroke="url(#s3d-glyph)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="25" cy="24" r="4" fill="url(#s3d-glyph)" stroke="none"/>
+    <circle cx="39" cy="38" r="4" fill="url(#s3d-glyph)" stroke="none"/>
+  </symbol>
+  <symbol id="i-3d-chat" viewBox="0 0 64 64">
+    <path d="M16 13h32a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H30l-11 9v-9h-3a9 9 0 0 1-9-9V22a9 9 0 0 1 9-9z" fill="url(#s3d-side)" stroke="none" transform="translate(0 4)"/>
+    <path d="M16 13h32a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H30l-11 9v-9h-3a9 9 0 0 1-9-9V22a9 9 0 0 1 9-9z" fill="url(#s3d-body)" stroke="none"/>
+    <circle cx="22" cy="30" r="3.6" fill="url(#s3d-glyph)" stroke="none"/>
+    <circle cx="32" cy="30" r="3.6" fill="url(#s3d-glyph)" stroke="none"/>
+    <circle cx="42" cy="30" r="3.6" fill="url(#s3d-glyph)" stroke="none"/>
+  </symbol>
+  <!-- 3D income-source icons, same light and palette as the step icons. -->
+  <symbol id="i-3d-stake" viewBox="0 0 64 64">
+    <path d="M32 15 15 44M32 15l17 29M15 44h34" stroke="url(#s3d-side)" stroke-width="5" stroke-linecap="round" fill="none" transform="translate(0 2.5)"/>
+    <path d="M32 15 15 44M32 15l17 29M15 44h34" stroke="url(#s3d-front)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="32" cy="17" r="9.5" fill="url(#s3d-side)" stroke="none"/>
+    <circle cx="32" cy="14" r="9.5" fill="url(#s3d-body)" stroke="none"/>
+    <circle cx="15" cy="47" r="9" fill="url(#s3d-side)" stroke="none"/>
+    <circle cx="15" cy="44" r="9" fill="url(#s3d-body)" stroke="none"/>
+    <circle cx="49" cy="47" r="9" fill="url(#s3d-side)" stroke="none"/>
+    <circle cx="49" cy="44" r="9" fill="url(#s3d-body)" stroke="none"/>
+    <ellipse cx="29" cy="10.5" rx="4" ry="2.4" fill="#fff" opacity=".55" stroke="none"/>
+    <ellipse cx="12.3" cy="40.6" rx="3.6" ry="2.2" fill="#fff" opacity=".45" stroke="none"/>
+    <ellipse cx="46.3" cy="40.6" rx="3.6" ry="2.2" fill="#fff" opacity=".45" stroke="none"/>
+    <path d="M32 28.5c.5 3.2 1.8 4.5 5 5-3.2.5-4.5 1.8-5 5-.5-3.2-1.8-4.5-5-5 3.2-.5 4.5-1.8 5-5z" fill="url(#s3d-glyph)" stroke="none"/>
+  </symbol>
+  <symbol id="i-3d-layers" viewBox="0 0 64 64">
+    <path d="M10 39 32 50v5L10 44z" fill="url(#s3d-front)" stroke="none"/><path d="M32 50l22-11v5L32 55z" fill="url(#s3d-side)" stroke="none"/><path d="M32 28l22 11-22 11-22-11z" fill="url(#s3d-body)" stroke="none"/>
+    <path d="M10 29 32 40v5L10 34z" fill="url(#s3d-front)" stroke="none"/><path d="M32 40l22-11v5L32 45z" fill="url(#s3d-side)" stroke="none"/><path d="M32 18l22 11-22 11-22-11z" fill="url(#s3d-body)" stroke="none"/>
+    <path d="M10 19 32 30v5L10 24z" fill="url(#s3d-front)" stroke="none"/><path d="M32 30l22-11v5L32 35z" fill="url(#s3d-side)" stroke="none"/><path d="M32 8l22 11-22 11-22-11z" fill="url(#s3d-top)" stroke="none"/>
+    <path d="M16 19 32 11" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="32" cy="19" rx="6.5" ry="3.3" fill="#1f36e8" stroke="none"/>
+    <ellipse cx="32" cy="18" rx="6.5" ry="3.3" fill="url(#s3d-glyph)" stroke="none"/>
+  </symbol>
+  <symbol id="i-3d-cycle" viewBox="0 0 64 64">
+    <g transform="translate(0 3)" stroke="none" fill="url(#s3d-side)">
+      <path d="M16 26.2A17 17 0 0 1 48 26.2" fill="none" stroke="url(#s3d-side)" stroke-width="8"/><path d="M50.1 31.8 53.3 23.2 42.1 27.4z"/>
+      <path d="M48 37.8A17 17 0 0 1 16 37.8" fill="none" stroke="url(#s3d-side)" stroke-width="8"/><path d="M13.9 32.2 22 36.7 10.7 40.8z"/>
+    </g>
+    <path d="M16 26.2A17 17 0 0 1 48 26.2" fill="none" stroke="url(#s3d-body)" stroke-width="8"/><path d="M50.1 31.8 53.3 23.2 42.1 27.4z" fill="#2f4bff" stroke="none"/>
+    <path d="M48 37.8A17 17 0 0 1 16 37.8" fill="none" stroke="url(#s3d-body)" stroke-width="8"/><path d="M13.9 32.2 22 36.7 10.7 40.8z" fill="#2f4bff" stroke="none"/>
+    <path d="M20 21.5A13.5 13.5 0 0 1 31 16.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <circle cx="32" cy="33.5" r="7" fill="url(#s3d-side)" stroke="none"/>
+    <circle cx="32" cy="32" r="7" fill="url(#s3d-glyph)" stroke="none"/>
+  </symbol>
+
+</svg>
+
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="site-header" id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Grove, на початок"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
+    <nav class="nav-menu" aria-label="Меню">
+      <ul>
+        <li><a href="#how">Як це працює</a></li>
+        <li><a href="#plans">Плани</a></li>
+        <li><a href="#calc">Калькулятор</a></li>
+        <li><a href="#security">Безпека</a></li>
+        <li><a href="#faq">Питання</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Мова"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div>
+
+      <a class="btn btn-ghost btn-sm nav-login" href="cabinet.html?intent=login" data-utm>Увійти</a>
+      <a class="btn btn-primary btn-sm nav-signup" href="cabinet.html?intent=signup" data-utm>Відкрити рахунок</a>
+      <button class="icon-btn burger" type="button" aria-label="Меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu-top">
+    <a class="logo" href="#top" aria-label="Grove, на початок"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
+    <button class="icon-btn menu-close" type="button" aria-label="Закрити"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Меню">
+    <ul>
+      <li><a href="#how">Як це працює</a></li>
+      <li><a href="#plans">Плани</a></li>
+      <li><a href="#calc">Калькулятор</a></li>
+      <li><a href="#security">Безпека</a></li>
+      <li><a href="#faq">Питання</a></li>
+    </ul>
+    <div class="menu-lang"><div class="lang" role="group" aria-label="Мова"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div>
+</div>
+  </nav>
+  <div class="menu-bottom">
+    <a class="btn btn-ghost" href="cabinet.html?intent=login" data-utm>Увійти</a>
+    <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Відкрити рахунок</a>
+  </div>
+</dialog>
+
+<div class="partner-bar" id="pbar">
+  <div class="wrap partner-bar-in">
+    <p><span class="chip">ObmenAT24</span> Ви перейшли від партнера ObmenAT24. Для вас підвищена ставка на перші 30 днів. <a href="offer-terms.html" target="_blank" rel="noopener">Умови акції</a></p>
+    <button class="icon-btn pbar-close" type="button" id="pbar-close" aria-label="Закрити"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero">
+    <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Ваша крипта може не просто лежати</h1>
+      <p class="lead">Розмістіть USDT, USDC, BTC або ETH і отримуйте нарахування щомісяця. Без біржового терміналу та складних налаштувань: усе видно в особистому кабінеті.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Почати заробляти</a>
+        <a class="btn btn-ghost" href="#calc">Порахувати дохід</a>
+      </div>
+    </div>
+    <div class="holo" aria-hidden="true"><div class="holo-obj"><img class="holo-img" src="../assets/holo-cube.jpg?v=533b734d" width="1040" height="981" alt="" decoding="async" fetchpriority="high" draggable="false"></div></div>
+    <aside class="rates" aria-labelledby="rates-title">
+      <div class="rates-head">
+        <h2 class="h3" id="rates-title">Ставки зараз</h2>
+        <span class="num">оновлено <time datetime="2026-11-30">30.11.2026</time></span>
+      </div>
+      <p class="bonus"><svg aria-hidden="true"><use href="#i-check"/></svg>Ваш бонус активовано</p>
+      <ul class="rate-list">
+        <li><a class="rate-row" href="#calc" data-coin="USDT">
+          <span class="coin coin-usdt"><svg aria-hidden="true"><use href="#i-usdt"/></svg></span>
+          <span class="rate-name"><b>USDT</b><small>Tether</small></span>
+          <span class="rate num"><b>1% <span>/ міс.</span></b><small>≈ 12% річних</small></span>
+        </a></li>
+        <li><a class="rate-row" href="#calc" data-coin="USDC">
+          <span class="coin coin-usdc"><svg aria-hidden="true"><use href="#i-usdc"/></svg></span>
+          <span class="rate-name"><b>USDC</b><small>USD Coin</small></span>
+          <span class="rate num"><b>1% <span>/ міс.</span></b><small>≈ 12% річних</small></span>
+        </a></li>
+        <li><a class="rate-row" href="#calc" data-coin="BTC">
+          <span class="coin coin-btc"><svg aria-hidden="true"><use href="#i-btc"/></svg></span>
+          <span class="rate-name"><b>BTC</b><small>Bitcoin</small></span>
+          <span class="rate num"><b>0,6% <span>/ міс.</span></b><small>≈ 7,2% річних</small></span>
+        </a></li>
+        <li><a class="rate-row" href="#calc" data-coin="ETH">
+          <span class="coin coin-eth"><svg aria-hidden="true"><use href="#i-eth"/></svg></span>
+          <span class="rate-name"><b>ETH</b><small>Ethereum</small></span>
+          <span class="rate num"><b>0,6% <span>/ міс.</span></b><small>≈ 7,2% річних</small></span>
+        </a></li>
+        <li><div class="rate-row is-soon">
+          <span class="coin coin-sol"><svg aria-hidden="true"><use href="#i-sol"/></svg></span>
+          <span class="rate-name"><b>SOL</b><small>Solana</small></span>
+          <span class="rate-soon">незабаром</span>
+        </div></li>
+        
+      </ul>
+      <p class="rates-note">Ставка на місяць у монеті, план «На строк»; річний еквівалент без капіталізації. Ставка може змінюватися, дохід не гарантований.</p>
+    </aside>
+    <ul class="facts">
+      <li><svg class="fact-ic" aria-hidden="true" focusable="false"><use href="#i-3d-calendar"/></svg><b class="num">від 30 днів</b><span>строк розміщення</span></li>
+      <li><svg class="fact-ic" aria-hidden="true" focusable="false"><use href="#i-3d-payout"/></svg><b class="num">щомісяця</b><span>виплата відсотків</span></li>
+      <li><svg class="fact-ic" aria-hidden="true" focusable="false"><use href="#i-3d-chat"/></svg><b class="num">підтримка</b><span>у Telegram</span></li>
+      
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head"><h2>Чотири кроки до першого нарахування</h2><p>Якщо крипти ще немає, купіть її за гривню в ObmenAT24 і перекажіть на рахунок Grove за кілька хвилин.</p></div>
+    <ol class="steps">
+      <li class="step">
+        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-01"/></svg>
+        <div class="step-art" data-shape="s01" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><path class="iso iso-fill" d="M219.3 260L219.3 90L210.6 95L210.6 265Z"/><path class="iso iso-fill" d="M150 50L219.3 90L210.6 95L141.3 55Z"/><path class="iso iso-fill" d="M150 220L219.3 260L219.3 90L150 50Z"/><path class="sa-dim" d="M160.4 74L181.2 86"/><path class="iso" d="M160.4 96L208.9 124L208.9 144L160.4 116Z"/><path class="sa-type" style="--l:42;--d:0s" d="M165.6 109L202 130"/><path class="iso" d="M160.4 128L208.9 156L208.9 176L160.4 148Z"/><path class="sa-type" style="--l:30;--d:1s" d="M165.6 141L191.6 156"/><path class="iso sa-btn" d="M160.4 164L189.8 181L189.8 199L160.4 182Z"/><path class="sa-link" d="M189.8 190H292"/><path class="iso iso-fill" d="M380.6 185L340.8 208L340.8 214L380.6 191Z"/><path class="iso iso-fill" d="M280.2 173L340.8 208L340.8 214L280.2 179Z"/><path class="iso iso-fill" d="M320 150L380.6 185L340.8 208L280.2 173Z"/><path class="iso" d="M320 150L330.4 179L380.6 185"/><path class="sa-link" d="M400 200L436 200"/><circle class="iso-node sa-okc sa-ok" cx="442" cy="200" r="6"/></svg></div>
+
+        <h3><span class="step-n num">1.</span> Реєстрація</h3>
+        <p>Email і номер телефону. Займає хвилину.</p>
+        
+      </li>
+      <li class="step">
+        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-02"/></svg>
+        <div class="step-art" data-shape="s02" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><path class="iso iso-fill" d="M305.9 218L219.3 268L219.3 274L305.9 224Z"/><path class="iso iso-fill" d="M63.4 178L219.3 268L219.3 274L63.4 184Z"/><path class="iso iso-fill" d="M150 128L305.9 218L219.3 268L63.4 178Z"/><path class="iso" d="M150 142L191.6 166L139.6 196L98 172Z"/><path class="sa-dim" d="M198.5 178L264.3 216"/><path class="sa-dim" d="M182.9 187L231.4 215"/><path class="sa-dim" d="M167.3 196L224.5 229"/><path class="sa-mrz" d="M85.9 179L215.8 254"/><path class="sa-scanc" d="M150 128L63.4 178"/><path class="sa-link" d="M372 90L330 120"/><circle class="iso-node sa-okc sa-ok" cx="326" cy="123" r="6"/><circle class="iso iso-fill" cx="400" cy="70" r="34"/><circle class="iso" cx="400" cy="62" r="11"/><path class="iso" d="M382 92a18 14 0 0 1 36 0"/></svg></div>
+
+        <h3><span class="step-n num">2.</span> Верифікація</h3>
+        <p>Підтвердіть особу: фото документа і селфі. Без цього депозит недоступний.</p>
+        <p class="step-hint"><svg aria-hidden="true"><use href="#i-doc"/></svg>Паспорт або ID-картка, близько 10 хвилин</p>
+      </li>
+      <li class="step">
+        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-03"/></svg>
+        <div class="step-art" data-shape="s03" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><g class="art-links"><path d="M96 89H150L200 122"/><path d="M96 189H150L200 138"/><path d="M280 130H378"/></g><g class="iso"><path class="iso-fill" d="M52 65l22 11v24l-22-11z"/><path class="iso-fill" d="M74 76l22-11v24l-22 11z"/><path class="iso-fill" d="M74 54l22 11-22 11-22-11z"/></g><g class="iso iso-dash"><path class="iso-fill" d="M52 165l22 11v24l-22-11z"/><path class="iso-fill" d="M74 176l22-11v24l-22 11z"/><path class="iso-fill" d="M74 154l22 11-22 11-22-11z"/></g><path class="iso iso-dash" d="M240 90L274.6 110L274.6 150L240 170L205.4 150L205.4 110Z"/><path class="iso" d="M240 100L266 115L266 145L240 160L214 145L214 115Z"/><path class="sa-tick" d="M228 131l8 8 16-17"/><g class="iso"><path class="iso-fill" d="M378 105l26 13v30l-26-13z"/><path class="iso-fill" d="M404 118l26-13v30l-26 13z"/><path class="iso-fill" d="M404 92l26 13-26 13-26-13z"/></g><circle class="sa-dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M96 89H150L200 122L280 130H378"/></circle><circle class="sa-dot" r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M96 189H150L200 138L280 130H378"/></circle></svg></div>
+
+        <h3><span class="step-n num">3.</span> Поповнення</h3>
+        <p>Перекажіть монети на свою адресу або купіть їх в ObmenAT24. Кожен переказ проходить AML-перевірку.</p>
+        
+      </li>
+      <li class="step">
+        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-04"/></svg>
+        <div class="step-art" data-shape="s04" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><g class="iso-coin sa-acc" style="--j:0"><path class="iso iso-dash iso-fill" d="M126 205V214A44 15 0 0 0 214 214V205A44 15 0 0 1 126 205Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="205" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:1"><path class="iso iso-dash iso-fill" d="M126 196V205A44 15 0 0 0 214 205V196A44 15 0 0 1 126 196Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="196" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:2"><path class="iso iso-dash iso-fill" d="M126 187V196A44 15 0 0 0 214 196V187A44 15 0 0 1 126 187Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="187" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:3"><path class="iso iso-dash iso-fill" d="M126 178V187A44 15 0 0 0 214 187V178A44 15 0 0 1 126 178Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="178" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:4"><path class="iso iso-dash iso-fill" d="M126 169V178A44 15 0 0 0 214 178V169A44 15 0 0 1 126 169Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="169" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:5"><path class="iso iso-dash iso-fill" d="M126 160V169A44 15 0 0 0 214 169V160A44 15 0 0 1 126 160Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="160" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:6"><path class="iso iso-dash iso-fill" d="M126 151V160A44 15 0 0 0 214 160V151A44 15 0 0 1 126 151Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="151" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:7"><path class="iso iso-dash iso-fill" d="M126 142V151A44 15 0 0 0 214 151V142A44 15 0 0 1 126 142Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="142" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:8"><path class="iso iso-dash iso-fill" d="M126 133V142A44 15 0 0 0 214 142V133A44 15 0 0 1 126 133Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="133" rx="44" ry="15"/></g><path class="sa-link" d="M222 120h56"/><path class="sa-link" d="M268 112l10 8-10 8"/><g class="sa-payout"><g class="iso-coin " style="--j:0"><path class="iso iso-fill" d="M286 205V214A44 15 0 0 0 374 214V205A44 15 0 0 1 286 205Z"/><ellipse class="iso iso-fill" cx="330" cy="205" rx="44" ry="15"/></g><g class="iso-coin " style="--j:1"><path class="iso iso-fill" d="M286 196V205A44 15 0 0 0 374 205V196A44 15 0 0 1 286 196Z"/><ellipse class="iso iso-fill" cx="330" cy="196" rx="44" ry="15"/></g><g class="iso-coin " style="--j:2"><path class="iso iso-fill" d="M286 187V196A44 15 0 0 0 374 196V187A44 15 0 0 1 286 187Z"/><ellipse class="iso iso-fill" cx="330" cy="187" rx="44" ry="15"/></g><g class="iso-coin " style="--j:3"><path class="iso iso-fill" d="M286 178V187A44 15 0 0 0 374 187V178A44 15 0 0 1 286 178Z"/><ellipse class="iso iso-fill" cx="330" cy="178" rx="44" ry="15"/></g><g class="iso-coin " style="--j:4"><path class="iso iso-fill" d="M286 169V178A44 15 0 0 0 374 178V169A44 15 0 0 1 286 169Z"/><ellipse class="iso iso-fill" cx="330" cy="169" rx="44" ry="15"/></g><g class="iso-coin " style="--j:5"><path class="iso iso-fill" d="M286 160V169A44 15 0 0 0 374 169V160A44 15 0 0 1 286 160Z"/><ellipse class="iso iso-fill" cx="330" cy="160" rx="44" ry="15"/></g><g class="iso-coin " style="--j:6"><path class="iso iso-fill" d="M286 151V160A44 15 0 0 0 374 160V151A44 15 0 0 1 286 151Z"/><ellipse class="iso iso-fill" cx="330" cy="151" rx="44" ry="15"/></g><g class="iso-coin " style="--j:7"><path class="iso iso-fill" d="M286 142V151A44 15 0 0 0 374 151V142A44 15 0 0 1 286 142Z"/><ellipse class="iso iso-fill" cx="330" cy="142" rx="44" ry="15"/></g><g class="iso-coin " style="--j:8"><path class="iso iso-fill" d="M286 133V142A44 15 0 0 0 374 142V133A44 15 0 0 1 286 133Z"/><ellipse class="iso iso-fill" cx="330" cy="133" rx="44" ry="15"/></g></g></svg></div>
+
+        <h3><span class="step-n num">4.</span> Нарахування</h3>
+        <p>Оберіть план. Дохід видно в кабінеті щодня, виплата раз на місяць.</p>
+        
+      </li>
+      
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="plans">
+  <div class="wrap">
+    <div class="sec-head"><h2>Два плани</h2></div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Гнучкий</h3>
+        <p class="plan-sub">Виведення будь-коли</p>
+        <dl class="rows">
+          <div><dt>Ставка USDT</dt><dd class="num tbc">уточнюється</dd></div>
+          <div><dt>Мінімальна сума</dt><dd class="num">від 50 USDT</dd></div>
+          <div><dt>Нарахування</dt><dd class="num">щодня</dd></div>
+          <div><dt>Виведення</dt><dd class="num">до 24 годин</dd></div>
+          
+        </dl>
+        <div class="plan-foot"><span class="soon-tag">Скоро</span></div>
+      </article>
+      <article class="plan plan-main">
+        <h3>На строк</h3>
+        <p class="plan-sub">Вища ставка за фіксований строк</p>
+        <dl class="rows">
+          <div><dt>USDT, USDC</dt><dd class="num">1% на місяць</dd></div>
+          <div><dt>BTC, ETH</dt><dd class="num">0,6% на місяць</dd></div>
+          <div><dt>Мінімальна сума</dt><dd class="num">від 500 USDT</dd></div>
+          <div><dt>Строк</dt><dd class="num">від 30 днів</dd></div>
+          <div><dt>Достроково</dt><dd class="num">умови в договорі</dd></div>
+          
+        </dl>
+        <div class="plan-foot"><a class="btn btn-primary" href="cabinet.html?intent=signup&amp;plan=fixed" data-utm>Відкрити депозит</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="calc">
+  <div class="wrap">
+    <div class="sec-head"><h2>Скільки ви отримаєте</h2><p>Розрахунок у монеті за ставкою плану «На строк»: 1% на місяць для USDT і USDC, 0,6% для BTC і ETH.</p></div>
+    <div class="calc">
+      <form class="calc-form" id="calc-form" aria-label="Калькулятор доходу" novalidate>
+        <div class="field">
+          <label for="coin" id="coin-label">Монета</label>
+          <div class="control-wrap has-coin">
+            <span class="coin coin-sm coin-usdt" id="coin-icon" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>
+            <select class="control" id="coin" name="coin">
+              <option value="USDT" selected>USDT, 1% на місяць</option>
+              <option value="USDC">USDC, 1% на місяць</option>
+              <option value="BTC">BTC, 0,6% на місяць</option>
+              <option value="ETH">ETH, 0,6% на місяць</option>
+              
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="amount">Сума</label>
+          <div class="control-wrap">
+            <input class="control num" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="1000" placeholder="Введіть суму" aria-describedby="amount-err">
+            <span class="control-suffix" id="amount-unit" aria-hidden="true">USDT</span>
+          </div>
+          <div class="range" id="amount-range" hidden>
+            <input type="range" id="amount-slider" min="0" max="100" step="1" value="0" aria-label="Сума">
+            <p class="range-ends num" aria-hidden="true"><span id="range-min">500 USDT</span><span id="range-max">250 000 USDT</span></p>
+          </div>
+          <p class="err" id="amount-err" aria-live="polite"></p>
+          <p class="calc-quick" id="calc-quick" aria-hidden="true"><span>Дохід за строк</span><b class="num" id="calc-quick-value">+60,00 USDT</b></p>
+        </div>
+        <fieldset class="field">
+          <legend>Строк</legend>
+          <div class="seg">
+            <label><input type="radio" name="term" value="1"><span>1 місяць</span></label>
+            <label><input type="radio" name="term" value="3"><span>3 місяці</span></label>
+            <label><input type="radio" name="term" value="6" checked><span>6 місяців</span></label>
+            <label><input type="radio" name="term" value="12"><span>12 місяців</span></label>
+            
+          </div>
+        </fieldset>
+      </form>
+      <div class="result">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="res-label">Дохід за строк</p>
+          <p class="res-big num" id="res-income">+60,00 USDT</p>
+          <p class="res-total num">Разом наприкінці: <span id="res-total">1 060,00 USDT</span></p>
+          <p class="res-warn" id="res-warn" aria-hidden="true" hidden></p>
+        </div>
+        <dl class="res-dl num">
+          <div><dt>Ставка</dt><dd id="res-rate">1% на місяць</dd></div>
+          <div><dt>Виплата щомісяця</dt><dd id="res-month">10,00 USDT</dd></div>
+          <div><dt>Завершення строку</dt><dd id="res-ends">—</dd></div>
+        </dl>
+        <p class="res-note">Простий відсоток, без капіталізації. Розрахунок орієнтовний і не є пропозицією.</p>
+        <a class="btn btn-primary" id="calc-cta" href="cabinet.html?intent=signup&amp;plan=fixed&amp;coin=USDT&amp;amount=1000&amp;term=6" data-base="cabinet.html?intent=signup&amp;plan=fixed" data-utm>Відкрити депозит</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="source">
+  <div class="wrap">
+    <div class="sec-head"><h2>Звідки береться дохід</h2><p>Пояснюємо джерело доходу для кожної монети окремо</p></div>
+    <div class="sources-grid">
+      <article class="src-tile src-stake">
+        <div class="src-art" aria-hidden="true">
+          <svg viewBox="0 0 320 190" focusable="false"><g class="art-links"><path d="M106 60 58 112"/><path d="M106 60 122 112"/><path d="M214 60 186 112"/><path d="M214 60 250 112"/><path d="M76 141H104"/><path d="M140 141H168"/><path d="M204 141H232"/></g><g class="iso art-block" style="--k:0"><path class="iso-fill" d="M40 121l18 9v20l-18-9z"/><path class="iso-fill" d="M58 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M58 112l18 9-18 9-18-9z"/></g><g class="iso art-block" style="--k:1"><path class="iso-fill" d="M104 121l18 9v20l-18-9z"/><path class="iso-fill" d="M122 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M122 112l18 9-18 9-18-9z"/></g><g class="iso art-block" style="--k:2"><path class="iso-fill" d="M168 121l18 9v20l-18-9z"/><path class="iso-fill" d="M186 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M186 112l18 9-18 9-18-9z"/></g><g class="iso art-block" style="--k:3"><path class="iso-fill" d="M232 121l18 9v20l-18-9z"/><path class="iso-fill" d="M250 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M250 112l18 9-18 9-18-9z"/></g><g class="art-dots"><circle r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M58 112 106 60"/></circle><circle r="4"><animateMotion dur="3s" begin="-.75s" repeatCount="indefinite" path="M122 112 106 60"/></circle><circle r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M186 112 214 60"/></circle><circle r="4"><animateMotion dur="3s" begin="-2.25s" repeatCount="indefinite" path="M250 112 214 60"/></circle></g><g class="art-c"><circle class="art-cc" cx="106" cy="44" r="16"/><use class="art-cg" href="#i-eth" x="98" y="36" width="16" height="16"/></g><g class="art-c"><circle class="art-cc" cx="214" cy="44" r="16"/><use class="art-cg" href="#i-sol" x="206" y="36" width="16" height="16"/></g></svg>
+          
+          
+        </div>
+        <div class="src-body">
+          <p class="src-coins"><span class="src-discs" aria-hidden="true"><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><b>ETH, SOL</b></p>
+          <span class="src-label">Джерело</span>
+          <p class="src-text">Стейкінг: монети підтримують роботу мережі, мережа платить винагороду.</p>
+        </div>
+      </article>
+      <article class="src-tile src-layers">
+        <div class="src-art" aria-hidden="true">
+          
+          <svg viewBox="0 0 320 190" focusable="false"><g class="art-links"><path d="M55 50C90 50 92 82 122 86"/><path d="M55 95H118"/><path d="M55 140C90 140 92 108 122 104"/><path d="M202 95H226V120"/></g><path class="iso iso-dash" d="M160 49L199.8 72L199.8 118L160 141L120.2 118L120.2 72Z"/><path class="iso" d="M160 59L191.2 77L191.2 113L160 131L128.8 113L128.8 77Z"/><path class="iso iso-fill" d="M160 94l20 10-20 10-20-10z"/><path class="iso iso-fill" d="M160 84l20 10-20 10-20-10z"/><path class="iso iso-fill" d="M160 74l20 10-20 10-20-10z"/><g class="iso-coin " style="--j:0"><path class="iso iso-fill" d="M220 160V166A22 8 0 0 0 264 166V160A22 8 0 0 1 220 160Z"/><ellipse class="iso iso-fill" cx="242" cy="160" rx="22" ry="8"/></g><g class="iso-coin " style="--j:1"><path class="iso iso-fill" d="M220 154V160A22 8 0 0 0 264 160V154A22 8 0 0 1 220 154Z"/><ellipse class="iso iso-fill" cx="242" cy="154" rx="22" ry="8"/></g><g class="iso-coin " style="--j:2"><path class="iso iso-fill" d="M220 148V154A22 8 0 0 0 264 154V148A22 8 0 0 1 220 148Z"/><ellipse class="iso iso-fill" cx="242" cy="148" rx="22" ry="8"/></g><g class="iso-coin " style="--j:3"><path class="iso iso-fill" d="M220 142V148A22 8 0 0 0 264 148V142A22 8 0 0 1 220 142Z"/><ellipse class="iso iso-fill" cx="242" cy="142" rx="22" ry="8"/></g><g class="iso-coin " style="--j:4"><path class="iso iso-fill" d="M220 136V142A22 8 0 0 0 264 142V136A22 8 0 0 1 220 136Z"/><ellipse class="iso iso-fill" cx="242" cy="136" rx="22" ry="8"/></g><g class="iso-coin " style="--j:5"><path class="iso iso-fill" d="M220 130V136A22 8 0 0 0 264 136V130A22 8 0 0 1 220 130Z"/><ellipse class="iso iso-fill" cx="242" cy="130" rx="22" ry="8"/></g><g class="iso-coin " style="--j:6"><path class="iso iso-fill" d="M220 124V130A22 8 0 0 0 264 130V124A22 8 0 0 1 220 124Z"/><ellipse class="iso iso-fill" cx="242" cy="124" rx="22" ry="8"/></g><g class="iso-coin art-loancoin" style="--j:0"><path class="iso iso-dash iso-fill" d="M272 160V166A18 7 0 0 0 308 166V160A18 7 0 0 1 272 160Z"/><ellipse class="iso iso-dash iso-fill" cx="290" cy="160" rx="18" ry="7"/></g><g class="iso-coin art-loancoin" style="--j:1"><path class="iso iso-dash iso-fill" d="M272 154V160A18 7 0 0 0 308 160V154A18 7 0 0 1 272 154Z"/><ellipse class="iso iso-dash iso-fill" cx="290" cy="154" rx="18" ry="7"/></g><g class="iso-coin art-loancoin" style="--j:2"><path class="iso iso-dash iso-fill" d="M272 148V154A18 7 0 0 0 308 154V148A18 7 0 0 1 272 148Z"/><ellipse class="iso iso-dash iso-fill" cx="290" cy="148" rx="18" ry="7"/></g><g class="art-dots"><circle r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M55 50C90 50 92 82 122 86H202H226V120"/></circle><circle r="4"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M55 95H226V120"/></circle><circle r="4"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M55 140C90 140 92 108 122 104H202H226V120"/></circle></g><g class="art-c"><circle class="art-cc" cx="40" cy="50" r="15"/><use class="art-cg" href="#i-usdt" x="32.5" y="42.5" width="15" height="15"/></g><g class="art-c"><circle class="art-cc" cx="40" cy="95" r="15"/><use class="art-cg" href="#i-usdc" x="32.5" y="87.5" width="15" height="15"/></g><g class="art-c"><circle class="art-cc" cx="40" cy="140" r="15"/><use class="art-cg" href="#i-btc" x="32.5" y="132.5" width="15" height="15"/></g></svg>
+          
+        </div>
+        <div class="src-body">
+          <p class="src-coins"><span class="src-discs" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span></span><b>USDT, USDC, BTC</b></p>
+          <span class="src-label">Джерело</span>
+          <p class="src-text">Розміщення в перевірених протоколах і позиках під заставу. Механіку буде описано в договорі.</p>
+        </div>
+      </article>
+      <article class="src-tile src-cycle">
+        <div class="src-art" aria-hidden="true">
+          
+          
+          <svg viewBox="0 0 320 190" focusable="false"><circle class="iso" cx="160" cy="95" r="80"/><circle class="iso iso-dash" cx="160" cy="95" r="61"/><circle class="iso" cx="160" cy="95" r="40"/><g class="art-rot"><circle class="iso-node" cx="221" cy="95" r="5"/><circle class="iso-node" cx="129.5" cy="42.2" r="5"/><circle class="iso-node" cx="129.5" cy="147.8" r="5"/></g><g class="art-rot2"><circle class="iso-node" cx="160" cy="15" r="5"/></g><g class="art-cyc" style="--k:0"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-usdt" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:1"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-usdc" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:2"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-btc" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:3"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-eth" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:4"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-sol" x="151" y="86" width="18" height="18"/></g></g></svg>
+        </div>
+        <div class="src-body">
+          <p class="src-coins"><span class="src-discs" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><b>Усі монети</b></p>
+          <span class="src-label">Валюта доходу</span>
+          <p class="src-text">Нарахування в тій самій монеті, яку ви розмістили.</p>
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<section class="block" id="security">
+  <div class="wrap">
+    <div class="sec-head"><h2>Кому довіряєте свої монети</h2><p>Ми перевіряємо клієнтів і кожен переказ, щоб у сервіс не потрапляли брудні гроші. Це захищає і вас, і всіх, хто тримає кошти в Grove.</p></div>
+    <div class="trust">
+      <article class="trust-card">
+        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-id"/></svg>
+        <div class="trust-art" data-shape="t-id" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false">
+            <rect class="sa-frame" x="70" y="16" width="180" height="108" rx="8"/>
+            <rect class="sa-field" x="86" y="32" width="48" height="60" rx="4"/>
+            <path class="sa-dim" d="M148 42h80M148 58h60M148 74h70"/><path class="sa-mrz" d="M86 108h148"/>
+            <path class="sa-scanh" d="M64 16h192"/>
+          </svg></div>
+
+        <h3>Верифікація (KYC)</h3>
+        <p>До першого депозиту підтверджуємо особу: документ і селфі. Для великих сум можемо запитати джерело коштів.</p>
+        
+        
+      </article>
+      <article class="trust-card">
+        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-check"/></svg>
+        <div class="trust-art" data-shape="t-check" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false">
+            <g class="sa-src"><rect x="34" y="24" width="10" height="10"/><rect x="34" y="65" width="10" height="10"/><rect x="34" y="106" width="10" height="10"/></g>
+            <path class="sa-link" d="M44 29h56l50 41M44 70h106M44 111h56l50-41"/>
+            <rect class="sa-gate2" x="150" y="50" width="40" height="40" rx="6"/>
+            <path class="sa-link" d="M190 62h96"/><rect class="sa-node" x="285" y="57" width="10" height="10"/>
+            <path class="sa-stop" d="M190 80h40"/><path class="sa-x" d="M236 74l12 12M248 74l-12 12"/>
+            <circle class="sa-dot sa-d1" cx="44" cy="29" r="4"/><circle class="sa-dot sa-d3" cx="44" cy="111" r="4"/>
+          </svg></div>
+
+        <h3>AML-перевірка кожного переказу</h3>
+        <p>Гаманець-відправник автоматично перевіряється на звʼязок із шахрайством, санкціями та викраденими коштами. Кошти з ризикових адрес не зараховуються до ручної перевірки.</p>
+        
+        
+      </article>
+      <article class="trust-card">
+        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-wallet"/></svg>
+        <div class="trust-art" data-shape="t-wallet" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false">
+            <rect class="sa-row" x="24" y="12" width="272" height="22" rx="3"/>
+            <g class="sa-dim"><path d="M36 23h120M36 47h96M36 71h112M36 95h88M36 119h104"/></g>
+            <g class="sa-ok2"><rect x="270" y="18" width="10" height="10"/><rect x="270" y="42" width="10" height="10"/><rect x="270" y="90" width="10" height="10"/><rect x="270" y="114" width="10" height="10"/></g>
+            <rect class="sa-warn" x="270" y="66" width="10" height="10"/>
+            <path class="sa-rule" d="M24 35h272M24 59h272M24 83h272M24 107h272"/>
+          </svg></div>
+
+        <h3>Моніторинг гаманців</h3>
+        <p>Адреси поповнення й виведення перевіряються при кожній операції протягом усього строку. Виведення — тільки на перевірені адреси.</p>
+        
+        
+      </article>
+      <article class="trust-card">
+        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-building"/></svg>
+        <div class="trust-art" data-shape="t-building" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false"><g class="art-links"><path d="M124 44v8M164 44v8M204 44v8M144 76v8M184 76v8"/><path d="M262 92H186"/></g><g class="iso"><path class="iso-fill" d="M96 21l14 7v15l-14-7z"/><path class="iso-fill" d="M110 28l14-7v15l-14 7z"/><path class="iso-fill" d="M110 14l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M136 21l14 7v15l-14-7z"/><path class="iso-fill" d="M150 28l14-7v15l-14 7z"/><path class="iso-fill" d="M150 14l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M176 21l14 7v15l-14-7z"/><path class="iso-fill" d="M190 28l14-7v15l-14 7z"/><path class="iso-fill" d="M190 14l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M116 53l14 7v15l-14-7z"/><path class="iso-fill" d="M130 60l14-7v15l-14 7z"/><path class="iso-fill" d="M130 46l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M156 53l14 7v15l-14-7z"/><path class="iso-fill" d="M170 60l14-7v15l-14 7z"/><path class="iso-fill" d="M170 46l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M136 85l14 7v15l-14-7z"/><path class="iso-fill" d="M150 92l14-7v15l-14 7z"/><path class="iso-fill" d="M150 78l14 7-14 7-14-7z"/></g><g class="iso iso-dash"><path class="iso-fill" d="M262 81l14 7v15l-14-7z"/><path class="iso-fill" d="M276 88l14-7v15l-14 7z"/><path class="iso-fill" d="M276 74l14 7-14 7-14-7z"/></g><circle class="sa-dot sa-move" cx="262" cy="92" r="4"/></svg></div>
+
+        <h3>Зберігання і юридична особа</h3>
+        <p>Сервіс надає Grove, Панама. Більшість активів — на холодних гаманцях. Договір доступний до реєстрації.</p>
+        <a class="trust-link" href="agreement.html" target="_blank" rel="noopener">Читати договір</a>
+        
+      </article>
+      
+    </div>
+    <div class="notice"><svg class="notice-i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><p><b>Важливо:</b> поповнюйте рахунок лише з власних гаманців або через ObmenAT24. Перекази з адрес, повʼязаних з ризиковими джерелами, можуть бути затримані для перевірки або повернені.</p></div>
+  </div>
+</section>
+
+<section class="block" id="partner">
+  <div class="wrap">
+    <div class="partner">
+      <div class="partner-id"><span class="partner-logo">ObmenAT24</span><span class="partner-tag">Офіційний партнер</span></div>
+      <div class="partner-copy">
+        <h3>Купуйте крипту за гривню в ObmenAT24</h3>
+        <p>Немає USDT чи BTC? Обміняйте гривню в ObmenAT24 і одразу розмістіть крипту в Grove. Переказ з ObmenAT24 проходить перевірку без затримок.</p>
+      </div>
+      <a class="btn btn-ghost" href="#">Купити в ObmenAT24<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Питання</h2><p>Не знайшли відповіді? Напишіть у <a href="#">підтримку в Telegram</a>.</p></div>
+    <div class="faq">
+      <details open><summary><span>Чи можна забрати кошти достроково?</span></summary><p>У гнучкому плані — у будь-який момент. У плані «На строк» умови дострокового виведення вказані в договорі ще до розміщення.</p></details>
+      <details><summary><span>Коли нараховується дохід?</span></summary><p>Нарахування видно в кабінеті щодня, виплата на баланс — раз на місяць.</p></details>
+      <details><summary><span>Чи є комісії?</span></summary><p>За розміщення комісії немає. Комісію мережі за переказ монет сплачує відправник.</p></details>
+      <details><summary><span>Навіщо верифікація і перевірка гаманця?</span></summary><p>Ви передаєте нам кошти, тому ми зобовʼязані знати клієнта і перевіряти походження монет. Так ми не допускаємо у сервіс викрадені чи санкційні кошти і захищаємо ваші гроші.</p></details>
+      <details><summary><span>Що буде, якщо мій переказ не пройде перевірку?</span></summary><p>Кошти не зарахуються в депозит і перейдуть на ручну перевірку. Ми напишемо вам і попросимо підтвердити джерело. Якщо ризик підтвердиться, кошти повернуть відправнику відповідно до вимог законодавства.</p></details>
+      <details><summary><span>Що буде, якщо ціна монети впаде?</span></summary><p>Ви отримаєте ту саму кількість монет плюс дохід, але їхня вартість у гривні може бути нижчою, ніж на старті.</p></details>
+      <details><summary><span>У мене вже є вклад через менеджера ObmenAT24. Що зміниться?</span></summary><p>Умови залишаться тими самими, а вклад зʼявиться у вашому особистому кабінеті Grove після верифікації.</p></details>
+      <details><summary><span>Як повʼязані Grove і ObmenAT24?</span></summary><p>ObmenAT24 — офіційний партнер Grove: через нього зручно купити крипту за гривню для розміщення.</p></details>
+      
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-in">
+    <div><h2>Почніть з 500 USDT</h2><p>Реєстрація і верифікація займають близько 10 хвилин.</p></div>
+    <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Відкрити рахунок</a>
+  </div>
+</section>
+</main>
+
+<script type="application/json" id="calc-data">{"locale": "uk-UA", "decimal": ",", "perMonth": "на місяць", "errMin": "Мінімальна сума — {amount}", "errMax": "Максимальна сума — {amount}", "errNan": "Введіть число, наприклад 1000", "sliderLabel": "Сума, {asset}", "amount": 1000, "term": 6, "terms": [{"m": 1, "label": "1 місяць"}, {"m": 3, "label": "3 місяці"}, {"m": 6, "label": "6 місяців"}, {"m": 12, "label": "12 місяців"}], "coins": [{"ticker": "USDT", "icon": "usdt", "rate": 1, "decimals": 2, "min": 500, "max": 250000, "default": 1000}, {"ticker": "USDC", "icon": "usdc", "rate": 1, "decimals": 2, "min": 500, "max": 250000, "default": 1000}, {"ticker": "BTC", "icon": "btc", "rate": 0.6, "decimals": 6, "min": 0.005, "max": 10, "default": 0.05}, {"ticker": "ETH", "icon": "eth", "rate": 0.6, "decimals": 6, "min": 0.05, "max": 100, "default": 1}]}</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo" href="#top" aria-label="Grove, на початок"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
+      <ul class="foot-links">
+        <li><a href="terms.html">Умови використання</a></li>
+        <li><a href="privacy.html">Політика конфіденційності</a></li>
+        <li><a href="aml-policy.html">AML/KYC-політика</a></li>
+        <li><a href="risks.html">Попередження про ризики</a></li>
+        <li><a href="#">Підтримка в Telegram</a></li>
+      </ul>
+      <div class="foot-right">
+        <div class="lang" role="group" aria-label="Мова"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div>
+
+        <a class="icon-btn tg" href="#" aria-label="Підтримка в Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+      </div>
+    </div>
+    <p class="foot-legal">Послугу надає Grove, зареєстрована в Республіці Панама, реєстраційний номер […]. Криптоактиви повʼязані з ризиком втрати коштів. Дохідність не гарантована й може змінюватися. Минулі результати не гарантують майбутніх. Усі клієнти проходять верифікацію (KYC), а всі перекази — AML-перевірку.</p>
+    <p class="foot-copy">© 2026 Grove</p>
+  </div>
+</footer>
+<script src="../assets/app.js?v=533b734d" defer></script>
+</body>
+</html>
+
