@@ -22,13 +22,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css?v=533b734d">
+<link rel="stylesheet" href="../assets/styles.css?v=frame24">
 <script>(function(){var d=document.documentElement,u={},k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],s=null,h=false;
 try{s=window.sessionStorage}catch(e){}
 try{var p=new URLSearchParams(location.search);k.forEach(function(x){var v=p.get(x);if(v){u[x]=v;h=true}})}catch(e){}
 var dh='',lg='';if(dh&&location.hash==='#'+dh){u={utm_source:dh};h=true}if(lg)d.lang=lg;window.__noQuery=false;
 try{if(h){if(s)s.setItem('utm',JSON.stringify(u))}else if(s){u=JSON.parse(s.getItem('utm')||'null')||{}}}catch(e){}
 window.__utm=u;
+try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')d.setAttribute('data-theme',th)}catch(e){}
 try{var ua=navigator.userAgentData;if(ua&&ua.brands&&ua.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('lq-svg')}catch(e){}
 if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-partner','');try{if(s&&s.getItem('pbar')==='closed')d.setAttribute('data-pbar-closed','')}catch(e){}}
 })();</script>
@@ -202,24 +203,24 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 </svg>
 
 <a class="skip" href="#main">Перейти к содержанию</a>
-<header class="site-header" id="header">
-  <div class="wrap nav">
+<header class="band band--open site-header hd" id="header">
+  <div class="wrap hd__bar">
     <a class="logo" href="#top" aria-label="Grove, в начало"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
-    <nav class="nav-menu" aria-label="Меню">
+    <nav class="hd__nav" aria-label="Меню">
       <ul>
         <li><a href="#how">Как это работает</a></li>
-        <li><a href="#plans">Планы</a></li>
         <li><a href="#calc">Калькулятор</a></li>
         <li><a href="#security">Безопасность</a></li>
         <li><a href="#faq">Вопросы</a></li>
       </ul>
     </nav>
-    <div class="nav-right">
-      <div class="lang" role="group" aria-label="Язык"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU</a></div>
-
-      <a class="btn btn-ghost btn-sm nav-login" href="cabinet.html?intent=login" data-utm>Войти</a>
-      <a class="btn btn-primary btn-sm nav-signup" href="cabinet.html?intent=signup" data-utm>Открыть счёт</a>
-      <button class="icon-btn burger" type="button" aria-label="Меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="hd__actions">
+      <a class="btn btn-primary btn-sm hd__signup" href="signup.html" data-utm>Открыть счёт</a>
+      <details class="lmenu hd__lang">
+        <summary class="lmenu__btn" aria-label="Язык: RU"><span>RU</span><svg class="lmenu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="lmenu__list" role="group" aria-label="Язык"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU</a></div>
+      </details>
+      <button class="icon-btn burger hd__burger" type="button" aria-label="Меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -231,7 +232,6 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
   <nav class="menu-nav" aria-label="Меню">
     <ul>
       <li><a href="#how">Как это работает</a></li>
-      <li><a href="#plans">Планы</a></li>
       <li><a href="#calc">Калькулятор</a></li>
       <li><a href="#security">Безопасность</a></li>
       <li><a href="#faq">Вопросы</a></li>
@@ -240,8 +240,8 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 </div>
   </nav>
   <div class="menu-bottom">
-    <a class="btn btn-ghost" href="cabinet.html?intent=login" data-utm>Войти</a>
-    <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Открыть счёт</a>
+    <a class="btn btn-ghost" href="login.html" data-utm>Войти</a>
+    <a class="btn btn-primary" href="signup.html" data-utm>Открыть счёт</a>
   </div>
 </dialog>
 
@@ -253,144 +253,110 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 </div>
 
 <main id="main">
-<section class="hero">
-    <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>Ваша крипта может не просто лежать</h1>
-      <p class="lead">Разместите USDT, USDC, BTC или ETH и получайте начисления каждый месяц. Без биржевого терминала и сложных настроек: всё видно в личном кабинете.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Начать зарабатывать</a>
+<section class="band band--open hero hx">
+  <div class="wrap hx__grid">
+    <div class="hx__main">
+      <div class="hx__copy">
+        <h1>Ваша крипта может не просто лежать</h1>
+        <p class="hx__lead">Разместите USDT, USDC, BTC или ETH и получайте начисления каждый месяц. Без биржевого терминала и сложных настроек: всё видно в личном кабинете.</p>
+      </div>
+      <div class="hx__actions">
+        <a class="btn btn-primary" href="signup.html" data-utm>Начать зарабатывать</a>
         <a class="btn btn-ghost" href="#calc">Рассчитать доход</a>
       </div>
     </div>
-    <div class="holo" aria-hidden="true"><div class="holo-obj"><img class="holo-img" src="../assets/holo-cube.jpg?v=533b734d" width="1040" height="981" alt="" decoding="async" fetchpriority="high" draggable="false"></div></div>
-    <aside class="rates" aria-labelledby="rates-title">
-      <div class="rates-head">
-        <h2 class="h3" id="rates-title">Ставки сейчас</h2>
-        <span class="num">обновлено <time datetime="2026-11-30">30.11.2026</time></span>
-      </div>
-      <p class="bonus"><svg aria-hidden="true"><use href="#i-check"/></svg>Ваш бонус активирован</p>
-      <ul class="rate-list">
-        <li><a class="rate-row" href="#calc" data-coin="USDT">
-          <span class="coin coin-usdt"><svg aria-hidden="true"><use href="#i-usdt"/></svg></span>
-          <span class="rate-name"><b>USDT</b><small>Tether</small></span>
-          <span class="rate num"><b>1% <span>/ мес.</span></b><small>≈ 12% годовых</small></span>
-        </a></li>
-        <li><a class="rate-row" href="#calc" data-coin="USDC">
-          <span class="coin coin-usdc"><svg aria-hidden="true"><use href="#i-usdc"/></svg></span>
-          <span class="rate-name"><b>USDC</b><small>USD Coin</small></span>
-          <span class="rate num"><b>1% <span>/ мес.</span></b><small>≈ 12% годовых</small></span>
-        </a></li>
-        <li><a class="rate-row" href="#calc" data-coin="BTC">
-          <span class="coin coin-btc"><svg aria-hidden="true"><use href="#i-btc"/></svg></span>
-          <span class="rate-name"><b>BTC</b><small>Bitcoin</small></span>
-          <span class="rate num"><b>0,6% <span>/ мес.</span></b><small>≈ 7,2% годовых</small></span>
-        </a></li>
-        <li><a class="rate-row" href="#calc" data-coin="ETH">
-          <span class="coin coin-eth"><svg aria-hidden="true"><use href="#i-eth"/></svg></span>
-          <span class="rate-name"><b>ETH</b><small>Ethereum</small></span>
-          <span class="rate num"><b>0,6% <span>/ мес.</span></b><small>≈ 7,2% годовых</small></span>
-        </a></li>
-        <li><div class="rate-row is-soon">
-          <span class="coin coin-sol"><svg aria-hidden="true"><use href="#i-sol"/></svg></span>
-          <span class="rate-name"><b>SOL</b><small>Solana</small></span>
-          <span class="rate-soon">скоро</span>
-        </div></li>
-        
+    <div class="hx__visual">
+      <div class="holo" aria-hidden="true"><div class="holo-obj"><img class="holo-img" src="../assets/holo-cube.jpg?v=533b734d" width="1040" height="981" alt="" decoding="async" fetchpriority="high" draggable="false"></div></div>
+    </div>
+    <dl class="hfacts hx__facts">
+      <div class="hfact"><dt>срок размещения</dt><dd>от 30 дней</dd></div>
+      <div class="hfact"><dt>выплата процентов</dt><dd>ежемесячно</dd></div>
+      <div class="hfact"><dt>поддержка</dt><dd>В Telegram</dd></div>
+    </dl>
+    <section class="hrates hx__rates" aria-labelledby="rates-title">
+      <h2 class="vh" id="rates-title">Ставки сейчас</h2>
+      <ul class="hrates__grid strip">
+      <li class="hrate hrate--live">
+        <span class="coin hrate__mark coin-usdt" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>
+        <p class="hrate__coin"><span class="hrate__ticker">USDT</span><span class="hrate__name">Tether</span></p>
+        <p class="hrate__value"><span class="hrate__apy"><span class="hrate__figure num">12%</span><span class="hrate__unit">годовых</span></span><span class="hrate__month num">1% / мес.</span></p>
+        <a class="btn btn-ghost hrate__cta" href="signup.html?plan=fixed&amp;coin=USDT" data-utm>Открыть депозит<span class="vh"> USDT</span><svg class="hrate__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="hrate hrate--live">
+        <span class="coin hrate__mark coin-usdc" aria-hidden="true"><svg><use href="#i-usdc"/></svg></span>
+        <p class="hrate__coin"><span class="hrate__ticker">USDC</span><span class="hrate__name">USD Coin</span></p>
+        <p class="hrate__value"><span class="hrate__apy"><span class="hrate__figure num">12%</span><span class="hrate__unit">годовых</span></span><span class="hrate__month num">1% / мес.</span></p>
+        <a class="btn btn-ghost hrate__cta" href="signup.html?plan=fixed&amp;coin=USDC" data-utm>Открыть депозит<span class="vh"> USDC</span><svg class="hrate__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="hrate hrate--live">
+        <span class="coin hrate__mark coin-btc" aria-hidden="true"><svg><use href="#i-btc"/></svg></span>
+        <p class="hrate__coin"><span class="hrate__ticker">BTC</span><span class="hrate__name">Bitcoin</span></p>
+        <p class="hrate__value"><span class="hrate__apy"><span class="hrate__figure num">7,2%</span><span class="hrate__unit">годовых</span></span><span class="hrate__month num">0,6% / мес.</span></p>
+        <a class="btn btn-ghost hrate__cta" href="signup.html?plan=fixed&amp;coin=BTC" data-utm>Открыть депозит<span class="vh"> BTC</span><svg class="hrate__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="hrate hrate--live">
+        <span class="coin hrate__mark coin-eth" aria-hidden="true"><svg><use href="#i-eth"/></svg></span>
+        <p class="hrate__coin"><span class="hrate__ticker">ETH</span><span class="hrate__name">Ethereum</span></p>
+        <p class="hrate__value"><span class="hrate__apy"><span class="hrate__figure num">7,2%</span><span class="hrate__unit">годовых</span></span><span class="hrate__month num">0,6% / мес.</span></p>
+        <a class="btn btn-ghost hrate__cta" href="signup.html?plan=fixed&amp;coin=ETH" data-utm>Открыть депозит<span class="vh"> ETH</span><svg class="hrate__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="hrate hrate--soon">
+        <span class="coin hrate__mark coin-sol" aria-hidden="true"><svg><use href="#i-sol"/></svg></span>
+        <p class="hrate__coin"><span class="hrate__ticker">SOL</span><span class="hrate__name">Solana</span></p>
+        <p class="hrate__value hrate__value--soon"><span class="hrate__soon">скоро</span></p>
+      </li>
       </ul>
-      <p class="rates-note">Ставка в месяц в монете, план «На срок»; годовой эквивалент без капитализации. Ставка может меняться, доход не гарантирован.</p>
-    </aside>
-    <ul class="facts">
-      <li><svg class="fact-ic" aria-hidden="true" focusable="false"><use href="#i-3d-calendar"/></svg><b class="num">от 30 дней</b><span>срок размещения</span></li>
-      <li><svg class="fact-ic" aria-hidden="true" focusable="false"><use href="#i-3d-payout"/></svg><b class="num">ежемесячно</b><span>выплата процентов</span></li>
-      <li><svg class="fact-ic" aria-hidden="true" focusable="false"><use href="#i-3d-chat"/></svg><b class="num">поддержка</b><span>в Telegram</span></li>
-      
-    </ul>
+      <div class="hrates__foot strip"><p class="bonus"><svg aria-hidden="true"><use href="#i-check"/></svg>Ваш бонус активирован</p></div>
+      <div class="hrates__end strip strip--end" aria-hidden="true"></div>
+    </section>
   </div>
 </section>
 
-<section class="block" id="how">
+<section class="band block section--strip-end" id="how">
   <div class="wrap">
     <div class="sec-head"><h2>Четыре шага до первого начисления</h2><p>Если крипты ещё нет, купите её за гривну в ObmenAT24 и переведите на счёт Grove за несколько минут.</p></div>
-    <ol class="steps">
-      <li class="step">
-        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-01"/></svg>
-        <div class="step-art" data-shape="s01" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><path class="iso iso-fill" d="M219.3 260L219.3 90L210.6 95L210.6 265Z"/><path class="iso iso-fill" d="M150 50L219.3 90L210.6 95L141.3 55Z"/><path class="iso iso-fill" d="M150 220L219.3 260L219.3 90L150 50Z"/><path class="sa-dim" d="M160.4 74L181.2 86"/><path class="iso" d="M160.4 96L208.9 124L208.9 144L160.4 116Z"/><path class="sa-type" style="--l:42;--d:0s" d="M165.6 109L202 130"/><path class="iso" d="M160.4 128L208.9 156L208.9 176L160.4 148Z"/><path class="sa-type" style="--l:30;--d:1s" d="M165.6 141L191.6 156"/><path class="iso sa-btn" d="M160.4 164L189.8 181L189.8 199L160.4 182Z"/><path class="sa-link" d="M189.8 190H292"/><path class="iso iso-fill" d="M380.6 185L340.8 208L340.8 214L380.6 191Z"/><path class="iso iso-fill" d="M280.2 173L340.8 208L340.8 214L280.2 179Z"/><path class="iso iso-fill" d="M320 150L380.6 185L340.8 208L280.2 173Z"/><path class="iso" d="M320 150L330.4 179L380.6 185"/><path class="sa-link" d="M400 200L436 200"/><circle class="iso-node sa-okc sa-ok" cx="442" cy="200" r="6"/></svg></div>
-
-        <h3><span class="step-n num">1.</span> Регистрация</h3>
-        <p>Email и номер телефона. Занимает минуту.</p>
+    <ol class="hsteps strip">
+      <li class="hstep">
+        <span class="hstep__num num" aria-hidden="true">01</span>
+        <h3 class="hstep__title">Регистрация</h3>
+        <p class="hstep__text">Email и номер телефона. Занимает минуту.</p>
         
+        <div class="hstep__visual" aria-hidden="true"><span class="hsec__icon hstep__tile"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span></div>
       </li>
-      <li class="step">
-        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-02"/></svg>
-        <div class="step-art" data-shape="s02" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><path class="iso iso-fill" d="M305.9 218L219.3 268L219.3 274L305.9 224Z"/><path class="iso iso-fill" d="M63.4 178L219.3 268L219.3 274L63.4 184Z"/><path class="iso iso-fill" d="M150 128L305.9 218L219.3 268L63.4 178Z"/><path class="iso" d="M150 142L191.6 166L139.6 196L98 172Z"/><path class="sa-dim" d="M198.5 178L264.3 216"/><path class="sa-dim" d="M182.9 187L231.4 215"/><path class="sa-dim" d="M167.3 196L224.5 229"/><path class="sa-mrz" d="M85.9 179L215.8 254"/><path class="sa-scanc" d="M150 128L63.4 178"/><path class="sa-link" d="M372 90L330 120"/><circle class="iso-node sa-okc sa-ok" cx="326" cy="123" r="6"/><circle class="iso iso-fill" cx="400" cy="70" r="34"/><circle class="iso" cx="400" cy="62" r="11"/><path class="iso" d="M382 92a18 14 0 0 1 36 0"/></svg></div>
-
-        <h3><span class="step-n num">2.</span> Верификация</h3>
-        <p>Подтвердите личность: фото документа и селфи. Без этого депозит недоступен.</p>
-        <p class="step-hint"><svg aria-hidden="true"><use href="#i-doc"/></svg>Паспорт или ID-карта, около 10 минут</p>
+      <li class="hstep">
+        <span class="hstep__num num" aria-hidden="true">02</span>
+        <h3 class="hstep__title">Верификация</h3>
+        <p class="hstep__text">Подтвердите личность: фото документа и селфи. Без этого депозит недоступен.</p>
+        <p class="hstep__hint"><svg aria-hidden="true"><use href="#i-doc"/></svg>Паспорт или ID-карта, около 10 минут</p>
+        <div class="hstep__visual" aria-hidden="true"><span class="hsec__icon hstep__tile"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
       </li>
-      <li class="step">
-        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-03"/></svg>
-        <div class="step-art" data-shape="s03" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><g class="art-links"><path d="M96 89H150L200 122"/><path d="M96 189H150L200 138"/><path d="M280 130H378"/></g><g class="iso"><path class="iso-fill" d="M52 65l22 11v24l-22-11z"/><path class="iso-fill" d="M74 76l22-11v24l-22 11z"/><path class="iso-fill" d="M74 54l22 11-22 11-22-11z"/></g><g class="iso iso-dash"><path class="iso-fill" d="M52 165l22 11v24l-22-11z"/><path class="iso-fill" d="M74 176l22-11v24l-22 11z"/><path class="iso-fill" d="M74 154l22 11-22 11-22-11z"/></g><path class="iso iso-dash" d="M240 90L274.6 110L274.6 150L240 170L205.4 150L205.4 110Z"/><path class="iso" d="M240 100L266 115L266 145L240 160L214 145L214 115Z"/><path class="sa-tick" d="M228 131l8 8 16-17"/><g class="iso"><path class="iso-fill" d="M378 105l26 13v30l-26-13z"/><path class="iso-fill" d="M404 118l26-13v30l-26 13z"/><path class="iso-fill" d="M404 92l26 13-26 13-26-13z"/></g><circle class="sa-dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M96 89H150L200 122L280 130H378"/></circle><circle class="sa-dot" r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M96 189H150L200 138L280 130H378"/></circle></svg></div>
-
-        <h3><span class="step-n num">3.</span> Пополнение</h3>
-        <p>Переведите монеты на свой адрес или купите их в ObmenAT24. Каждый перевод проходит AML-проверку.</p>
+      <li class="hstep">
+        <span class="hstep__num num" aria-hidden="true">03</span>
+        <h3 class="hstep__title">Пополнение</h3>
+        <p class="hstep__text">Переведите монеты на свой адрес или купите их в ObmenAT24. Каждый перевод проходит AML-проверку.</p>
         
+        <div class="hstep__visual" aria-hidden="true"><span class="hsec__icon hstep__tile"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span></div>
       </li>
-      <li class="step">
-        <svg class="step-ico" aria-hidden="true" focusable="false"><use href="#i-step-04"/></svg>
-        <div class="step-art" data-shape="s04" aria-hidden="true"><svg viewBox="0 0 480 260" focusable="false"><g class="iso-coin sa-acc" style="--j:0"><path class="iso iso-dash iso-fill" d="M126 205V214A44 15 0 0 0 214 214V205A44 15 0 0 1 126 205Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="205" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:1"><path class="iso iso-dash iso-fill" d="M126 196V205A44 15 0 0 0 214 205V196A44 15 0 0 1 126 196Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="196" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:2"><path class="iso iso-dash iso-fill" d="M126 187V196A44 15 0 0 0 214 196V187A44 15 0 0 1 126 187Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="187" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:3"><path class="iso iso-dash iso-fill" d="M126 178V187A44 15 0 0 0 214 187V178A44 15 0 0 1 126 178Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="178" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:4"><path class="iso iso-dash iso-fill" d="M126 169V178A44 15 0 0 0 214 178V169A44 15 0 0 1 126 169Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="169" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:5"><path class="iso iso-dash iso-fill" d="M126 160V169A44 15 0 0 0 214 169V160A44 15 0 0 1 126 160Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="160" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:6"><path class="iso iso-dash iso-fill" d="M126 151V160A44 15 0 0 0 214 160V151A44 15 0 0 1 126 151Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="151" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:7"><path class="iso iso-dash iso-fill" d="M126 142V151A44 15 0 0 0 214 151V142A44 15 0 0 1 126 142Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="142" rx="44" ry="15"/></g><g class="iso-coin sa-acc" style="--j:8"><path class="iso iso-dash iso-fill" d="M126 133V142A44 15 0 0 0 214 142V133A44 15 0 0 1 126 133Z"/><ellipse class="iso iso-dash iso-fill" cx="170" cy="133" rx="44" ry="15"/></g><path class="sa-link" d="M222 120h56"/><path class="sa-link" d="M268 112l10 8-10 8"/><g class="sa-payout"><g class="iso-coin " style="--j:0"><path class="iso iso-fill" d="M286 205V214A44 15 0 0 0 374 214V205A44 15 0 0 1 286 205Z"/><ellipse class="iso iso-fill" cx="330" cy="205" rx="44" ry="15"/></g><g class="iso-coin " style="--j:1"><path class="iso iso-fill" d="M286 196V205A44 15 0 0 0 374 205V196A44 15 0 0 1 286 196Z"/><ellipse class="iso iso-fill" cx="330" cy="196" rx="44" ry="15"/></g><g class="iso-coin " style="--j:2"><path class="iso iso-fill" d="M286 187V196A44 15 0 0 0 374 196V187A44 15 0 0 1 286 187Z"/><ellipse class="iso iso-fill" cx="330" cy="187" rx="44" ry="15"/></g><g class="iso-coin " style="--j:3"><path class="iso iso-fill" d="M286 178V187A44 15 0 0 0 374 187V178A44 15 0 0 1 286 178Z"/><ellipse class="iso iso-fill" cx="330" cy="178" rx="44" ry="15"/></g><g class="iso-coin " style="--j:4"><path class="iso iso-fill" d="M286 169V178A44 15 0 0 0 374 178V169A44 15 0 0 1 286 169Z"/><ellipse class="iso iso-fill" cx="330" cy="169" rx="44" ry="15"/></g><g class="iso-coin " style="--j:5"><path class="iso iso-fill" d="M286 160V169A44 15 0 0 0 374 169V160A44 15 0 0 1 286 160Z"/><ellipse class="iso iso-fill" cx="330" cy="160" rx="44" ry="15"/></g><g class="iso-coin " style="--j:6"><path class="iso iso-fill" d="M286 151V160A44 15 0 0 0 374 160V151A44 15 0 0 1 286 151Z"/><ellipse class="iso iso-fill" cx="330" cy="151" rx="44" ry="15"/></g><g class="iso-coin " style="--j:7"><path class="iso iso-fill" d="M286 142V151A44 15 0 0 0 374 151V142A44 15 0 0 1 286 142Z"/><ellipse class="iso iso-fill" cx="330" cy="142" rx="44" ry="15"/></g><g class="iso-coin " style="--j:8"><path class="iso iso-fill" d="M286 133V142A44 15 0 0 0 374 142V133A44 15 0 0 1 286 133Z"/><ellipse class="iso iso-fill" cx="330" cy="133" rx="44" ry="15"/></g></g></svg></div>
-
-        <h3><span class="step-n num">4.</span> Начисления</h3>
-        <p>Выберите план. Доход виден в кабинете каждый день, выплата раз в месяц.</p>
+      <li class="hstep">
+        <span class="hstep__num num" aria-hidden="true">04</span>
+        <h3 class="hstep__title">Начисления</h3>
+        <p class="hstep__text">Выберите план. Доход виден в кабинете каждый день, выплата раз в месяц.</p>
         
+        <div class="hstep__visual" aria-hidden="true"><span class="hsec__icon hstep__tile"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V5"/></svg></span></div>
       </li>
-      
     </ol>
   </div>
 </section>
 
-<section class="block" id="plans">
-  <div class="wrap">
-    <div class="sec-head"><h2>Два плана</h2></div>
-    <div class="plans">
-      <article class="plan">
-        <h3>Гибкий</h3>
-        <p class="plan-sub">Вывод в любой момент</p>
-        <dl class="rows">
-          <div><dt>Ставка USDT</dt><dd class="num tbc">уточняется</dd></div>
-          <div><dt>Минимальная сумма</dt><dd class="num">от 50 USDT</dd></div>
-          <div><dt>Начисление</dt><dd class="num">ежедневно</dd></div>
-          <div><dt>Вывод</dt><dd class="num">до 24 часов</dd></div>
-          
-        </dl>
-        <div class="plan-foot"><span class="soon-tag">Скоро</span></div>
-      </article>
-      <article class="plan plan-main">
-        <h3>На срок</h3>
-        <p class="plan-sub">Выше ставка за фиксированный срок</p>
-        <dl class="rows">
-          <div><dt>USDT, USDC</dt><dd class="num">1% в месяц</dd></div>
-          <div><dt>BTC, ETH</dt><dd class="num">0,6% в месяц</dd></div>
-          <div><dt>Минимальная сумма</dt><dd class="num">от 500 USDT</dd></div>
-          <div><dt>Срок</dt><dd class="num">от 30 дней</dd></div>
-          <div><dt>Досрочно</dt><dd class="num">условия в договоре</dd></div>
-          
-        </dl>
-        <div class="plan-foot"><a class="btn btn-primary" href="cabinet.html?intent=signup&amp;plan=fixed" data-utm>Открыть депозит</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="calc">
+<section class="band block section--strip-end" id="calc">
   <div class="wrap">
     <div class="sec-head"><h2>Сколько вы получите</h2><p>Расчёт в монете по ставке плана «На срок»: 1% в месяц для USDT и USDC, 0,6% для BTC и ETH.</p></div>
-    <div class="calc">
-      <form class="calc-form" id="calc-form" aria-label="Калькулятор дохода" novalidate>
-        <div class="field">
-          <label for="coin" id="coin-label">Монета</label>
-          <div class="control-wrap has-coin">
+    <div class="hcalc strip">
+      <form class="calc-form hcalc__form" id="calc-form" aria-label="Калькулятор дохода" novalidate>
+        <div class="hcalc__row">
+          <div class="field hcalc__split">
+            <label class="hcalc__label" for="coin" id="coin-label">Монета</label>
+            <div class="control-wrap has-coin">
             <span class="coin coin-sm coin-usdt" id="coin-icon" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>
             <select class="control" id="coin" name="coin">
               <option value="USDT" selected>USDT, 1% в месяц</option>
@@ -400,12 +366,15 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
               
             </select>
           </div>
+          </div>
         </div>
-        <div class="field">
-          <label for="amount">Сумма</label>
-          <div class="control-wrap">
+        <div class="hcalc__row">
+          <div class="field hcalc__split">
+            <label class="hcalc__label" for="amount">Сумма</label>
+            <div class="control-wrap">
             <input class="control num" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="1000" placeholder="Введите сумму" aria-describedby="amount-err">
             <span class="control-suffix" id="amount-unit" aria-hidden="true">USDT</span>
+          </div>
           </div>
           <div class="range" id="amount-range" hidden>
             <input type="range" id="amount-slider" min="0" max="100" step="1" value="0" aria-label="Сумма">
@@ -414,206 +383,162 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
           <p class="err" id="amount-err" aria-live="polite"></p>
           <p class="calc-quick" id="calc-quick" aria-hidden="true"><span>Доход за срок</span><b class="num" id="calc-quick-value">+60,00 USDT</b></p>
         </div>
-        <fieldset class="field">
-          <legend>Срок</legend>
-          <div class="seg">
+        <div class="hcalc__row">
+          <fieldset class="field">
+            <legend class="hcalc__label">Срок</legend>
+            <div class="seg">
             <label><input type="radio" name="term" value="1"><span>1 месяц</span></label>
             <label><input type="radio" name="term" value="3"><span>3 месяца</span></label>
             <label><input type="radio" name="term" value="6" checked><span>6 месяцев</span></label>
             <label><input type="radio" name="term" value="12"><span>12 месяцев</span></label>
             
           </div>
-        </fieldset>
+          </fieldset>
+        </div>
       </form>
-      <div class="result">
-        <div aria-live="polite" aria-atomic="true">
-          <p class="res-label">Доход за срок</p>
+      <div class="result hcalc__result">
+        <span class="coin hcalc__badge coin-usdt" id="res-coin" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>
+        <div class="hcalc__block">
+          <p class="hcalc__caption">Ставка</p>
+          <p class="hcalc__rate num" id="res-rate">1% в месяц</p>
+          <p class="hcalc__updated num">обновлено <time datetime="2026-11-30">30.11.2026</time></p>
+        </div>
+        <div class="hcalc__block hcalc__block--income" aria-live="polite" aria-atomic="true">
+          <p class="hcalc__caption">Доход за срок</p>
           <p class="res-big num" id="res-income">+60,00 USDT</p>
           <p class="res-total num">Итого в конце: <span id="res-total">1 060,00 USDT</span></p>
+          <p class="hcalc__detail">Выплата ежемесячно: <span class="num" id="res-month">10,00 USDT</span></p>
+          <p class="hcalc__detail">Окончание срока: <span class="num" id="res-ends">—</span></p>
           <p class="res-warn" id="res-warn" aria-hidden="true" hidden></p>
         </div>
-        <dl class="res-dl num">
-          <div><dt>Ставка</dt><dd id="res-rate">1% в месяц</dd></div>
-          <div><dt>Выплата ежемесячно</dt><dd id="res-month">10,00 USDT</dd></div>
-          <div><dt>Окончание срока</dt><dd id="res-ends">—</dd></div>
-        </dl>
-        <p class="res-note">Простой процент, без капитализации. Расчёт ориентировочный и не является предложением.</p>
-        <a class="btn btn-primary" id="calc-cta" href="cabinet.html?intent=signup&amp;plan=fixed&amp;coin=USDT&amp;amount=1000&amp;term=6" data-base="cabinet.html?intent=signup&amp;plan=fixed" data-utm>Открыть депозит</a>
+        <a class="btn btn-primary" id="calc-cta" href="signup.html?plan=fixed&amp;coin=USDT&amp;amount=1000&amp;term=6" data-base="signup.html?plan=fixed" data-utm>Открыть депозит</a>
+        <p class="hcalc__note">Простой процент, без капитализации. Расчёт ориентировочный и не является предложением. Ставка в месяц в монете, план «На срок»; годовой эквивалент без капитализации. Ставка может меняться, доход не гарантирован.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block" id="source">
+<section class="band block section--strip-end" id="source">
   <div class="wrap">
     <div class="sec-head"><h2>Откуда берётся доход</h2><p>Объясняем источник дохода для каждой монеты отдельно</p></div>
-    <div class="sources-grid">
-      <article class="src-tile src-stake">
-        <div class="src-art" aria-hidden="true">
-          <svg viewBox="0 0 320 190" focusable="false"><g class="art-links"><path d="M106 60 58 112"/><path d="M106 60 122 112"/><path d="M214 60 186 112"/><path d="M214 60 250 112"/><path d="M76 141H104"/><path d="M140 141H168"/><path d="M204 141H232"/></g><g class="iso art-block" style="--k:0"><path class="iso-fill" d="M40 121l18 9v20l-18-9z"/><path class="iso-fill" d="M58 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M58 112l18 9-18 9-18-9z"/></g><g class="iso art-block" style="--k:1"><path class="iso-fill" d="M104 121l18 9v20l-18-9z"/><path class="iso-fill" d="M122 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M122 112l18 9-18 9-18-9z"/></g><g class="iso art-block" style="--k:2"><path class="iso-fill" d="M168 121l18 9v20l-18-9z"/><path class="iso-fill" d="M186 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M186 112l18 9-18 9-18-9z"/></g><g class="iso art-block" style="--k:3"><path class="iso-fill" d="M232 121l18 9v20l-18-9z"/><path class="iso-fill" d="M250 130l18-9v20l-18 9z"/><path class="iso-fill iso-top" d="M250 112l18 9-18 9-18-9z"/></g><g class="art-dots"><circle r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M58 112 106 60"/></circle><circle r="4"><animateMotion dur="3s" begin="-.75s" repeatCount="indefinite" path="M122 112 106 60"/></circle><circle r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M186 112 214 60"/></circle><circle r="4"><animateMotion dur="3s" begin="-2.25s" repeatCount="indefinite" path="M250 112 214 60"/></circle></g><g class="art-c"><circle class="art-cc" cx="106" cy="44" r="16"/><use class="art-cg" href="#i-eth" x="98" y="36" width="16" height="16"/></g><g class="art-c"><circle class="art-cc" cx="214" cy="44" r="16"/><use class="art-cg" href="#i-sol" x="206" y="36" width="16" height="16"/></g></svg>
-          
-          
-        </div>
-        <div class="src-body">
-          <p class="src-coins"><span class="src-discs" aria-hidden="true"><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><b>ETH, SOL</b></p>
-          <span class="src-label">Источник</span>
-          <p class="src-text">Стейкинг: монеты поддерживают работу сети, сеть платит вознаграждение.</p>
-        </div>
-      </article>
-      <article class="src-tile src-layers">
-        <div class="src-art" aria-hidden="true">
-          
-          <svg viewBox="0 0 320 190" focusable="false"><g class="art-links"><path d="M55 50C90 50 92 82 122 86"/><path d="M55 95H118"/><path d="M55 140C90 140 92 108 122 104"/><path d="M202 95H226V120"/></g><path class="iso iso-dash" d="M160 49L199.8 72L199.8 118L160 141L120.2 118L120.2 72Z"/><path class="iso" d="M160 59L191.2 77L191.2 113L160 131L128.8 113L128.8 77Z"/><path class="iso iso-fill" d="M160 94l20 10-20 10-20-10z"/><path class="iso iso-fill" d="M160 84l20 10-20 10-20-10z"/><path class="iso iso-fill" d="M160 74l20 10-20 10-20-10z"/><g class="iso-coin " style="--j:0"><path class="iso iso-fill" d="M220 160V166A22 8 0 0 0 264 166V160A22 8 0 0 1 220 160Z"/><ellipse class="iso iso-fill" cx="242" cy="160" rx="22" ry="8"/></g><g class="iso-coin " style="--j:1"><path class="iso iso-fill" d="M220 154V160A22 8 0 0 0 264 160V154A22 8 0 0 1 220 154Z"/><ellipse class="iso iso-fill" cx="242" cy="154" rx="22" ry="8"/></g><g class="iso-coin " style="--j:2"><path class="iso iso-fill" d="M220 148V154A22 8 0 0 0 264 154V148A22 8 0 0 1 220 148Z"/><ellipse class="iso iso-fill" cx="242" cy="148" rx="22" ry="8"/></g><g class="iso-coin " style="--j:3"><path class="iso iso-fill" d="M220 142V148A22 8 0 0 0 264 148V142A22 8 0 0 1 220 142Z"/><ellipse class="iso iso-fill" cx="242" cy="142" rx="22" ry="8"/></g><g class="iso-coin " style="--j:4"><path class="iso iso-fill" d="M220 136V142A22 8 0 0 0 264 142V136A22 8 0 0 1 220 136Z"/><ellipse class="iso iso-fill" cx="242" cy="136" rx="22" ry="8"/></g><g class="iso-coin " style="--j:5"><path class="iso iso-fill" d="M220 130V136A22 8 0 0 0 264 136V130A22 8 0 0 1 220 130Z"/><ellipse class="iso iso-fill" cx="242" cy="130" rx="22" ry="8"/></g><g class="iso-coin " style="--j:6"><path class="iso iso-fill" d="M220 124V130A22 8 0 0 0 264 130V124A22 8 0 0 1 220 124Z"/><ellipse class="iso iso-fill" cx="242" cy="124" rx="22" ry="8"/></g><g class="iso-coin art-loancoin" style="--j:0"><path class="iso iso-dash iso-fill" d="M272 160V166A18 7 0 0 0 308 166V160A18 7 0 0 1 272 160Z"/><ellipse class="iso iso-dash iso-fill" cx="290" cy="160" rx="18" ry="7"/></g><g class="iso-coin art-loancoin" style="--j:1"><path class="iso iso-dash iso-fill" d="M272 154V160A18 7 0 0 0 308 160V154A18 7 0 0 1 272 154Z"/><ellipse class="iso iso-dash iso-fill" cx="290" cy="154" rx="18" ry="7"/></g><g class="iso-coin art-loancoin" style="--j:2"><path class="iso iso-dash iso-fill" d="M272 148V154A18 7 0 0 0 308 154V148A18 7 0 0 1 272 148Z"/><ellipse class="iso iso-dash iso-fill" cx="290" cy="148" rx="18" ry="7"/></g><g class="art-dots"><circle r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M55 50C90 50 92 82 122 86H202H226V120"/></circle><circle r="4"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M55 95H226V120"/></circle><circle r="4"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M55 140C90 140 92 108 122 104H202H226V120"/></circle></g><g class="art-c"><circle class="art-cc" cx="40" cy="50" r="15"/><use class="art-cg" href="#i-usdt" x="32.5" y="42.5" width="15" height="15"/></g><g class="art-c"><circle class="art-cc" cx="40" cy="95" r="15"/><use class="art-cg" href="#i-usdc" x="32.5" y="87.5" width="15" height="15"/></g><g class="art-c"><circle class="art-cc" cx="40" cy="140" r="15"/><use class="art-cg" href="#i-btc" x="32.5" y="132.5" width="15" height="15"/></g></svg>
-          
-        </div>
-        <div class="src-body">
-          <p class="src-coins"><span class="src-discs" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span></span><b>USDT, USDC, BTC</b></p>
-          <span class="src-label">Источник</span>
-          <p class="src-text">Размещение в проверенных протоколах и займах под залог. Механика будет описана в договоре.</p>
-        </div>
-      </article>
-      <article class="src-tile src-cycle">
-        <div class="src-art" aria-hidden="true">
-          
-          
-          <svg viewBox="0 0 320 190" focusable="false"><circle class="iso" cx="160" cy="95" r="80"/><circle class="iso iso-dash" cx="160" cy="95" r="61"/><circle class="iso" cx="160" cy="95" r="40"/><g class="art-rot"><circle class="iso-node" cx="221" cy="95" r="5"/><circle class="iso-node" cx="129.5" cy="42.2" r="5"/><circle class="iso-node" cx="129.5" cy="147.8" r="5"/></g><g class="art-rot2"><circle class="iso-node" cx="160" cy="15" r="5"/></g><g class="art-cyc" style="--k:0"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-usdt" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:1"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-usdc" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:2"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-btc" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:3"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-eth" x="151" y="86" width="18" height="18"/></g></g><g class="art-cyc" style="--k:4"><g class="art-c"><circle class="art-cc" cx="160" cy="95" r="18"/><use class="art-cg" href="#i-sol" x="151" y="86" width="18" height="18"/></g></g></svg>
-        </div>
-        <div class="src-body">
-          <p class="src-coins"><span class="src-discs" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><b>Все монеты</b></p>
-          <span class="src-label">Валюта дохода</span>
-          <p class="src-text">Начисления в той же монете, которую вы разместили.</p>
-        </div>
-      </article>
-      
-    </div>
+    <dl class="hsrc strip">
+      <div class="hsrc__row">
+        <dt class="hsrc__coins"><span class="hsrc__marks" aria-hidden="true"><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><span class="hsrc__tickers">ETH, SOL</span></dt>
+        <dd class="hsrc__body"><span class="hsrc__label">Источник</span><p>Стейкинг: монеты поддерживают работу сети, сеть платит вознаграждение.</p></dd>
+      </div>
+      <div class="hsrc__row">
+        <dt class="hsrc__coins"><span class="hsrc__marks" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span></span><span class="hsrc__tickers">USDT, USDC, BTC</span></dt>
+        <dd class="hsrc__body"><span class="hsrc__label">Источник</span><p>Размещение в проверенных протоколах и займах под залог. Механика будет описана в договоре.</p></dd>
+      </div>
+      <div class="hsrc__row">
+        <dt class="hsrc__coins"><span class="hsrc__marks" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><span class="hsrc__tickers">Все монеты</span></dt>
+        <dd class="hsrc__body"><span class="hsrc__label">Валюта дохода</span><p>Начисления в той же монете, которую вы разместили.</p></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
-<section class="block" id="security">
+<section class="band block section--strip-end" id="security">
   <div class="wrap">
     <div class="sec-head"><h2>Кому вы доверяете свои монеты</h2><p>Мы проверяем клиентов и каждый перевод, чтобы в сервис не попадали грязные деньги. Это защищает и вас, и всех, кто хранит средства в Grove.</p></div>
-    <div class="trust">
-      <article class="trust-card">
-        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-id"/></svg>
-        <div class="trust-art" data-shape="t-id" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false">
-            <rect class="sa-frame" x="70" y="16" width="180" height="108" rx="8"/>
-            <rect class="sa-field" x="86" y="32" width="48" height="60" rx="4"/>
-            <path class="sa-dim" d="M148 42h80M148 58h60M148 74h70"/><path class="sa-mrz" d="M86 108h148"/>
-            <path class="sa-scanh" d="M64 16h192"/>
-          </svg></div>
-
+    <ul class="hsec strip">
+      <li class="hsec__card">
+        <span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16a3.4 3.4 0 0 1 6.4 0M15 10h3M15 13.5h3"/></svg></span>
         <h3>Верификация (KYC)</h3>
         <p>До первого депозита подтверждаем личность: документ и селфи. Для крупных сумм можем запросить источник средств.</p>
         
-        
-      </article>
-      <article class="trust-card">
-        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-check"/></svg>
-        <div class="trust-art" data-shape="t-check" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false">
-            <g class="sa-src"><rect x="34" y="24" width="10" height="10"/><rect x="34" y="65" width="10" height="10"/><rect x="34" y="106" width="10" height="10"/></g>
-            <path class="sa-link" d="M44 29h56l50 41M44 70h106M44 111h56l50-41"/>
-            <rect class="sa-gate2" x="150" y="50" width="40" height="40" rx="6"/>
-            <path class="sa-link" d="M190 62h96"/><rect class="sa-node" x="285" y="57" width="10" height="10"/>
-            <path class="sa-stop" d="M190 80h40"/><path class="sa-x" d="M236 74l12 12M248 74l-12 12"/>
-            <circle class="sa-dot sa-d1" cx="44" cy="29" r="4"/><circle class="sa-dot sa-d3" cx="44" cy="111" r="4"/>
-          </svg></div>
-
+      </li>
+      <li class="hsec__card">
+        <span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9M8.2 11.2l2 2 3.6-3.8"/></svg></span>
         <h3>AML-проверка каждого перевода</h3>
         <p>Кошелёк-отправитель автоматически проверяется на связь с мошенничеством, санкциями и крадеными средствами. Средства с рисковых адресов не зачисляются до ручной проверки.</p>
         
-        
-      </article>
-      <article class="trust-card">
-        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-wallet"/></svg>
-        <div class="trust-art" data-shape="t-wallet" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false">
-            <rect class="sa-row" x="24" y="12" width="272" height="22" rx="3"/>
-            <g class="sa-dim"><path d="M36 23h120M36 47h96M36 71h112M36 95h88M36 119h104"/></g>
-            <g class="sa-ok2"><rect x="270" y="18" width="10" height="10"/><rect x="270" y="42" width="10" height="10"/><rect x="270" y="90" width="10" height="10"/><rect x="270" y="114" width="10" height="10"/></g>
-            <rect class="sa-warn" x="270" y="66" width="10" height="10"/>
-            <path class="sa-rule" d="M24 35h272M24 59h272M24 83h272M24 107h272"/>
-          </svg></div>
-
+      </li>
+      <li class="hsec__card">
+        <span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M3 9h16"/><circle cx="17" cy="16" r="2.6"/><path d="m21 20-2.1-2.1"/></svg></span>
         <h3>Мониторинг кошельков</h3>
         <p>Адреса пополнения и вывода проверяются при каждой операции на протяжении всего срока. Вывод — только на проверенные адреса.</p>
         
-        
-      </article>
-      <article class="trust-card">
-        <svg class="trust-ic3d" aria-hidden="true" focusable="false"><use href="#i-3d-building"/></svg>
-        <div class="trust-art" data-shape="t-building" aria-hidden="true"><svg viewBox="0 0 320 140" focusable="false"><g class="art-links"><path d="M124 44v8M164 44v8M204 44v8M144 76v8M184 76v8"/><path d="M262 92H186"/></g><g class="iso"><path class="iso-fill" d="M96 21l14 7v15l-14-7z"/><path class="iso-fill" d="M110 28l14-7v15l-14 7z"/><path class="iso-fill" d="M110 14l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M136 21l14 7v15l-14-7z"/><path class="iso-fill" d="M150 28l14-7v15l-14 7z"/><path class="iso-fill" d="M150 14l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M176 21l14 7v15l-14-7z"/><path class="iso-fill" d="M190 28l14-7v15l-14 7z"/><path class="iso-fill" d="M190 14l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M116 53l14 7v15l-14-7z"/><path class="iso-fill" d="M130 60l14-7v15l-14 7z"/><path class="iso-fill" d="M130 46l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M156 53l14 7v15l-14-7z"/><path class="iso-fill" d="M170 60l14-7v15l-14 7z"/><path class="iso-fill" d="M170 46l14 7-14 7-14-7z"/></g><g class="iso"><path class="iso-fill" d="M136 85l14 7v15l-14-7z"/><path class="iso-fill" d="M150 92l14-7v15l-14 7z"/><path class="iso-fill" d="M150 78l14 7-14 7-14-7z"/></g><g class="iso iso-dash"><path class="iso-fill" d="M262 81l14 7v15l-14-7z"/><path class="iso-fill" d="M276 88l14-7v15l-14 7z"/><path class="iso-fill" d="M276 74l14 7-14 7-14-7z"/></g><circle class="sa-dot sa-move" cx="262" cy="92" r="4"/></svg></div>
-
+      </li>
+      <li class="hsec__card">
+        <span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M4 20h16M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/></svg></span>
         <h3>Хранение и юридическое лицо</h3>
         <p>Сервис предоставляет Grove, Панама. Большая часть активов — на холодных кошельках. Договор доступен до регистрации.</p>
-        <a class="trust-link" href="agreement.html" target="_blank" rel="noopener">Читать договор</a>
-        
-      </article>
-      
-    </div>
-    <div class="notice"><svg class="notice-i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><p><b>Важно:</b> пополняйте счёт только с собственных кошельков или через ObmenAT24. Переводы с адресов, связанных с рисковыми источниками, могут быть задержаны для проверки или возвращены.</p></div>
+        <a class="hsec__link" href="agreement.html" target="_blank" rel="noopener">Читать договор</a>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="block" id="partner">
-  <div class="wrap">
-    <div class="partner">
-      <div class="partner-id"><span class="partner-logo">ObmenAT24</span><span class="partner-tag">Официальный партнёр</span></div>
-      <div class="partner-copy">
-        <h3>Покупайте крипту за гривну в ObmenAT24</h3>
-        <p>Нет USDT или BTC? Обменяйте гривну в ObmenAT24 и сразу разместите крипту в Grove. Перевод из ObmenAT24 проходит проверку без задержек.</p>
-      </div>
-      <a class="btn btn-ghost" href="#">Купить в ObmenAT24<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
-    </div>
+<section class="band hbanner" aria-labelledby="hbanner-title">
+  <div class="wrap hbanner__body" data-smoke>
+    <canvas class="smoke__canvas" aria-hidden="true"></canvas>
+    <div class="hbanner__glow" aria-hidden="true"></div>
+    <h2 id="hbanner-title" class="hbanner__title">Начните получать доход на свою крипту</h2>
+    <p class="hbanner__text">Зарегистрируйтесь, пройдите верификацию и откройте первый депозит. Начисления видны в кабинете каждый день.</p>
+    <p class="hbanner__claim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Регистрация и верификация занимают около 10 минут.</p>
+    <a class="btn btn-primary hbanner__cta" href="signup.html" data-utm>Открыть счёт<svg class="hbanner__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
-<section class="block" id="faq">
-  <div class="wrap">
-    <div class="sec-head"><h2>Вопросы</h2><p>Не нашли ответа? Напишите в <a href="#">поддержку в Telegram</a>.</p></div>
-    <div class="faq">
-      <details open><summary><span>Можно ли забрать средства досрочно?</span></summary><p>В гибком плане — в любой момент. В плане «На срок» условия досрочного вывода указаны в договоре ещё до размещения.</p></details>
-      <details><summary><span>Когда начисляется доход?</span></summary><p>Начисления видны в кабинете каждый день, выплата на баланс — раз в месяц.</p></details>
-      <details><summary><span>Есть ли комиссии?</span></summary><p>За размещение комиссии нет. Комиссию сети за перевод монет оплачивает отправитель.</p></details>
-      <details><summary><span>Зачем верификация и проверка кошелька?</span></summary><p>Вы передаёте нам средства, поэтому мы обязаны знать клиента и проверять происхождение монет. Так мы не допускаем в сервис краденые или санкционные средства и защищаем ваши деньги.</p></details>
-      <details><summary><span>Что будет, если мой перевод не пройдёт проверку?</span></summary><p>Средства не зачислятся в депозит и уйдут на ручную проверку. Мы напишем вам и попросим подтвердить источник. Если риск подтвердится, средства вернут отправителю согласно требованиям законодательства.</p></details>
-      <details><summary><span>Что будет, если цена монеты упадёт?</span></summary><p>Вы получите то же количество монет плюс доход, но их стоимость в гривне может быть ниже, чем на старте.</p></details>
-      <details><summary><span>У меня уже есть вклад через менеджера ObmenAT24. Что изменится?</span></summary><p>Условия останутся прежними, а вклад появится в вашем личном кабинете Grove после верификации.</p></details>
-      <details><summary><span>Как связаны Grove и ObmenAT24?</span></summary><p>ObmenAT24 — официальный партнёр Grove: через него удобно купить крипту за гривну для размещения.</p></details>
-      
+<section class="band block" id="faq">
+  <div class="wrap hfaq">
+    <div class="sec-head hfaq__head"><h2>Вопросы</h2><p>Не нашли ответа? Напишите в <a href="#">поддержку в Telegram</a>.</p></div>
+    <div class="hfaq__list">
+      <details class="hfaq__item" open><summary><span class="hfaq__q">Можно ли забрать средства досрочно?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>В гибком плане — в любой момент. В плане «На срок» условия досрочного вывода указаны в договоре ещё до размещения.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">Когда начисляется доход?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>Начисления видны в кабинете каждый день, выплата на баланс — раз в месяц.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">Есть ли комиссии?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>За размещение комиссии нет. Комиссию сети за перевод монет оплачивает отправитель.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">Зачем верификация и проверка кошелька?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>Вы передаёте нам средства, поэтому мы обязаны знать клиента и проверять происхождение монет. Так мы не допускаем в сервис краденые или санкционные средства и защищаем ваши деньги.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">Что будет, если мой перевод не пройдёт проверку?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>Средства не зачислятся в депозит и уйдут на ручную проверку. Мы напишем вам и попросим подтвердить источник. Если риск подтвердится, средства вернут отправителю согласно требованиям законодательства.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">Что будет, если цена монеты упадёт?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>Вы получите то же количество монет плюс доход, но их стоимость в гривне может быть ниже, чем на старте.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">У меня уже есть вклад через менеджера ObmenAT24. Что изменится?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>Условия останутся прежними, а вклад появится в вашем личном кабинете Grove после верификации.</p></div></details>
+      <details class="hfaq__item"><summary><span class="hfaq__q">Как связаны Grove и ObmenAT24?</span><span class="hfaq__toggle" aria-hidden="true"></span></summary><div class="hfaq__a"><p>ObmenAT24 — официальный партнёр Grove: через него удобно купить крипту за гривну для размещения.</p></div></details>
     </div>
   </div>
 </section>
 
-<section class="final">
-  <div class="wrap final-in">
-    <div><h2>Начните с 500 USDT</h2><p>Регистрация и верификация занимают около 10 минут.</p></div>
-    <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Открыть счёт</a>
-  </div>
-</section>
+
 </main>
 
 <script type="application/json" id="calc-data">{"locale": "ru-RU", "decimal": ",", "perMonth": "в месяц", "errMin": "Минимальная сумма — {amount}", "errMax": "Максимальная сумма — {amount}", "errNan": "Введите число, например 1000", "sliderLabel": "Сумма, {asset}", "amount": 1000, "term": 6, "terms": [{"m": 1, "label": "1 месяц"}, {"m": 3, "label": "3 месяца"}, {"m": 6, "label": "6 месяцев"}, {"m": 12, "label": "12 месяцев"}], "coins": [{"ticker": "USDT", "icon": "usdt", "rate": 1, "decimals": 2, "min": 500, "max": 250000, "default": 1000}, {"ticker": "USDC", "icon": "usdc", "rate": 1, "decimals": 2, "min": 500, "max": 250000, "default": 1000}, {"ticker": "BTC", "icon": "btc", "rate": 0.6, "decimals": 6, "min": 0.005, "max": 10, "default": 0.05}, {"ticker": "ETH", "icon": "eth", "rate": 0.6, "decimals": 6, "min": 0.05, "max": 100, "default": 1}]}</script>
-<footer class="site-footer">
+<footer class="band site-footer hfoot">
   <div class="wrap">
-    <div class="foot-top">
-      <a class="logo" href="#top" aria-label="Grove, в начало"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
-      <ul class="foot-links">
-        <li><a href="terms.html">Условия использования</a></li>
-        <li><a href="privacy.html">Политика конфиденциальности</a></li>
-        <li><a href="aml-policy.html">AML/KYC-политика</a></li>
-        <li><a href="risks.html">Предупреждение о рисках</a></li>
-        <li><a href="#">Поддержка в Telegram</a></li>
-      </ul>
-      <div class="foot-right">
-        <div class="lang" role="group" aria-label="Язык"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU</a></div>
-
-        <a class="icon-btn tg" href="#" aria-label="Поддержка в Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+    <div class="hfoot__links">
+      <div class="hfoot__brand">
+        <a class="logo" href="#top" aria-label="Grove, в начало"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
+        <p class="hfoot__tagline">Криптодепозит с ежемесячной выплатой процентов в той же монете.</p>
+        <a class="hfoot__tg" href="#"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Поддержка в Telegram</span></a>
       </div>
+      <nav class="hfoot__col" aria-labelledby="foot-product">
+        <h2 class="hfoot__title" id="foot-product">Продукт</h2>
+        <ul>
+          <li><a class="hfoot__link" href="#how">Как это работает</a></li>
+          <li><a class="hfoot__link" href="#calc">Калькулятор</a></li>
+          <li><a class="hfoot__link" href="#security">Безопасность</a></li>
+          <li><a class="hfoot__link" href="#faq">Вопросы</a></li>
+        </ul>
+      </nav>
+      <nav class="hfoot__col" aria-labelledby="foot-docs">
+        <h2 class="hfoot__title" id="foot-docs">Документы</h2>
+        <ul>
+          <li><a class="hfoot__link" href="terms.html">Условия использования</a></li>
+          <li><a class="hfoot__link" href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a class="hfoot__link" href="aml-policy.html">AML/KYC-политика</a></li>
+          <li><a class="hfoot__link" href="risks.html">Предупреждение о рисках</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="foot-legal">Услугу предоставляет Grove, зарегистрированная в Республике Панама, регистрационный номер […]. Криптоактивы связаны с риском потери средств. Доходность не гарантирована и может меняться. Прошлые результаты не гарантируют будущих. Все клиенты проходят верификацию (KYC), а все переводы — AML-проверку.</p>
-    <p class="foot-copy">© 2026 Grove</p>
+    <div class="hfoot__legal strip"><p>Услугу предоставляет Grove, зарегистрированная в Республике Панама, регистрационный номер […]. Криптоактивы связаны с риском потери средств. Доходность не гарантирована и может меняться. Прошлые результаты не гарантируют будущих. Все клиенты проходят верификацию (KYC), а все переводы — AML-проверку.</p></div>
+    <div class="hfoot__bar strip">
+      <p class="hfoot__copy">© 2026 Grove</p>
+      <details class="lmenu lmenu--up hfoot__cell hfoot__lang"><summary class="lmenu__btn" aria-label="Язык: RU"><span>RU</span><svg class="lmenu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="lmenu__list" role="group" aria-label="Язык"><a href="../ua/index.html" hreflang="uk" lang="uk" data-lang="ua">UA</a><a href="../en/index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU</a></div></details>
+      <div class="hfoot__cell hfoot__theme"><button class="ttoggle" type="button" role="switch" aria-checked="false" data-theme-toggle><span class="ttoggle__track" aria-hidden="true"><span class="ttoggle__thumb"><svg class="ttoggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="ttoggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span></span><span class="vh">Тёмная тема</span></button></div>
+    </div>
+    <div class="hfoot__glow" data-smoke="banner" aria-hidden="true"><canvas class="smoke__canvas" aria-hidden="true"></canvas></div>
   </div>
 </footer>
-<script src="../assets/app.js?v=533b734d" defer></script>
+<script src="../assets/app.js?v=frame4" defer></script>
+<script src="../assets/smoke.js?v=6" defer></script>
 </body>
 </html>
 

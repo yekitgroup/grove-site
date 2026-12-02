@@ -23,13 +23,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css?v=533b734d">
+<link rel="stylesheet" href="../assets/styles.css?v=frame24">
 <script>(function(){var d=document.documentElement,u={},k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],s=null,h=false;
 try{s=window.sessionStorage}catch(e){}
 try{var p=new URLSearchParams(location.search);k.forEach(function(x){var v=p.get(x);if(v){u[x]=v;h=true}})}catch(e){}
 var dh='',lg='';if(dh&&location.hash==='#'+dh){u={utm_source:dh};h=true}if(lg)d.lang=lg;window.__noQuery=false;
 try{if(h){if(s)s.setItem('utm',JSON.stringify(u))}else if(s){u=JSON.parse(s.getItem('utm')||'null')||{}}}catch(e){}
 window.__utm=u;
+try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')d.setAttribute('data-theme',th)}catch(e){}
 try{var ua=navigator.userAgentData;if(ua&&ua.brands&&ua.brands.some(function(b){return /Chromium/.test(b.brand)}))d.classList.add('lq-svg')}catch(e){}
 if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-partner','');try{if(s&&s.getItem('pbar')==='closed')d.setAttribute('data-pbar-closed','')}catch(e){}}
 })();</script>
@@ -203,24 +204,24 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 </svg>
 
 <a class="skip" href="#main">Перейти до змісту</a>
-<header class="site-header" id="header">
-  <div class="wrap nav">
+<header class="band band--open site-header hd" id="header">
+  <div class="wrap hd__bar">
     <a class="logo" href="index.html#top" aria-label="Grove, на початок"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
-    <nav class="nav-menu" aria-label="Меню">
+    <nav class="hd__nav" aria-label="Меню">
       <ul>
         <li><a href="index.html#how">Як це працює</a></li>
-        <li><a href="index.html#plans">Плани</a></li>
         <li><a href="index.html#calc">Калькулятор</a></li>
         <li><a href="index.html#security">Безпека</a></li>
         <li><a href="index.html#faq">Питання</a></li>
       </ul>
     </nav>
-    <div class="nav-right">
-      <div class="lang" role="group" aria-label="Мова"><a href="../ua/risks.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/risks.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/risks.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div>
-
-      <a class="btn btn-ghost btn-sm nav-login" href="cabinet.html?intent=login" data-utm>Увійти</a>
-      <a class="btn btn-primary btn-sm nav-signup" href="cabinet.html?intent=signup" data-utm>Відкрити рахунок</a>
-      <button class="icon-btn burger" type="button" aria-label="Меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="hd__actions">
+      <a class="btn btn-primary btn-sm hd__signup" href="signup.html" data-utm>Відкрити рахунок</a>
+      <details class="lmenu hd__lang">
+        <summary class="lmenu__btn" aria-label="Мова: UA"><span>UA</span><svg class="lmenu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="lmenu__list" role="group" aria-label="Мова"><a href="../ua/risks.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/risks.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/risks.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div>
+      </details>
+      <button class="icon-btn burger hd__burger" type="button" aria-label="Меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -232,7 +233,6 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
   <nav class="menu-nav" aria-label="Меню">
     <ul>
       <li><a href="index.html#how">Як це працює</a></li>
-      <li><a href="index.html#plans">Плани</a></li>
       <li><a href="index.html#calc">Калькулятор</a></li>
       <li><a href="index.html#security">Безпека</a></li>
       <li><a href="index.html#faq">Питання</a></li>
@@ -241,16 +241,17 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 </div>
   </nav>
   <div class="menu-bottom">
-    <a class="btn btn-ghost" href="cabinet.html?intent=login" data-utm>Увійти</a>
-    <a class="btn btn-primary" href="cabinet.html?intent=signup" data-utm>Відкрити рахунок</a>
+    <a class="btn btn-ghost" href="login.html" data-utm>Увійти</a>
+    <a class="btn btn-primary" href="signup.html" data-utm>Відкрити рахунок</a>
   </div>
 </dialog>
 
-<main id="main" class="legal">
+<main id="main" class="band band--open legal">
   <div class="wrap">
     <header class="legal-head">
       <h1>Попередження про ризики</h1>
       <p class="legal-date num">Редакція від ДД.ММ.РРРР</p>
+      <div class="notice"><span class="notice-i" aria-hidden="true">i</span><p>Текст документа готує юрист. Після погодження він зʼявиться на цій сторінці.</p></div>
     </header>
     <div class="legal-grid">
       <nav class="toc" aria-label="Зміст">
@@ -263,34 +264,49 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
         </ol>
       </nav>
       <article class="prose">
-        <div class="notice"><span class="notice-i" aria-hidden="true">i</span><p>Текст документа готує юрист. Після погодження він зʼявиться на цій сторінці.</p></div>
         <h2 id="s1">Розділ 1</h2><p>Тут буде текст розділу.</p><p>Тут буде текст розділу.</p><h2 id="s2">Розділ 2</h2><p>Тут буде текст розділу.</p><h3>Підрозділ 2.1</h3><p>Тут буде текст розділу.</p><ul><li>Пункт переліку</li><li>Пункт переліку</li><li>Пункт переліку</li></ul><h3>Підрозділ 2.2</h3><p>Тут буде текст розділу.</p><ol><li>Пункт переліку</li><li>Пункт переліку</li><li>Пункт переліку</li></ol><h2 id="s3">Розділ 3</h2><p>Тут буде текст розділу.</p>
       </article>
     </div>
   </div>
 </main>
-<footer class="site-footer">
+<footer class="band site-footer hfoot">
   <div class="wrap">
-    <div class="foot-top">
-      <a class="logo" href="index.html#top" aria-label="Grove, на початок"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
-      <ul class="foot-links">
-        <li><a href="terms.html">Умови використання</a></li>
-        <li><a href="privacy.html">Політика конфіденційності</a></li>
-        <li><a href="aml-policy.html">AML/KYC-політика</a></li>
-        <li><a href="risks.html">Попередження про ризики</a></li>
-        <li><a href="#">Підтримка в Telegram</a></li>
-      </ul>
-      <div class="foot-right">
-        <div class="lang" role="group" aria-label="Мова"><a href="../ua/risks.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/risks.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/risks.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div>
-
-        <a class="icon-btn tg" href="#" aria-label="Підтримка в Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+    <div class="hfoot__links">
+      <div class="hfoot__brand">
+        <a class="logo" href="index.html#top" aria-label="Grove, на початок"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Grove</span></a>
+        <p class="hfoot__tagline">Криптодепозит із щомісячною виплатою відсотків у тій самій монеті.</p>
+        <a class="hfoot__tg" href="#"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Підтримка в Telegram</span></a>
       </div>
+      <nav class="hfoot__col" aria-labelledby="foot-product">
+        <h2 class="hfoot__title" id="foot-product">Продукт</h2>
+        <ul>
+          <li><a class="hfoot__link" href="index.html#how">Як це працює</a></li>
+          <li><a class="hfoot__link" href="index.html#calc">Калькулятор</a></li>
+          <li><a class="hfoot__link" href="index.html#security">Безпека</a></li>
+          <li><a class="hfoot__link" href="index.html#faq">Питання</a></li>
+        </ul>
+      </nav>
+      <nav class="hfoot__col" aria-labelledby="foot-docs">
+        <h2 class="hfoot__title" id="foot-docs">Документи</h2>
+        <ul>
+          <li><a class="hfoot__link" href="terms.html">Умови використання</a></li>
+          <li><a class="hfoot__link" href="privacy.html">Політика конфіденційності</a></li>
+          <li><a class="hfoot__link" href="aml-policy.html">AML/KYC-політика</a></li>
+          <li><a class="hfoot__link" href="risks.html">Попередження про ризики</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="foot-legal">Послугу надає Grove, зареєстрована в Республіці Панама, реєстраційний номер […]. Криптоактиви повʼязані з ризиком втрати коштів. Дохідність не гарантована й може змінюватися. Минулі результати не гарантують майбутніх. Усі клієнти проходять верифікацію (KYC), а всі перекази — AML-перевірку.</p>
-    <p class="foot-copy">© 2026 Grove</p>
+    <div class="hfoot__legal strip"><p>Послугу надає Grove, зареєстрована в Республіці Панама, реєстраційний номер […]. Криптоактиви повʼязані з ризиком втрати коштів. Дохідність не гарантована й може змінюватися. Минулі результати не гарантують майбутніх. Усі клієнти проходять верифікацію (KYC), а всі перекази — AML-перевірку.</p></div>
+    <div class="hfoot__bar strip">
+      <p class="hfoot__copy">© 2026 Grove</p>
+      <details class="lmenu lmenu--up hfoot__cell hfoot__lang"><summary class="lmenu__btn" aria-label="Мова: UA"><span>UA</span><svg class="lmenu__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="lmenu__list" role="group" aria-label="Мова"><a href="../ua/risks.html" hreflang="uk" lang="uk" data-lang="ua" aria-current="true">UA</a><a href="../en/risks.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="../ru/risks.html" hreflang="ru" lang="ru" data-lang="ru">RU</a></div></details>
+      <div class="hfoot__cell hfoot__theme"><button class="ttoggle" type="button" role="switch" aria-checked="false" data-theme-toggle><span class="ttoggle__track" aria-hidden="true"><span class="ttoggle__thumb"><svg class="ttoggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="ttoggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span></span><span class="vh">Темна тема</span></button></div>
+    </div>
+    <div class="hfoot__glow" data-smoke="banner" aria-hidden="true"><canvas class="smoke__canvas" aria-hidden="true"></canvas></div>
   </div>
 </footer>
-<script src="../assets/app.js?v=533b734d" defer></script>
+<script src="../assets/app.js?v=frame4" defer></script>
+<script src="../assets/smoke.js?v=6" defer></script>
 </body>
 </html>
 

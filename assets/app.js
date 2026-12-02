@@ -80,6 +80,29 @@
     }
   }
 
+  /* ---- Theme switch in the footer: saved choice wins over the system setting ---- */
+  var toggles = all('[data-theme-toggle]');
+  if (toggles.length) {
+    var mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var isDark = function () {
+      var a = root.getAttribute('data-theme');
+      return a ? a === 'dark' : !!(mqDark && mqDark.matches);
+    };
+    var syncToggles = function () {
+      toggles.forEach(function (b) { b.setAttribute('aria-checked', isDark() ? 'true' : 'false'); });
+    };
+    toggles.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncToggles();
+      });
+    });
+    if (mqDark && mqDark.addEventListener) mqDark.addEventListener('change', syncToggles);
+    syncToggles();
+  }
+
   /* ---- Partner bar: closing hides the bar, the bonus stays ---- */
   var pbarClose = byId('pbar-close');
   if (pbarClose) {
@@ -218,6 +241,7 @@
       var amount = parseAmount(amountEl.value);
       unitEl.textContent = coin.ticker;
       setCoinIcon(coinIcon, coin);
+      setCoinIcon(byId('res-coin'), coin);
       if (picker) picker.sync();
       outRate.textContent = fmtRate(coin.rate);
 
