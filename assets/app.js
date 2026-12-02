@@ -784,19 +784,14 @@
   Array.prototype.forEach.call(arts, setup);
 })();
 
-/* "holo" style: the first screen's object as a real 3D model (after the owner's brief "3D Model Prompt"):
-   a full cube of twelve hollow triangular frames, two on each of its six faces, every face split along the
-   same diagonal, so the three faces toward the viewer read as the reference render and it stays a cube from
-   every side. Frames stand back from the cube's edges by their own depth, so neighbours on adjacent faces
-   never cut into each other. Each frame is a solid sweep: a rounded-rectangle section (the bevel)
-   carried round a triangle with rounded corners, so the mesh is closed and smooth from every side.
-   Material per the brief: electric cobalt chrome (base #0033DD, metallic 1, roughness about 0.1) under a
-   clear coat; drawn with WebGL and a small studio of soft boxes, so the reflections slide over the bars as
-   it turns. No library.
+/* "holo" style: the first screen's object as a real 3D model: the owner's "Midnight Cobalt" cube
+   (Midnight-Cobalt.glb, packed into assets/holo-cube.bin): one closed ribbon with a deep groove, folded
+   round a cube so it reads as six triangular frames from the diagonal. Material from the model: midnight
+   blue polished metal under a clear coat; drawn with WebGL and a small studio of soft boxes, so the
+   reflections slide over the ribbon as it turns. No library.
    It turns slowly with a gentle wobble and every 8-12 s makes a full flip. Drag it: it turns the way it is
    pulled; a throw keeps it spinning and it slows down by itself.
-   It comes apart under the cursor: every frame is cut into its three corner pieces (36 in all, each closed
-   with end caps); while the pointer moves over the cube the pieces fly off, away from the centre and from
+   It comes apart under the cursor: the ribbon is cut into its 18 bends (each closed with end caps); while the pointer moves over the cube the pieces fly off, away from the centre and from
    the cursor, tumbling, the nearer ones further; when the pointer rests or leaves, springs pull them back
    and the cube snaps together again. The camera eases back a little so the pieces stay in the frame.
    Without WebGL the rendered picture (the next block) stays instead. Stops off-screen and in hidden tabs;
@@ -820,87 +815,84 @@
   function len(a) { return Math.sqrt(dot(a, a)); }
   function norm(a) { var l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
 
-  /* ---- the model ---- */
-  var BW = 0.18, BD = 0.11, BEV = 0.036, GAP = 0.09, EGAP = 0.03, RC = 0.13;   /* bar width, depth, bevel, gap across a face's diagonal, gap at the cube's edges, corner radius */
+  /* ---- the model: "Midnight Cobalt", one closed ribbon with a deep groove, folded round the cube (holo-cube.bin) ----
+     The file holds the ribbon as 18 bends (one per fold of the ribbon), each a few rings of the same section
+     (K points: int16 position, int8 normal), plus the quarter-turn by which each bend's last ring meets the next.
+     Every bend becomes one piece that can fly off: it is cut in the middle of the straight run on both sides,
+     and the cuts are closed with flat caps, so neighbours meet seamlessly when the cube is whole. */
+  var src = document.querySelector('script[src*="app.js"]');
+  var url = new URL('holo-cube.bin?v=1', src ? src.src : location.href).href;
+  if (!window.fetch || !window.URL) return;
+  box.setAttribute('data-gl', '');   /* the picture below stands down (it stays still until the model is in) */
+  fetch(url).then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); }).then(build, function () {});
+  function build(ab) {
+  var dv = new DataView(ab), NB = dv.getUint16(0, true), NS = dv.getUint16(2, true), K = dv.getUint16(4, true);
+  var SH = [], off = 8 + NB * 2, SC = 1.08 / 32767 / 1.079;   /* back to the old cube's size, [-1,1] */
+  for (var b0 = 0; b0 < NB; b0++) SH.push(dv.getUint16(8 + b0 * 2, true));
+  function ringAt(bend, s) {   /* one ring: K points with normals */
+    var r = [], o = off + ((bend * NS + s) * K) * 9;
+    for (var j = 0; j < K; j++, o += 9) r.push({
+      p: [dv.getInt16(o, true) * SC, dv.getInt16(o + 2, true) * SC, dv.getInt16(o + 4, true) * SC],
+      n: norm([dv.getInt8(o + 6), dv.getInt8(o + 7), dv.getInt8(o + 8)])
+    });
+    return r;
+  }
+  function midRing(A, B, sh) {   /* halfway between ring A and the next ring B, in A's numbering */
+    return A.map(function (q, j) { var w = B[(j + sh) % K]; return { p: mulv(add(q.p, w.p), 0.5), n: norm(add(q.n, w.n)) }; });
+  }
+  function centre(r) { var c = [0, 0, 0]; r.forEach(function (q) { c = add(c, q.p); }); return mulv(c, 1 / r.length); }
+  /* a cut face: the section is not convex (the groove bites into it), so it is filled by ear clipping,
+     which keeps the groove open instead of bridging it */
+  function cap(pts, t) {
+    var o = pts[0], u = norm(sub(pts[Math.floor(pts.length / 4)], o)), v = cross(t, u);
+    var P = pts.map(function (p) { var d = sub(p, o); return [dot(d, u), dot(d, v)]; });
+    var area = 0;
+    for (var i = 0; i < P.length; i++) { var a = P[i], b = P[(i + 1) % P.length]; area += a[0] * b[1] - b[0] * a[1]; }
+    var sg = area > 0 ? 1 : -1, live = P.map(function (_, i) { return i; }), out = [], guard = 0;
+    function cr(a, b, c) { return ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) * sg; }
+    while (live.length > 3 && guard++ < 20000) {
+      var n = live.length, found = false;
+      for (var i = 0; i < n; i++) {
+        var ia = live[(i + n - 1) % n], ib = live[i], ic = live[(i + 1) % n], A = P[ia], B = P[ib], C = P[ic];
+        if (cr(A, B, C) <= 1e-12) continue;
+        var inside = false;
+        for (var j = 0; j < n && !inside; j++) {
+          var q = live[j]; if (q === ia || q === ib || q === ic) continue;
+          var Q = P[q]; inside = cr(A, B, Q) >= 0 && cr(B, C, Q) >= 0 && cr(C, A, Q) >= 0;
+        }
+        if (inside) continue;
+        out.push(ia, ib, ic); live.splice(i, 1); found = true; break;
+      }
+      if (!found) { out.push(live[0], live[1], live[2]); live.splice(1, 1); }
+    }
+    if (live.length === 3) out.push(live[0], live[1], live[2]);
+    return out;
+  }
   var pos = [], nrm = [], cen = [], pid = [], idx = [], pieces = [];
-  /* the section: a rounded rectangle across the bar (u, outward in the face) and into the cube (v) */
-  var prof = [];
-  (function () {
-    var hu = BW / 2 - BEV, steps = 5;
-    var cs = [[hu, -BEV, 0], [-hu, -BEV, Math.PI / 2], [-hu, -BD + BEV, Math.PI], [hu, -BD + BEV, Math.PI * 1.5]];
-    cs.forEach(function (c) {
-      for (var s = 0; s <= steps; s++) {
-        var a = c[2] + s / steps * Math.PI / 2, nu = Math.cos(a), nv = Math.sin(a);
-        prof.push([c[0] + nu * BEV, c[1] + nv * BEV, nu, nv]);
-      }
-    });
-  })();
   function vert(p, m, c, k) { pos.push(p[0], p[1], p[2]); nrm.push(m[0], m[1], m[2]); cen.push(c[0], c[1], c[2]); pid.push(k); return pos.length / 3 - 1; }
-  function piece(path, n, I) {   /* one open sweep along path, closed with flat end caps */
-    var k = pieces.length, c = [0, 0, 0];
-    path.forEach(function (pt) { c = add(c, pt.p); });
-    c = mulv(c, 1 / path.length);
+  for (var bd = 0; bd < NB; bd++) {
+    var prev = (bd + NB - 1) % NB, nxt = (bd + 1) % NB, rings = [];
+    for (var s0 = 0; s0 < NS; s0++) rings.push(ringAt(bd, s0));
+    /* the cut before this bend, renumbered to this bend's points */
+    var lastPrev = ringAt(prev, NS - 1), cutIn = rings[0].map(function (q, j) {
+      var w = lastPrev[(j - SH[prev] + K * 4) % K]; return { p: mulv(add(q.p, w.p), 0.5), n: norm(add(q.n, w.n)) };
+    });
+    var cutOut = midRing(rings[NS - 1], ringAt(nxt, 0), SH[bd]);
+    var path = [cutIn].concat(rings, [cutOut]), cs = path.map(centre), c = [0, 0, 0];
+    cs.forEach(function (q) { c = add(c, q); }); c = mulv(c, 1 / cs.length);
+    var k = pieces.length, o = pos.length / 3;
     pieces.push({ c: c });
-    var o = pos.length / 3, np = path.length, nq = prof.length;
-    function ring(pt, fn) {
-      var out = cross(pt.t, n);
-      if (dot(out, sub(pt.p, I)) < 0) out = mulv(out, -1);   /* across the bar, pointing away from the hole */
-      return prof.map(function (q) {
-        var p = add(add(pt.p, mulv(out, q[0])), mulv(n, q[1]));
-        return vert(p, fn ? fn : norm(add(mulv(out, q[2]), mulv(n, q[3]))), c, k);
-      });
+    path.forEach(function (r) { r.forEach(function (q) { vert(q.p, q.n, c, k); }); });
+    for (var i = 0; i < path.length - 1; i++) for (var j = 0; j < K; j++) {
+      var a0 = o + i * K + j, a1 = o + (i + 1) * K + j, b1 = o + i * K + (j + 1) % K, c1 = o + (i + 1) * K + (j + 1) % K;
+      idx.push(a0, b1, c1, a0, c1, a1);
     }
-    path.forEach(function (pt) { ring(pt); });
-    for (var i = 0; i < np - 1; i++) for (var j = 0; j < nq; j++) {
-      var a0 = o + i * nq + j, a1 = o + (i + 1) * nq + j, b0 = o + i * nq + (j + 1) % nq, b1 = o + (i + 1) * nq + (j + 1) % nq;
-      idx.push(a0, a1, b1, a0, b1, b0);
-    }
-    [[path[0], -1], [path[np - 1], 1]].forEach(function (e) {   /* the cut faces */
-      var fn = mulv(e[0].t, e[1]), r = ring(e[0], fn), mid = [0, 0, 0];
-      r.forEach(function (vi) { mid = add(mid, [pos[vi * 3], pos[vi * 3 + 1], pos[vi * 3 + 2]]); });
-      var ci = vert(mulv(mid, 1 / r.length), fn, c, k);
-      for (var j = 0; j < r.length; j++) idx.push(ci, r[j], r[(j + 1) % r.length]);
+    [[0, norm(sub(cs[0], cs[1]))], [path.length - 1, norm(sub(cs[path.length - 1], cs[path.length - 2]))]].forEach(function (e) {   /* the cut faces */
+      var r = path[e[0]], first = pos.length / 3;
+      r.forEach(function (q) { vert(q.p, e[1], c, k); });
+      cap(r.map(function (q) { return q.p; }), e[1]).forEach(function (t) { idx.push(first + t); });
     });
   }
-  function frame(P, n) {   /* P: the bar's centre line, a triangle in the face plane; n: the face's outward normal */
-    var I = mulv(add(add(P[0], P[1]), P[2]), 1 / 3);
-    /* round each corner with radius RC (tangents exact), then cut the frame into its three corners,
-       each with half of the two straight bars beside it */
-    var arcs = [];
-    for (var i = 0; i < 3; i++) {
-      var V = P[i], Vp = P[(i + 2) % 3], Vn = P[(i + 1) % 3];
-      var a = norm(sub(V, Vp)), b = norm(sub(Vn, V));
-      var th = Math.acos(Math.max(-1, Math.min(1, -dot(a, b))));
-      var t = RC / Math.tan(th / 2), cn = add(V, mulv(norm(sub(b, a)), RC / Math.sin(th / 2)));
-      var S = sub(V, mulv(a, t)), E = add(V, mulv(b, t));
-      var sv = norm(sub(S, cn)), ev = norm(sub(E, cn)), ph = Math.acos(Math.max(-1, Math.min(1, dot(sv, ev))));
-      var sg = dot(cross(n, sv), a) < 0 ? -1 : 1, steps = 14, arc = [];
-      for (var s = 0; s <= steps; s++) {
-        var q = s / steps, w1 = Math.sin((1 - q) * ph) / Math.sin(ph), w2 = Math.sin(q * ph) / Math.sin(ph);
-        var r = norm(add(mulv(sv, w1), mulv(ev, w2)));
-        arc.push({ p: add(cn, mulv(r, RC)), t: mulv(cross(n, r), sg) });
-      }
-      arcs.push(arc);
-    }
-    for (var k = 0; k < 3; k++) {
-      var prev = arcs[(k + 2) % 3], next = arcs[(k + 1) % 3], cur = arcs[k];
-      var e0 = prev[prev.length - 1].p, s0 = cur[0].p, e1 = cur[cur.length - 1].p, s1 = next[0].p;
-      var m0 = { p: mulv(add(e0, s0), 0.5), t: norm(sub(s0, e0)) }, m1 = { p: mulv(add(e1, s1), 0.5), t: norm(sub(s1, e1)) };
-      piece([m0].concat(cur, [m1]), n, I);
-    }
-  }
-  /* all six faces of the cube [-1,1]^3. On a face with local axes (u, v), the two triangles share the
-     diagonal u = v. Each centre line is the triangle pulled in from the cube's edges by the bar's depth,
-     the edge gap and half the bar, and from the diagonal by half the gap and half the bar. */
-  var e = BD + EGAP + BW / 2, dg = (GAP / 2 + BW / 2) * Math.SQRT2, lo = -1 + e, hi = 1 - e;
-  var T1 = [[lo + dg, lo], [hi, lo], [hi, hi - dg]], T2 = [[lo, lo + dg], [hi - dg, hi], [lo, hi]];
-  [0, 1, 2].forEach(function (ax) {
-    [1, -1].forEach(function (sg) {
-      var u = (ax + 1) % 3, v = (ax + 2) % 3, n = [0, 0, 0]; n[ax] = sg;
-      var at = function (q) { var p = [0, 0, 0]; p[ax] = sg; p[u] = q[0]; p[v] = q[1]; return p; };
-      frame(T1.map(at), n); frame(T2.map(at), n);
-    });
-  });
 
   /* ---- shaders ---- */
   var NP = pieces.length;
@@ -952,8 +944,8 @@
   for (var qi = 0; qi < NP; qi++) QA[qi * 4 + 3] = 1;
   gl.uniform4fv(uQ, QA); gl.uniform3fv(uO, OA);
   var uM = gl.getUniformLocation(prog, 'uM'), uD = gl.getUniformLocation(prog, 'uD'), uF = gl.getUniformLocation(prog, 'uF'), uA = gl.getUniformLocation(prog, 'uA');
-  /* #0033DD in linear light */
-  gl.uniform3f(gl.getUniformLocation(prog, 'uBase'), 0.0, Math.pow(0x33 / 255, 2.2), Math.pow(0xdd / 255, 2.2));
+  /* the model's own paint, "midnight blue polished metal" (base colour from Midnight-Cobalt.glb, linear) */
+  gl.uniform3f(gl.getUniformLocation(prog, 'uBase'), 0.004, 0.018, 0.27);
   var DIST = 6.6;
   gl.uniform1f(uD, DIST); gl.uniform1f(uF, 1 / Math.tan(15 * Math.PI / 180));
   gl.enable(gl.DEPTH_TEST);
@@ -1100,11 +1092,11 @@
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); box.classList.remove('is-3d'); });
 
   box.insertBefore(canvas, box.firstChild);
-  box.setAttribute('data-gl', '');   /* the picture below stands down */
   window.addEventListener('resize', redo);
   document.addEventListener('visibilitychange', kick);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; kick(); }).observe(box);
   kick();
+  }
 })();
 
 /* "holo" style: the fallback for the object above when WebGL is missing: a rendered cube of six glossy triangular frames in cobalt chrome

@@ -3156,3 +3156,39 @@ html body .promo__dot{width:6px;height:6px;margin-right:var(--s-3);vertical-alig
 
 /* calculator result: blue fading into dark navy */
 html body .hcalc > .result.hcalc__result{background:linear-gradient(150deg,#3a5cff 0%,#2338c9 38%,#14208a 72%,#0a1150 100%)}
+
+/* first screen: the dot field stays between the rails */
+html body .hero > .holo-bg{clip-path:inset(0 var(--rail-x) 0 var(--rail-x))}
+/* header menu: the hover lights up like the ghost button */
+@media (hover:hover){
+  html body .hd__nav a:hover{color:var(--accent-text);background:rgba(var(--brand-rgb),.1);box-shadow:inset 0 0 0 1px var(--brand-hi),0 0 0 1px rgba(80,125,255,.55),0 0 22px rgba(60,110,255,.5)}
+}
+html body .hd__nav a:focus-visible{color:var(--accent-text);background:rgba(var(--brand-rgb),.1);box-shadow:inset 0 0 0 1px var(--brand-hi),0 0 22px rgba(60,110,255,.5)}
+
+/* Buttons everywhere: no flashing on hover. The page has see-through parts (the blurred header, the
+   chips) over moving pictures (dots, the cube, the smoke), so the browser keeps repainting around them;
+   a button on its own layer is not caught in those repaints. Colour, outline and glow fade together,
+   so a glow never pops in before the colour has changed. (will-change, not a transform, so the
+   pressed-in effect on click still works.) */
+html body :is(.btn,.icon-btn,.lmenu__btn,.lmenu__list a,.hd__nav a,.ttoggle,.seg label span,.chip,.afield__eye,.hfaq__item > summary,.control,.coin-list li,.promo__chip){
+  will-change:transform;backface-visibility:hidden;
+  transition-property:background-color,color,border-color,box-shadow,opacity;
+  transition-duration:.18s;transition-timing-function:var(--ease-out)
+}
+html body :is(.btn,.icon-btn,.seg label span):active{transition-property:background-color,color,border-color,box-shadow,opacity,transform;transition-duration:.08s}
+
+/* language menus and the coin picker: lit like the ghost button (blue text, bright blue outline, soft glow) */
+html body .lmenu__btn:is(:hover,:focus-visible),html body .lmenu[open] > .lmenu__btn,html body .hfoot__lang[open] > .lmenu__btn,
+html body .coin-btn:is(:hover,:focus-visible),html body .coin-btn[aria-expanded="true"]{
+  outline:none;color:var(--accent-text);border-color:var(--brand-hi);background-color:rgba(var(--brand-rgb),.1);
+  box-shadow:0 0 0 1px rgba(80,125,255,.55),0 0 22px rgba(60,110,255,.5)
+}
+/* their lists: the chosen and the hovered line in the same blue, without the outer glow */
+html body .lmenu__list a[aria-current],html body .coin-list li[aria-selected="true"]{
+  color:var(--accent-text);background:rgba(var(--brand-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--brand-rgb),.5)
+}
+@media (hover:hover){
+  html body .lmenu__list a:hover,html body .coin-list li:hover{
+    color:var(--accent-text);background:rgba(var(--brand-rgb),.2);box-shadow:inset 0 0 0 1px var(--brand-hi)
+  }
+}
