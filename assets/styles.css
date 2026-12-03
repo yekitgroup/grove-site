@@ -3192,3 +3192,6 @@ html body .lmenu__list a[aria-current],html body .coin-list li[aria-selected="tr
     color:var(--accent-text);background:rgba(var(--brand-rgb),.2);box-shadow:inset 0 0 0 1px var(--brand-hi)
   }
 }
+
+/* first screen: no glow behind the 3D figure */
+html body .holo.is-3d::before{content:none}
