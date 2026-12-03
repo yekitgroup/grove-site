@@ -818,16 +818,18 @@
   /* ---- the model: "Midnight Cobalt", one closed ribbon with a deep groove, folded round the cube (holo-cube.bin) ----
      The file holds the ribbon as 18 bends (one per fold of the ribbon), each a few rings of the same section
      (K points: int16 position, int8 normal), plus the quarter-turn by which each bend's last ring meets the next.
+     The groove keeps to one side of the ribbon all the way round (it never turns over onto another side):
+     the section is carried along the path without any twist.
      Every bend becomes one piece that can fly off: it is cut in the middle of the straight run on both sides,
      and the cuts are closed with flat caps, so neighbours meet seamlessly when the cube is whole. */
   var src = document.querySelector('script[src*="app.js"]');
-  var url = new URL('holo-cube.bin?v=1', src ? src.src : location.href).href;
+  var url = new URL('holo-cube.bin?v=4', src ? src.src : location.href).href;
   if (!window.fetch || !window.URL) return;
   box.setAttribute('data-gl', '');   /* the picture below stands down (it stays still until the model is in) */
   fetch(url).then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); }).then(build, function () {});
   function build(ab) {
   var dv = new DataView(ab), NB = dv.getUint16(0, true), NS = dv.getUint16(2, true), K = dv.getUint16(4, true);
-  var SH = [], off = 8 + NB * 2, SC = 1.08 / 32767 / 1.079;   /* back to the old cube's size, [-1,1] */
+  var SH = [], off = 8 + NB * 2, SC = 1.08 * 1.05 / 32767 / 1.079;   /* back to the old cube's size, [-1,1]; the file keeps 5% headroom */
   for (var b0 = 0; b0 < NB; b0++) SH.push(dv.getUint16(8 + b0 * 2, true));
   function ringAt(bend, s) {   /* one ring: K points with normals */
     var r = [], o = off + ((bend * NS + s) * K) * 9;

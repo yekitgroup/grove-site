@@ -3195,3 +3195,6 @@ html body .lmenu__list a[aria-current],html body .coin-list li[aria-selected="tr
 
 /* first screen: no glow behind the 3D figure */
 html body .holo.is-3d::before{content:none}
+
+/* first screen, side by side with the text: the 3D figure a little smaller and a little higher */
+@media (min-width:64rem){html body .hx .holo .holo-gl{transform:translate(-7%,1%) scale(.9);transform-origin:50% 50%}}
