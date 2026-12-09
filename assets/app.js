@@ -1412,6 +1412,12 @@
       all(':scope > li', list).forEach(function (li, i) { mark(li, i, true); });
     });
     all('.hnote > p').forEach(function (p) { mark(p, 0, false); });
+    /* the rest of the landing: calculator, banner, questions, footer */
+    all('.hcalc__form > .hcalc__row').forEach(function (row, i) { mark(row, i, true); });
+    all('.hcalc__result').forEach(function (box) { mark(box, 1, true); });
+    all('.hbanner__body > :not(canvas):not(.hbanner__glow)').forEach(function (el, i) { mark(el, i, false); });
+    all('.hfaq__list > .hfaq__item').forEach(function (el, i) { mark(el, Math.min(i, 6), true); });
+    all('.hfoot__brand > *, .hfoot__col, .hfoot__legal > p, .hfoot__copy').forEach(function (el, i) { mark(el, i % 4, false); });
   }
 
   /* flow line */

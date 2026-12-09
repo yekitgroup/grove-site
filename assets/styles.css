@@ -3324,3 +3324,39 @@ html body .hflow.is-run .hflow__joint::after{background:var(--brand-hi)}
 }
 /* the pooling step: a filled icon tile */
 html body .hflow__card--pool .hsec__icon{color:#fff;background:rgba(var(--brand-rgb),.55);box-shadow:inset 0 0 0 1px var(--brand-hi)}
+
+/* rates next to the market: once the text of the block is in, the bars fill left to right,
+   cell after cell, ours first and the market one right behind it */
+@media (prefers-reduced-motion:no-preference){
+  html body .rv-cell[data-rv="wait"] .hcmp__bar::before{width:0}
+  html body .rv-cell[data-rv="in"] .hcmp__bar::before{transition:width 1.6s cubic-bezier(.45,0,.2,1) calc(1.05s + var(--rv-i,0) * .22s)}
+  html body .rv-cell[data-rv="in"] .hcmp__rate:not(.hcmp__rate--own) .hcmp__bar::before{transition-delay:calc(1.3s + var(--rv-i,0) * .22s)}
+}
+
+/* first screen: the copy, the buttons, the facts and the rate cards come in on load, one after another */
+@media (prefers-reduced-motion:no-preference){
+  html body .hx__copy > *,html body .hx__actions,html body .hfacts > .hfact,html body .hrates__grid > li > *{
+    animation:rv-in .9s cubic-bezier(.22,1,.36,1) calc(var(--rv-i,0) * 70ms) backwards
+  }
+  html body .hx__copy > :nth-child(2){--rv-i:1}
+  html body .hx__actions{--rv-i:2}
+  html body .hfacts > .hfact{--rv-i:3}
+  html body .hfacts > .hfact:nth-child(2){--rv-i:4}
+  html body .hfacts > .hfact:nth-child(3){--rv-i:5}
+  html body .hrates__grid > li > *{--rv-i:4}
+  html body .hrates__grid > li:nth-child(2) > *{--rv-i:5}
+  html body .hrates__grid > li:nth-child(3) > *{--rv-i:6}
+  html body .hrates__grid > li:nth-child(4) > *{--rv-i:7}
+  html body .hrates__grid > li:nth-child(5) > *{--rv-i:8}
+}
+
+/* calculator: a narrower form, the result panel takes the freed width */
+@media (min-width:64rem){
+  html body .hcalc{grid-template-columns:minmax(0,1.2fr) minmax(22rem,1fr)}
+}
+
+/* calculator: the form a little narrower, the result panel a little wider */
+@media (min-width:64rem){
+  html body .hcalc{grid-template-columns:minmax(0,1.4fr) minmax(24rem,1fr)}
+  html body .hcalc__rows,html body .hcalc__result #calc-cta{max-width:26rem}
+}
