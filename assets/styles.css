@@ -3360,3 +3360,38 @@ html body .hflow__card--pool .hsec__icon{color:#fff;background:rgba(var(--brand-
   html body .hcalc{grid-template-columns:minmax(0,1.4fr) minmax(24rem,1fr)}
   html body .hcalc__rows,html body .hcalc__result #calc-cta{max-width:26rem}
 }
+
+/* result panel: one full-width column, so the rows, the button and the note sit on the panel's centre line */
+html body .hcalc__result{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+
+/* result panel, second pass: the rate and its unit on one line; rows, button and note across the panel, larger type */
+html body .hcalc__rate{display:flex;align-items:baseline;justify-content:center;gap:.35em}
+html body .hcalc__rate .hcalc__apy{font-family:var(--body);font-size:1rem;font-weight:500;letter-spacing:0;opacity:.82}
+html body .hcalc__rows,html body .hcalc__result #calc-cta{max-width:none}
+html body .hcalc__rows > div{padding:var(--s-4) var(--s-5)}
+html body .hcalc__rows dt,html body .hcalc__rows dd{font-size:var(--fs-base)}
+html body .hcalc__result #calc-cta{min-height:3.5rem;font-size:1.0625rem}
+html body .hcalc__note{max-width:none;font-size:var(--fs-sm)}
+
+/* first screen on a desktop: spacing, type and the figure follow the window height, so the rate cards
+   end inside the first screen; the cards themselves are more compact (mark beside the coin name) */
+@media (min-width:80rem){
+  html body .hx{--hx-inset:clamp(1rem,3.4vh,var(--frame-pad))}
+  html body .hx__main{gap:clamp(1rem,3.2vh,var(--s-10))}
+  html body .hx__copy{gap:clamp(.625rem,2vh,var(--s-6))}
+  html body .hx__copy h1{font-size:clamp(2.25rem,6.6vh,var(--fs-h1,3.75rem));line-height:1.06}
+  html body .hx__lead{max-width:54ch;font-size:clamp(1rem,2.5vh,var(--fs-lead));line-height:1.5}
+  html body .hx__grid > .hx__facts{margin-top:clamp(1rem,3.4vh,var(--s-12))}
+  html body .hx .holo{width:min(100%,36rem,50vh)}
+  html body .hrates__grid > .hrate,html body .hrates__grid > .hrate--soon{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:'mark coin' 'value value' 'cta cta';align-items:center;gap:clamp(.5rem,1.8vh,var(--s-4)) var(--s-3);padding:clamp(.875rem,2.6vh,var(--s-6)) var(--s-6)}
+  html body .hrates__grid > .hrate--soon{grid-template-rows:auto 1fr;grid-template-areas:'mark coin' 'value value'}
+  html body .hrate__value{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-1) var(--s-3);align-self:center;margin-top:0}
+  html body .hrate__value--soon{min-height:0}
+  html body .hrate__figure{font-size:clamp(1.875rem,5.4vh,3rem)}
+  html body .hrate__cta{margin-top:0}
+}
+@media (min-width:80rem){
+  html body .hrate__value{gap:var(--s-1) var(--s-2)}
+  html body .hrate__month{flex-basis:100%}
+  html body .hrate__cta{min-height:2.5rem;padding:var(--s-2) var(--s-3);white-space:nowrap;font-size:var(--fs-sm)}
+}
