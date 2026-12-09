@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css?v=frame35">
+<link rel="stylesheet" href="../assets/styles.css?v=frame38">
 <script>(function(){var d=document.documentElement,u={},k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],s=null,h=false;
 try{s=window.sessionStorage}catch(e){}
 try{var p=new URLSearchParams(location.search);k.forEach(function(x){var v=p.get(x);if(v){u[x]=v;h=true}})}catch(e){}
@@ -350,30 +350,47 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 
 <section class="band block section--strip-end" id="calc">
   <div class="wrap">
-    <div class="sec-head"><h2>How much you&#x27;ll earn</h2><p>Calculated in coins at the Fixed-term rate: 1% per month for USDT and USDC, 0.6% for BTC and ETH.</p></div>
+    <div class="sec-head"><h2>How much you&#x27;ll earn</h2><p>Calculated at the Fixed-term rate: 12% APY for USDT and USDC, 7.2% for BTC and ETH.</p></div>
     <div class="hcalc strip">
       <form class="calc-form hcalc__form" id="calc-form" aria-label="Earnings calculator" novalidate>
+        <div class="hcalc__row hcalc__row--mode">
+          <fieldset class="field">
+            <legend class="vh">What to calculate</legend>
+            <div class="seg seg--mode">
+            <label><input type="radio" name="mode" value="income" checked><span>Earnings</span></label>
+            <label><input type="radio" name="mode" value="entry"><span>Average entry price</span></label>
+          </div>
+          </fieldset>
+        </div>
         <div class="hcalc__row">
           <div class="field hcalc__split">
             <label class="hcalc__label" for="coin" id="coin-label">Coin</label>
             <div class="control-wrap has-coin">
             <span class="coin coin-sm coin-usdt" id="coin-icon" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>
             <select class="control" id="coin" name="coin">
-              <option value="USDT" selected>USDT, 1% per month</option>
-              <option value="USDC">USDC, 1% per month</option>
-              <option value="BTC">BTC, 0.6% per month</option>
-              <option value="ETH">ETH, 0.6% per month</option>
+              <option value="USDT" selected>USDT · 12% APY</option>
+              <option value="USDC">USDC · 12% APY</option>
+              <option value="BTC">BTC · 7.2% APY</option>
+              <option value="ETH">ETH · 7.2% APY</option>
               
             </select>
           </div>
           </div>
         </div>
+        <div class="hcalc__row" id="price-row" hidden>
+          <div class="field hcalc__split">
+            <label class="hcalc__label" for="price">Purchase price, $</label>
+            <div class="control-wrap">
+            <input class="control num" id="price" name="price" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="" aria-describedby="price-err">
+          </div>
+          </div>
+          <p class="err" id="price-err" aria-live="polite"></p>
+        </div>
         <div class="hcalc__row">
           <div class="field hcalc__split">
-            <label class="hcalc__label" for="amount">Amount</label>
+            <label class="hcalc__label" for="amount">Amount, <span id="amount-unit">USDT</span></label>
             <div class="control-wrap">
             <input class="control num" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="1000" placeholder="Enter amount" aria-describedby="amount-err">
-            <span class="control-suffix" id="amount-unit" aria-hidden="true">USDT</span>
           </div>
           </div>
           <div class="range" id="amount-range" hidden>
@@ -385,7 +402,7 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
         </div>
         <div class="hcalc__row">
           <fieldset class="field">
-            <legend class="hcalc__label">Term</legend>
+            <legend class="hcalc__label">Deposit term</legend>
             <div class="seg">
             <label><input type="radio" name="term" value="1"><span>1 month</span></label>
             <label><input type="radio" name="term" value="3"><span>3 months</span></label>
@@ -400,41 +417,95 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
         <span class="coin hcalc__badge coin-usdt" id="res-coin" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>
         <div class="hcalc__block">
           <p class="hcalc__caption">Rate</p>
-          <p class="hcalc__rate num" id="res-rate">1% per month</p>
-          <p class="hcalc__updated num">updated <time datetime="2026-11-30">30.11.2026</time></p>
+          <p class="hcalc__rate num" id="res-rate">12%</p>
+          <p class="hcalc__apy">APY</p>
         </div>
         <div class="hcalc__block hcalc__block--income" aria-live="polite" aria-atomic="true">
-          <p class="hcalc__caption">Earnings for the term</p>
+          <p class="hcalc__caption" id="res-caption">Earnings for the term</p>
           <p class="res-big num" id="res-income">+60.00 USDT</p>
-          <p class="res-total num">Total at the end: <span id="res-total">1,060.00 USDT</span></p>
-          <p class="hcalc__detail">Monthly payout: <span class="num" id="res-month">10.00 USDT</span></p>
-          <p class="hcalc__detail">Term ends: <span class="num" id="res-ends">—</span></p>
+          <dl class="hcalc__rows" id="rows-income">
+            <div><dt>Total at the end:</dt><dd class="num" id="res-total">1,060.00 USDT</dd></div>
+            <div><dt>Monthly payout:</dt><dd class="num" id="res-month">10.00 USDT</dd></div>
+          </dl>
+          <dl class="hcalc__rows" id="rows-entry" hidden>
+            <div><dt>Purchase price:</dt><dd class="num" id="res-price">—</dd></div>
+            <div><dt>Lower by:</dt><dd class="num" id="res-drop">—</dd></div>
+            <div><dt>Earnings for the term:</dt><dd class="num" id="res-entry-income">—</dd></div>
+          </dl>
           <p class="res-warn" id="res-warn" aria-hidden="true" hidden></p>
         </div>
-        <a class="btn btn-primary" id="calc-cta" href="signup.html?plan=fixed&amp;coin=USDT&amp;amount=1000&amp;term=6" data-base="signup.html?plan=fixed" data-utm>Open a deposit</a>
-        <p class="hcalc__note">Simple interest, no compounding. This is an estimate, not an offer. Monthly rate paid in the same coin, Fixed-term plan; annual figure without compounding. Rates may change; returns are not guaranteed.</p>
+        <a class="btn btn-primary" id="calc-cta" href="signup.html?plan=fixed&amp;coin=USDT&amp;amount=1000&amp;term=6" data-base="signup.html?plan=fixed" data-utm>Open a deposit<svg class="hbanner__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="hcalc__note hcalc__note--entry" id="entry-note" hidden>Average price: what you paid, divided by all your coins, the earned ones included.</p>
+        <p class="hcalc__note">Simple interest, no compounding. This is an estimate, not an offer. Rates may change; returns are not guaranteed.</p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="band block section--strip-end" id="compare">
+  <div class="wrap">
+    <div class="sec-head"><h2>Our rates next to the market</h2><p>What other services pay on the same coins, on average.</p></div>
+    <ul class="hcmp strip">
+      <li class="hcmp__card">
+        <h3 class="hcmp__coin"><span class="coin coin-sm coin-usdt" aria-hidden="true"><svg><use href="#i-usdt"/></svg></span>USDT</h3>
+        <dl class="hcmp__rates">
+          <div class="hcmp__rate hcmp__rate--own"><dt>Grove</dt><dd><span class="hcmp__fig num">12%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:100%" aria-hidden="true"></span></div>
+          <div class="hcmp__rate"><dt>Market average</dt><dd><span class="hcmp__fig num">4.21%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:35%" aria-hidden="true"></span></div>
+        </dl>
+      </li>
+      <li class="hcmp__card">
+        <h3 class="hcmp__coin"><span class="coin coin-sm coin-usdc" aria-hidden="true"><svg><use href="#i-usdc"/></svg></span>USDC</h3>
+        <dl class="hcmp__rates">
+          <div class="hcmp__rate hcmp__rate--own"><dt>Grove</dt><dd><span class="hcmp__fig num">12%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:100%" aria-hidden="true"></span></div>
+          <div class="hcmp__rate"><dt>Market average</dt><dd><span class="hcmp__fig num">3.76%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:31%" aria-hidden="true"></span></div>
+        </dl>
+      </li>
+      <li class="hcmp__card">
+        <h3 class="hcmp__coin"><span class="coin coin-sm coin-btc" aria-hidden="true"><svg><use href="#i-btc"/></svg></span>BTC</h3>
+        <dl class="hcmp__rates">
+          <div class="hcmp__rate hcmp__rate--own"><dt>Grove</dt><dd><span class="hcmp__fig num">7.2%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:60%" aria-hidden="true"></span></div>
+          <div class="hcmp__rate"><dt>Market average</dt><dd><span class="hcmp__fig num">1.89%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:16%" aria-hidden="true"></span></div>
+        </dl>
+      </li>
+      <li class="hcmp__card">
+        <h3 class="hcmp__coin"><span class="coin coin-sm coin-eth" aria-hidden="true"><svg><use href="#i-eth"/></svg></span>ETH</h3>
+        <dl class="hcmp__rates">
+          <div class="hcmp__rate hcmp__rate--own"><dt>Grove</dt><dd><span class="hcmp__fig num">7.2%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:60%" aria-hidden="true"></span></div>
+          <div class="hcmp__rate"><dt>Market average</dt><dd><span class="hcmp__fig num">2.88%</span><span class="hcmp__unit">APY</span></dd><span class="hcmp__bar" style="--w:24%" aria-hidden="true"></span></div>
+        </dl>
+      </li>
+    </ul>
+    <div class="hnote strip"><p>Average of other services’ public rates: a fixed plan of 30 to 90 days, or the flexible one where there is none. No promos or bonuses, as of 03.12.2026.</p></div>
+  </div>
+</section>
+
 <section class="band block section--strip-end" id="source">
   <div class="wrap">
-    <div class="sec-head"><h2>Where the return comes from</h2><p>We explain the source of return for each coin separately</p></div>
-    <dl class="hsrc strip">
-      <div class="hsrc__row">
-        <dt class="hsrc__coins"><span class="hsrc__marks" aria-hidden="true"><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><span class="hsrc__tickers">ETH, SOL</span></dt>
-        <dd class="hsrc__body"><span class="hsrc__label">Source</span><p>Staking: coins help secure the network, and the network pays rewards.</p></dd>
-      </div>
-      <div class="hsrc__row">
-        <dt class="hsrc__coins"><span class="hsrc__marks" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span></span><span class="hsrc__tickers">USDT, USDC, BTC</span></dt>
-        <dd class="hsrc__body"><span class="hsrc__label">Source</span><p>Placement in vetted protocols and collateralised loans. The mechanism will be described in the agreement.</p></dd>
-      </div>
-      <div class="hsrc__row">
-        <dt class="hsrc__coins"><span class="hsrc__marks" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span><span class="coin coin-sm coin-sol"><svg><use href="#i-sol"/></svg></span></span><span class="hsrc__tickers">All coins</span></dt>
-        <dd class="hsrc__body"><span class="hsrc__label">Payout currency</span><p>You earn in the same coin you deposited.</p></dd>
-      </div>
-    </dl>
+    <div class="sec-head"><h2>Where the return comes from</h2><p>We provide liquidity to businesses. They pay for it, and you get your share.</p></div>
+    <ol class="hflow strip">
+      <li class="hflow__card">
+        <div class="hflow__top"><span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17a2 2 0 0 1 2 2v1"/><path d="M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z"/><path d="M16 13.5h.5"/></svg></span><span class="hflow__num num" aria-hidden="true">01</span></div>
+        <h3>You deposit</h3>
+        <p>Deposit USDT, USDC, BTC or ETH on Grove in a couple of clicks.</p>
+        <span class="hsrc__marks hflow__marks" aria-hidden="true"><span class="coin coin-sm coin-usdt"><svg><use href="#i-usdt"/></svg></span><span class="coin coin-sm coin-usdc"><svg><use href="#i-usdc"/></svg></span><span class="coin coin-sm coin-btc"><svg><use href="#i-btc"/></svg></span><span class="coin coin-sm coin-eth"><svg><use href="#i-eth"/></svg></span></span>
+      </li>
+      <li class="hflow__card">
+        <div class="hflow__top"><span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></svg></span><span class="hflow__num num" aria-hidden="true">02</span></div>
+        <h3>We pool the volume</h3>
+        <p>Users’ funds are combined into one shared pool. A single small sum is of no interest to a business; a large volume is.</p>
+      </li>
+      <li class="hflow__card">
+        <div class="hflow__top"><span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v14"/><path d="M14 10h3a1 1 0 0 1 1 1v9"/><path d="M9 9h2M9 12.5h2M9 16h2"/></svg></span><span class="hflow__num num" aria-hidden="true">03</span></div>
+        <h3>Businesses pay for liquidity</h3>
+        <p>B2B partners (payment providers, exchange services and trading companies) put the liquidity to work and pay a higher rate for it.</p>
+      </li>
+      <li class="hflow__card">
+        <div class="hflow__top"><span class="hsec__icon"><svg class="hsec__ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v8m-3.2-3.2 3.2 3.2 3.2-3.2"/></svg></span><span class="hflow__num num" aria-hidden="true">04</span></div>
+        <h3>You get your return</h3>
+        <p>Every month we credit your share in the same coin you deposited.</p>
+      </li>
+    </ol>
+    <div class="hnote strip"><p>The mechanics and terms are set out in the agreement.</p></div>
   </div>
 </section>
 
@@ -500,7 +571,7 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
 
 </main>
 
-<script type="application/json" id="calc-data">{"locale": "en-US", "decimal": ".", "perMonth": "per month", "errMin": "Minimum is {amount}", "errMax": "Maximum is {amount}", "errNan": "Enter a number, e.g. 1000", "sliderLabel": "Amount, {asset}", "amount": 1000, "term": 6, "terms": [{"m": 1, "label": "1 month"}, {"m": 3, "label": "3 months"}, {"m": 6, "label": "6 months"}, {"m": 12, "label": "12 months"}], "coins": [{"ticker": "USDT", "icon": "usdt", "rate": 1, "decimals": 2, "min": 500, "max": 250000, "default": 1000}, {"ticker": "USDC", "icon": "usdc", "rate": 1, "decimals": 2, "min": 500, "max": 250000, "default": 1000}, {"ticker": "BTC", "icon": "btc", "rate": 0.6, "decimals": 6, "min": 0.005, "max": 10, "default": 0.05}, {"ticker": "ETH", "icon": "eth", "rate": 0.6, "decimals": 6, "min": 0.05, "max": 100, "default": 1}]}</script>
+<script type="application/json" id="calc-data">{"locale": "en-US", "decimal": ".", "perMonth": "per month", "errMin": "Minimum is {amount}", "errMax": "Maximum is {amount}", "errNan": "Enter a number, e.g. 1000", "sliderLabel": "Amount, {asset}", "amount": 1000, "term": 6, "terms": [{"m": 1, "label": "1 month"}, {"m": 3, "label": "3 months"}, {"m": 6, "label": "6 months"}, {"m": 12, "label": "12 months"}], "coins": [{"ticker": "USDT", "icon": "usdt", "rate": 1, "decimals": 2, "min": 500, "max": 100000, "default": 1000, "apy": 12}, {"ticker": "USDC", "icon": "usdc", "rate": 1, "decimals": 2, "min": 500, "max": 100000, "default": 1000, "apy": 12}, {"ticker": "BTC", "icon": "btc", "rate": 0.6, "decimals": 6, "min": 0.005, "max": 2, "default": 0.1, "apy": 7.2}, {"ticker": "ETH", "icon": "eth", "rate": 0.6, "decimals": 6, "min": 0.05, "max": 50, "default": 1, "apy": 7.2}], "incomeCaption": "Earnings for the term", "entry": {"coins": ["BTC", "ETH"], "coin": "BTC", "prices": {"BTC": 100000, "ETH": 3000}, "caption": "Average price after the deposit", "usd": "${value}", "errPrice": "Enter the price as a number, e.g. 60000"}, "rateUnit": "APY"}</script>
 <footer class="band site-footer hfoot">
   <div class="wrap">
     <div class="hfoot__links">
@@ -537,7 +608,7 @@ if(String(u.utm_source||'').toLowerCase()==='obmenat24'){d.setAttribute('data-pa
     <div class="hfoot__glow" data-smoke="banner" aria-hidden="true"><canvas class="smoke__canvas" aria-hidden="true"></canvas></div>
   </div>
 </footer>
-<script src="../assets/app.js?v=frame10" defer></script>
+<script src="../assets/app.js?v=frame13" defer></script>
 <script src="../assets/smoke.js?v=6" defer></script>
 </body>
 </html>
