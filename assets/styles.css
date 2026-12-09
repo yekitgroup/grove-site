@@ -3198,3 +3198,129 @@ html body .holo.is-3d::before{content:none}
 
 /* first screen, side by side with the text: the 3D figure a little smaller and a little higher */
 @media (min-width:64rem){html body .hx .holo .holo-gl{transform:translate(-7%,1%) scale(.9);transform-origin:50% 50%}}
+
+/* ==========================================================================
+   Blocks below the first screen, second pass: calculator with two modes and
+   boxed result rows, rates next to the market, the source of return as four steps.
+   ========================================================================== */
+/* ---------- Calculator: one track per switch, the chosen item lit in blue ---------- */
+html body .hcalc .seg{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;padding:4px;border-radius:999px;background:var(--field);box-shadow:inset 0 0 0 1px var(--grid)}
+html body .hcalc .seg label span{min-height:2.75rem;padding:var(--s-2) var(--s-1);border:0;border-radius:999px;background:none;box-shadow:none;color:var(--muted);font-size:var(--fs-sm);font-weight:500;white-space:nowrap}
+@media (hover:hover){html body .hcalc .seg label:hover span{color:var(--ink);background:rgba(var(--brand-rgb),.1)}}
+html body .hcalc .seg input:checked + span{color:var(--ink);background:rgba(var(--brand-rgb),.22);box-shadow:inset 0 0 0 1px rgba(var(--brand-rgb),.6)}
+html body .hcalc .seg--mode label span{min-height:3rem;font-size:var(--fs-base)}
+html body .hcalc__row--mode{padding-block:var(--s-5)}
+html body .hcalc__row[hidden]{display:none}
+html body .hcalc__row[hidden] + .hcalc__row{border-top:1px solid var(--grid)}
+@media (max-width:26rem){
+  html body .hcalc .seg label span{font-size:var(--fs-xs)}
+  html body .hcalc .seg--mode label span{font-size:var(--fs-sm)}
+}
+/* coin list: ticker on the left, its rate on the right */
+html body .coin-list li[hidden]{display:none}
+html body .coin-list__ticker{font-weight:600}
+html body .coin-list__rate{margin-left:auto;color:var(--muted);font-size:var(--fs-sm);white-space:nowrap}
+html body .coin-list li[aria-selected="true"] .coin-list__rate{color:inherit}
+/* result: the figures under the headline sit in boxed rows */
+html body .hcalc__rows{display:grid;gap:2px;width:100%;max-width:24rem;margin:var(--s-3) 0 0;overflow:hidden;border-radius:14px}
+html body .hcalc__rows[hidden]{display:none}
+html body .hcalc__rows > div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);padding:var(--s-3) var(--s-4);background:rgba(255,255,255,.1)}
+html body .hcalc__rows dt{margin:0;font-size:var(--fs-sm);font-weight:400;text-align:left;opacity:.86}
+html body .hcalc__rows dd{margin:0;font-size:var(--fs-sm);font-weight:600;text-align:right;white-space:nowrap}
+html body .hcalc__result #calc-cta{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2)}
+@media (hover:hover){html body #calc-cta:hover .hbanner__arrow{translate:3px 0}}
+html body .hcalc__note[hidden]{display:none}
+html body .hcalc__note--entry{margin:0}
+html body .hcalc__note--entry + .hcalc__note{margin-top:calc(var(--s-4) * -1)}
+
+/* ---------- Rates next to the market: a cell per coin, two bars to compare ---------- */
+html body .hcmp{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:none;list-style:none}
+html body .hcmp > .hcmp__card{display:grid;align-content:start;gap:var(--s-6);padding:var(--s-8) var(--frame-pad) var(--s-10);background:none}
+html body .hcmp > .hcmp__card + .hcmp__card{border-top:1px solid var(--grid)}
+html body .hcmp__coin{display:flex;align-items:center;gap:var(--s-3);margin:0;font-family:var(--body);font-size:var(--fs-base);font-weight:600;letter-spacing:0}
+html body .hcmp__rates{display:grid;gap:var(--s-6);margin:0}
+html body .hcmp__rate{display:grid;gap:var(--s-1)}
+html body .hcmp__rate dt{margin:0;color:var(--muted);font-size:var(--fs-sm);font-weight:400}
+html body .hcmp__rate dd{display:flex;align-items:baseline;gap:var(--s-2);margin:0}
+html body .hcmp__fig{font-family:var(--display);font-size:1.125rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+html body .hcmp__unit{color:var(--muted);font-size:var(--fs-xs)}
+html body .hcmp__rate--own dt{color:var(--ink)}
+html body .hcmp__rate--own .hcmp__fig{font-size:1.75rem}
+html body .hcmp__bar{position:relative;display:block;height:6px;margin-top:var(--s-2);overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+html body .hcmp__bar::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w,0%);border-radius:inherit;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+html body .hcmp__rate--own .hcmp__bar::before{background:linear-gradient(90deg,#2338c9,#3a5cff 60%,#6f8bff)}
+@media (min-width:40rem){
+  html body .hcmp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .hcmp > .hcmp__card + .hcmp__card{border-top:0}
+  html body .hcmp > .hcmp__card:nth-child(even){border-left:1px solid var(--grid)}
+  html body .hcmp > .hcmp__card:nth-child(n+3){border-top:1px solid var(--grid)}
+}
+@media (min-width:64rem){
+  html body .hcmp{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body .hcmp > .hcmp__card:nth-child(n+3){border-top:0}
+  html body .hcmp > .hcmp__card + .hcmp__card{border-left:1px solid var(--grid)}
+  html body .hcmp > .hcmp__card{padding:var(--s-10) clamp(var(--s-5),2.4vw,var(--frame-pad)) var(--s-12)}
+  html body .hcmp > .hcmp__card:first-child{padding-left:var(--frame-pad)}
+}
+/* a small-print line under a strip */
+html body .hnote{display:block;background:none}
+html body .hnote > p{max-width:90ch;margin:0;padding:var(--s-5) var(--frame-pad);background:none;color:var(--muted);font-size:var(--fs-xs);line-height:1.5}
+
+/* ---------- Source of return: four steps, icon and number on top ---------- */
+html body .hflow{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:none;list-style:none}
+html body .hflow > .hflow__card{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-8) var(--frame-pad) var(--s-10);background:none}
+html body .hflow > .hflow__card + .hflow__card{border-top:1px solid var(--grid)}
+html body .hflow__top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-4)}
+html body .hflow__top .hsec__icon{margin:0}
+html body .hflow__num{color:var(--accent-text);font-family:var(--display);font-size:var(--fs-sm);font-weight:600;line-height:1;letter-spacing:.02em}
+html body .hflow__card h3{margin:0;font-size:1.1875rem}
+html body .hflow__card p{max-width:40ch;margin:0;color:var(--muted)}
+html body .hflow__marks{margin-top:var(--s-3)}
+@media (min-width:40rem){
+  html body .hflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .hflow > .hflow__card + .hflow__card{border-top:0}
+  html body .hflow > .hflow__card:nth-child(even){border-left:1px solid var(--grid)}
+  html body .hflow > .hflow__card:nth-child(n+3){border-top:1px solid var(--grid)}
+  html body .hflow > .hflow__card{padding-block:var(--s-10) var(--s-12)}
+}
+@media (min-width:64rem){
+  html body .hflow{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body .hflow > .hflow__card:nth-child(n+3){border-top:0}
+  html body .hflow > .hflow__card + .hflow__card{border-left:1px solid var(--grid)}
+  html body .hflow > .hflow__card{padding:var(--s-10) clamp(var(--s-5),2.4vw,var(--frame-pad)) var(--s-16);min-height:19rem}
+  html body .hflow > .hflow__card:first-child{padding-left:var(--frame-pad)}
+}
+@media (min-width:64rem){
+  html body .hcalc__form{grid-template-rows:auto;grid-auto-rows:1fr}
+  html body .hcalc__row--mode{padding-block:var(--s-6)}
+}
+
+/* calculator, third pass: yearly rate with its unit below, the amount as a centred figure */
+html body .hcalc__rate{font-size:2.5rem;line-height:1}
+html body .hcalc__apy{margin:0;font-size:var(--fs-sm);font-weight:500;opacity:.82}
+html body .hcalc__split > .control-wrap:not(.has-coin) .control{padding-inline:var(--s-4);text-align:center;font-family:var(--display);font-size:1.25rem;font-weight:600}
+
+/* ---------- Blocks below the first screen: reveal on scroll, the flow line ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html body [data-rv="wait"]:not(.rv-cell),html body .rv-cell[data-rv="wait"] > :not(.hflow__seg,.hflow__joint){opacity:0}
+  html body [data-rv="in"]:not(.rv-cell),html body .rv-cell[data-rv="in"] > :not(.hflow__seg,.hflow__joint){
+    animation:rv-in .9s cubic-bezier(.22,1,.36,1) calc(var(--rv-i,0) * 70ms) backwards
+  }
+}
+@keyframes rv-in{from{opacity:0;translate:0 1.5rem;filter:blur(8px)}}
+/* the line over the four steps: one segment per cell, filled one after another */
+html body .hflow__seg{position:absolute;z-index:2;top:-1px;left:-1px;right:0;height:1px;background:var(--brand-hi);transform-origin:0 50%;scale:0 1;pointer-events:none}
+html body .hflow > li:first-child > .hflow__seg{left:0}
+html body .hflow.is-run .hflow__seg{scale:1 1}
+html body .hflow__joint{position:absolute;z-index:3;top:-1px;left:-1px;width:13px;height:13px;margin:-6px 0 0 -6px;background:var(--bg);-webkit-mask:var(--node-solid) center / 13px 13px no-repeat;mask:var(--node-solid) center / 13px 13px no-repeat;pointer-events:none}
+html body .hflow > li:first-child > .hflow__joint:not(.hflow__joint--end){left:0}
+html body .hflow__joint--end{display:none;left:100%}
+html body .hflow__joint::after{content:'';position:absolute;inset:0;background:var(--grid-node);-webkit-mask:var(--node-ring) center / 13px 13px no-repeat;mask:var(--node-ring) center / 13px 13px no-repeat}
+html body .hflow.is-run .hflow__joint::after{background:var(--brand-hi)}
+@media (min-width:64rem){html body .hflow__joint--end{display:block}}
+@media (prefers-reduced-motion:no-preference){
+  html body .hflow.is-run .hflow__seg{transition:scale .45s linear calc(var(--i,0) * .45s)}
+  html body .hflow.is-run .hflow__joint::after{transition:background-color .22s linear calc(var(--i,0) * .45s)}
+}
+/* the pooling step: a filled icon tile */
+html body .hflow__card--pool .hsec__icon{color:#fff;background:rgba(var(--brand-rgb),.55);box-shadow:inset 0 0 0 1px var(--brand-hi)}

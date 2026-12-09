@@ -121,8 +121,11 @@
     return n.toLocaleString(cfg.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   };
   var fmtRate = function (r) {
-    return r.toLocaleString(cfg.locale, { maximumFractionDigits: 2 }) + '% ' + cfg.perMonth;
+    return r.toLocaleString(cfg.locale, { maximumFractionDigits: 2 }) + '% ' + (cfg.rateUnit || cfg.perMonth);
   };
+  /* The rate is quoted per year (APY); a month earns its twelfth root, and months add up without compounding. */
+  var shownRate = function (c) { return c.apy != null ? c.apy : c.rate; };
+  var monthRate = function (c) { return c.apy != null ? (Math.pow(1 + c.apy / 100, 1 / 12) - 1) * 100 : c.rate; };
   /* Swaps a coin disc to the given coin: its colour class and its glyph. */
   var setCoinIcon = function (el, coin) {
     if (!el) return;
@@ -151,6 +154,28 @@
     var slider = byId('amount-slider');
     var rangeBox = byId('amount-range');
     var outEnds = byId('res-ends');
+    /* Second mode, "average entry price": the same deposit, read as a lower purchase price per coin. */
+    var entryCfg = cfg.entry || null;
+    var priceEl = byId('price');
+    var priceRow = byId('price-row');
+    var priceErr = byId('price-err');
+    var outCaption = byId('res-caption');
+    var rowsIncome = byId('rows-income');
+    var rowsEntry = byId('rows-entry');
+    var entryNote = byId('entry-note');
+    var outPrice = byId('res-price');
+    var outDrop = byId('res-drop');
+    var outEntryIncome = byId('res-entry-income');
+    var entryOn = function () {
+      var m = form.querySelector('input[name="mode"]:checked');
+      return !!(entryCfg && priceEl && m && m.value === 'entry');
+    };
+    var usd = function (n) { return entryCfg.usd.replace('{value}', fmt(n, 2)); };
+    var setPriceError = function (msg) {
+      if (!priceErr) return;
+      priceErr.textContent = msg || '';
+      if (msg) priceEl.setAttribute('aria-invalid', 'true'); else priceEl.removeAttribute('aria-invalid');
+    };
     var outMin = byId('range-min');
     var outMax = byId('range-max');
     var limitMsg = '';
@@ -208,11 +233,17 @@
       show(DASH, DASH, DASH, false);
       setLink(null);
       if (outEnds) outEnds.textContent = DASH;
+      if (outPrice) { outPrice.textContent = DASH; outDrop.textContent = DASH; outEntryIncome.textContent = DASH; }
     };
 
     /* Amount slider on a logarithmic scale between the coin's min and max (100 steps), as in the
        partner's cabinet: equal travel per order of magnitude, amounts rounded to two significant digits. */
-    var amountText = function (n, coin) { return fmt(n, n >= 1 ? (coin.decimals > 2 ? 2 : 0) : coin.decimals).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '') + ' ' + coin.ticker; };
+    var amountText = function (n, coin) {
+      var digits = n >= 1 ? (coin.decimals > 2 ? 2 : 0) : coin.decimals;
+      var text = fmt(n, digits);
+      if (digits > 0) text = text.replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '');   /* never the zeros of a whole number: "250,000" */
+      return text + ' ' + coin.ticker;
+    };
     var toSlider = function (n, coin) {
       if (!(n > coin.min)) return 0;
       if (n >= coin.max) return 100;
@@ -243,7 +274,7 @@
       setCoinIcon(coinIcon, coin);
       setCoinIcon(byId('res-coin'), coin);
       if (picker) picker.sync();
-      outRate.textContent = fmtRate(coin.rate);
+      outRate.textContent = shownRate(coin).toLocaleString(cfg.locale, { maximumFractionDigits: 2 }) + '%';
 
       var hasRange = !!(coin.min && coin.max);
       if (rangeBox) rangeBox.hidden = !hasRange;
@@ -267,12 +298,33 @@
       setError(limitMsg);
       if (outEnds) outEnds.textContent = dateFmt.format(new Date(Date.now() + Math.round(months / 12 * 365) * 864e5));
 
-      var monthly = amount * coin.rate / 100;
+      var monthly = amount * monthRate(coin) / 100;
       var income = monthly * months;
       show('+' + fmt(income, coin.decimals) + ' ' + coin.ticker,
         fmt(amount + income, coin.decimals) + ' ' + coin.ticker,
         fmt(monthly, coin.decimals) + ' ' + coin.ticker, low);
       if (low) setLink(null); else setLink(coin, amount, months);
+
+      if (entryOn()) {
+        /* what was paid for the coins, divided by all the coins held at the end of the term */
+        var price = parseAmount(priceEl.value);
+        var incomeText = '+' + fmt(income, coin.decimals) + ' ' + coin.ticker;
+        outEntryIncome.textContent = incomeText;
+        if (price === null || isNaN(price) || !isFinite(price) || !(price > 0)) {
+          setPriceError(price === null ? '' : entryCfg.errPrice);
+          outIncome.textContent = DASH; outPrice.textContent = DASH; outDrop.textContent = DASH;
+          if (outQuick) outQuick.textContent = DASH;
+        } else {
+          setPriceError('');
+          var avg = price * amount / (amount + income);
+          var avgText = usd(avg);
+          outIncome.textContent = avgText;
+          outIncome.setAttribute('data-size', avgText.length > 20 ? 's' : avgText.length > 14 ? 'm' : 'l');
+          outPrice.textContent = usd(price);
+          outDrop.textContent = fmt((1 - avg / price) * 100, 2) + '%';
+          if (outQuick) outQuick.textContent = avgText;
+        }
+      }
     };
 
     /* Stablecoins and BTC/ETH live on different scales, so each group keeps its own amount.
@@ -295,6 +347,40 @@
     };
 
     coinSel.addEventListener('change', onCoinChange);
+
+    /* Mode switch. The entry price only makes sense for coins whose price moves, so the stablecoins
+       are switched off in that mode; each coin keeps its own purchase price. */
+    var prices = {};
+    var priceCoin = null;
+    var syncPrice = function () {
+      var t = coinSel.value;
+      if (priceCoin && priceCoin !== t) prices[priceCoin] = priceEl.value;
+      if (priceCoin !== t) {
+        var def = entryCfg.prices[t];
+        priceEl.value = prices[t] !== undefined ? prices[t] : (def != null ? inputText(def) : '');
+        priceCoin = t;
+      }
+    };
+    var applyMode = function () {
+      var on = entryOn();
+      Array.prototype.forEach.call(coinSel.options, function (o) {
+        o.disabled = on && entryCfg.coins.indexOf(o.value) === -1;
+      });
+      if (on && coinSel.options[coinSel.selectedIndex].disabled) coinSel.value = entryCfg.coin;
+      if (priceRow) priceRow.hidden = !on;
+      if (rowsIncome) rowsIncome.hidden = on;
+      if (rowsEntry) rowsEntry.hidden = !on;
+      if (entryNote) entryNote.hidden = !on;
+      if (outCaption) outCaption.textContent = on ? entryCfg.caption : cfg.incomeCaption;
+      if (resultBox) resultBox.classList.toggle('is-entry', on);
+      if (on) syncPrice();
+      onCoinChange();
+    };
+    if (entryCfg && priceEl) {
+      all('input[name="mode"]', form).forEach(function (r) { r.addEventListener('change', applyMode); });
+      coinSel.addEventListener('change', function () { if (entryOn()) { syncPrice(); update(); } });
+      priceEl.addEventListener('input', update);
+    }
 
     /* Coin picker: a native <select> cannot show icons, so the field becomes a button with a
        listbox. The <select> stays in the page as the source of truth (and as the fallback without JS). */
@@ -323,14 +409,17 @@
         li.id = 'coin-opt-' + i;
         li.setAttribute('role', 'option');
         li.setAttribute('data-value', o.value);
-        li.innerHTML = '<span class="coin coin-xs coin-' + coin.icon + '" aria-hidden="true"><svg><use href="#i-' + coin.icon + '"/></svg></span><span></span>';
-        li.lastChild.textContent = o.textContent;
+        li.innerHTML = '<span class="coin coin-xs coin-' + coin.icon + '" aria-hidden="true"><svg><use href="#i-' + coin.icon + '"/></svg></span><b class="coin-list__ticker"></b><span class="coin-list__rate num"></span>';
+        li.children[1].textContent = coin.ticker;
+        li.lastChild.textContent = fmtRate(shownRate(coin));
         list.appendChild(li);
         return li;
       });
       var active = 0;
       var setActive = function (i) {
+        var step = i < active ? -1 : 1;
         active = (i + items.length) % items.length;
+        for (var n = 0; n < items.length && opts[active].disabled; n++) active = (active + step + items.length) % items.length;
         items.forEach(function (li, k) { li.classList.toggle('is-active', k === active); });
         list.setAttribute('aria-activedescendant', items[active].id);
         items[active].scrollIntoView({ block: 'nearest' });
@@ -369,7 +458,7 @@
           var ch = e.key.toLowerCase();
           for (var k = 1; k <= items.length; k++) {
             var j = (active + k) % items.length;
-            if (opts[j].value.toLowerCase().charAt(0) === ch) { setActive(j); break; }
+            if (!opts[j].disabled && opts[j].value.toLowerCase().charAt(0) === ch) { setActive(j); break; }
           }
         }
       });
@@ -391,7 +480,10 @@
       return {
         sync: function () {
           btn.textContent = opts[coinSel.selectedIndex].textContent;
-          items.forEach(function (li, k) { li.setAttribute('aria-selected', k === coinSel.selectedIndex ? 'true' : 'false'); });
+          items.forEach(function (li, k) {
+            li.setAttribute('aria-selected', k === coinSel.selectedIndex ? 'true' : 'false');
+            li.hidden = opts[k].disabled;
+          });
         }
       };
     })();
@@ -443,11 +535,11 @@
     var pMonths = parseInt(picked.term, 10);
     var pTerm = cfg.terms.filter(function (t) { return t.m === pMonths; })[0];
     if (pCoin && pTerm && pAmount > 0 && pAmount < 1e12 && !(pCoin.min && pAmount < pCoin.min) && !(pCoin.max && pAmount > pCoin.max)) {
-      byId('stub-coin').textContent = pCoin.ticker + ', ' + fmtRate(pCoin.rate);
+      byId('stub-coin').textContent = pCoin.ticker + ' · ' + fmtRate(shownRate(pCoin));
       setCoinIcon(byId('stub-coin-icon'), pCoin);
       byId('stub-amount').textContent = fmt(pAmount, pCoin.decimals) + ' ' + pCoin.ticker;
       byId('stub-term').textContent = pTerm.label;
-      byId('stub-income').textContent = '+' + fmt(pAmount * pCoin.rate / 100 * pMonths, pCoin.decimals) + ' ' + pCoin.ticker;
+      byId('stub-income').textContent = '+' + fmt(pAmount * monthRate(pCoin) / 100 * pMonths, pCoin.decimals) + ' ' + pCoin.ticker;
       stubCalc.hidden = false;
     }
   }
@@ -1288,4 +1380,64 @@
     grid.addEventListener('pointermove', function (e) { x = e.clientX; y = e.clientY; grid.classList.add('is-lit'); if (!raf) raf = requestAnimationFrame(paint); });
     grid.addEventListener('pointerleave', function () { grid.classList.remove('is-lit'); for (var i = 0; i < cards.length; i++) cards[i].classList.remove('is-hot'); });
   }); });
+})();
+
+/* ---- Blocks below the first screen: content rises in as it scrolls into view; the "source of
+   return" strip draws its line step by step ---- */
+(function () {
+  var doc = document;
+  var all = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canWatch = 'IntersectionObserver' in window;
+
+  /* reveal */
+  if (canWatch && !calm) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute('data-rv', 'in');
+        seen.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    var mark = function (el, order, cell) {
+      el.setAttribute('data-rv', 'wait');
+      if (cell) el.classList.add('rv-cell');
+      el.style.setProperty('--rv-i', order);
+      seen.observe(el);
+    };
+    all('main .block .sec-head').forEach(function (head) {
+      all(':scope > *', head).forEach(function (el, i) { mark(el, i, false); });
+    });
+    all('.hsteps, .hcmp, .hflow, .hsec').forEach(function (list) {
+      all(':scope > li', list).forEach(function (li, i) { mark(li, i, true); });
+    });
+    all('.hnote > p').forEach(function (p) { mark(p, 0, false); });
+  }
+
+  /* flow line */
+  var flow = doc.querySelector('.hflow');
+  if (!flow) return;
+  var cards = all(':scope > li', flow);
+  cards.forEach(function (li, i) {
+    var seg = doc.createElement('span');
+    seg.className = 'hflow__seg';
+    var joint = doc.createElement('span');
+    joint.className = 'hflow__joint';
+    [seg, joint].forEach(function (el) { el.setAttribute('aria-hidden', 'true'); el.style.setProperty('--i', i); li.appendChild(el); });
+    if (i === cards.length - 1) {
+      var end = doc.createElement('span');
+      end.className = 'hflow__joint hflow__joint--end';
+      end.setAttribute('aria-hidden', 'true');
+      end.style.setProperty('--i', cards.length);
+      li.appendChild(end);
+    }
+  });
+  if (canWatch && !calm) {
+    new IntersectionObserver(function (entries, io) {
+      if (entries[0].isIntersecting) { flow.classList.add('is-run'); io.disconnect(); }
+    }, { threshold: 0.3 }).observe(flow);
+  } else flow.classList.add('is-run');
+
+  /* the pooling step is the accented one */
+  if (cards[1]) cards[1].classList.add('hflow__card--pool');
 })();
