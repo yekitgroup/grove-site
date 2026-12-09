@@ -3395,3 +3395,13 @@ html body .hcalc__note{max-width:none;font-size:var(--fs-sm)}
   html body .hrate__month{flex-basis:100%}
   html body .hrate__cta{min-height:2.5rem;padding:var(--s-2) var(--s-3);white-space:nowrap;font-size:var(--fs-sm)}
 }
+
+/* result panel head: the coin mark on the left, the rate beside it (caption above the figure) */
+html body .hcalc__result{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:var(--s-4)}
+html body .hcalc__result > *{grid-column:1 / -1}
+html body .hcalc__result > .hcalc__badge{grid-column:2;margin:0;align-self:center}
+html body .hcalc__result > .hcalc__badge + .hcalc__block{grid-column:3;width:auto;justify-items:start;align-self:center;text-align:left}
+html body .hcalc__badge + .hcalc__block .hcalc__rate{justify-content:flex-start}
+
+/* first screen: the figure sits in the middle of the free area right of the copy (header line to the rate cards, copy to the right rail) */
+@media (min-width:80rem){html body .hx .holo{position:relative;left:-1.25rem;top:-.25rem}}
